@@ -384,6 +384,19 @@ class Magma:
         name = f"Dual({self.name})" if self.name else ""
         return Magma(self.size, transposed, name)
 
+    def identity(self) -> int | None:
+        """The identity element, e with e * a = a * e = a for all a, or None."""
+        return next(
+            (e for e in range(self.size) if all(self.table[e][a] == a == self.table[a][e] for a in range(self.size))),
+            None,
+        )
+
+    def with_identity(self) -> Magma:
+        """The magma with a new identity element adjoined, numbered last: S^1."""
+        n = self.size
+        table = tuple(row + (a,) for a, row in enumerate(self.table)) + (tuple(range(n + 1)),)
+        return Magma(n + 1, table, name=f"{self.name}^1" if self.name else "")
+
     def holds(self, equation: Equation) -> bool:
         """Return True if the magma satisfies the given equation universally."""
         return equation.holds_in_table(self.size, self.table)

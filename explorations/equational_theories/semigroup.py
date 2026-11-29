@@ -249,17 +249,21 @@ def isomorphism_form(table: Sequence[Sequence[int]]) -> tuple[tuple[int, ...], .
     return best
 
 
-def small_semigroups(max_size: int, mace4: str = "mace4", commutative: bool = False) -> list[Magma]:
-    """The semigroups, or the commutative ones, of at most `max_size`
-    elements, up to isomorphism (but not anti-isomorphism, so that the dual
-    of each is there too), by Mace4."""
+def small_semigroups(
+        max_size: int, mace4: str = "mace4", commutative: bool = False, identity: bool = False
+) -> list[Magma]:
+    """The semigroups, or the commutative ones, or the monoids, of at most
+    `max_size` elements, up to isomorphism (but not anti-isomorphism, so
+    that the dual of each is there too), by Mace4."""
     executable = shutil.which(mace4)
     if executable is None:
         raise FileNotFoundError(f"Mace4 executable {mace4!r} not found")
     problem = "formulas(assumptions).\n(x * y) * z = x * (y * z).\n"
-    problem += ("x * y = y * x.\n" if commutative else "") + "end_of_list.\n"
+    problem += ("x * y = y * x.\n" if commutative else "") + ("e * x = x.\nx * e = x.\n" if identity else "")
+    problem += "end_of_list.\n"
+    prefix = "M" if identity else "S"
     # Mace4 starts at two elements.
-    found: dict[tuple, Magma] = {((0,),): Magma(1, ((0,),), name="S1-1")}
+    found: dict[tuple, Magma] = {((0,),): Magma(1, ((0,),), name=f"{prefix}1-1")}
     for size in range(2, max_size + 1):
         output = VampireExpert._execute(
             [executable, "-n", str(size), "-N", str(size), "-m", "-1"], problem, 3600, None
@@ -267,7 +271,7 @@ def small_semigroups(max_size: int, mace4: str = "mace4", commutative: bool = Fa
         for block in output.split("interpretation(")[1:]:
             table = parse_mace4_model("interpretation(" + block)
             form = isomorphism_form(table)
-            found.setdefault(form, Magma(size, form, name=f"S{size}-{len(found) + 1}"))
+            found.setdefault(form, Magma(size, form, name=f"{prefix}{size}-{len(found) + 1}"))
     return list(found.values())
 
 

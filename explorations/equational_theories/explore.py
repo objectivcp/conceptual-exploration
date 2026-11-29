@@ -373,7 +373,10 @@ def run_magma_exploration(
     undecided: str = "accept",
     answer_cache: str | Path | None = None,
     seed_confirmed: Sequence[str | Path] = (),
+    identity: bool = False,
 ):
+    if identity and expert_kind != "vampire":
+        raise ValueError("Monoids (an identity) need the Vampire expert")
     if (etp_graph is None) != (etp_equations is None):
         raise ValueError("The ETP graph needs the ETP's equations, and vice versa")
     if etp_refutations and etp_graph is None:
@@ -383,7 +386,8 @@ def run_magma_exploration(
         else f", {vampire_row_time_limit} s per other law of a free magma"
     ) + (f", Mace4 {mace4_time_limit} s for models" if mace4_time_limit > 0 else ""
     ) + (f", {model_premise} premises for models" if model_premise != "full" else ""
-    ) + (f", truncated free semigroups of up to {truncation_words} words" if truncation_words > 0 else ""
+    ) + (f", truncated free {'monoids' if identity else 'semigroups'} of up to {truncation_words} words"
+         if truncation_words > 0 else ""
     ) + (f", E {eprover_time_limit} s per law" if eprover_time_limit > 0 else ""
     ) + (f", Prover9 {prover9_time_limit} s per law" if prover9_time_limit > 0 else "")
     cores = "all cores" if vampire_workers is None else f"{vampire_workers} cores"
@@ -397,6 +401,8 @@ def run_magma_exploration(
           f"{'' if map_unconfirmed or not use_duality_symmetry else ', duals of unconfirmed implications asked'}")
     if undecided == "reject":
         print("Undecided Implications:   rejected tentatively")
+    if identity:
+        print("Objects:                  monoids (with an identity)")
     if expert_kind == "vampire":
         print(
             f"Expert:                   Vampire, {vampire_prove_time_limit} s to prove{first_setting}, "
@@ -529,6 +535,7 @@ def run_magma_exploration(
             eprover_time_limit=eprover_time_limit,
             prover9_time_limit=prover9_time_limit,
             answer_cache=answer_cache,
+            identity=identity,
         )
 
     if expert_kind == "vampire":
@@ -546,8 +553,16 @@ def run_magma_exploration(
             max_search_size=max_search_size,
             z3_timeout_ms=z3_timeout_ms,
         )
+    def monoids(magmas: Sequence[Magma], path) -> list[Magma]:
+        if not identity:
+            return list(magmas)
+        kept = [m for m in magmas if m.identity() is not None]
+        if len(kept) < len(magmas):
+            print(f"Dropped {len(magmas) - len(kept)} of the {len(magmas)} magmas of {path}, which have no identity.")
+        return kept
+
     for path in seed_magmas:
-        added = expert.add_magmas(load_magmas(path))
+        added = expert.add_magmas(monoids(load_magmas(path), path))
         print(f"Seeded the expert with {added} magmas from {path}.")
     reduced = []
     if seed_context or etp_refutations:
@@ -573,7 +588,7 @@ def run_magma_exploration(
                         {by_ident[law] for law in e["negative"]},
                     ))
                 continue
-            for magma in load_magmas(path):
+            for magma in monoids(load_magmas(path), path):
                 tables.setdefault((magma.size, magma.table), magma)
         if axioms:
             kept = {key: m for key, m in tables.items() if all(m.holds(eq) for eq in assumed)}
@@ -1053,6 +1068,15 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--identity",
+        action="store_true",
+        help=(
+            "Explore among monoids: with the Vampire expert, every problem has "
+            "a constant e that is an identity, seeds without an identity are "
+            "dropped, and the truncated free monoids are tried."
+        ),
+    )
+    parser.add_argument(
         "--no-duality",
         action="store_true",
         help="Do not use the duality symmetry, so that the equations need not be closed under duality.",
@@ -1278,6 +1302,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 undecided=args.undecided,
                 answer_cache=args.answer_cache,
                 seed_confirmed=args.seed_confirmed,
+                identity=args.identity,
             )
         finally:
             sys.stdout = sys.__stdout__

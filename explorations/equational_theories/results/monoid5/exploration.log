@@ -1,0 +1,582 @@
+======================================================================
+EQUATIONAL THEORIES PROJECT (ETP) — MAGMA EXPLORATION
+Equations File:           equations_monoid5.json
+Duality Symmetry Enabled: True
+Objects:                  monoids (with an identity)
+Expert:                   Vampire, 10 s to prove (3 s on all cores first), 1 s and 300 s for a model, 0 s per other law of a free magma, Mace4 600 s for models, simplified premises for models, truncated free monoids of up to 20000 words, E 2 s per law, Prover9 5 s per law
+Answer Cache:             explorations/equational_theories/results/monoid5_answer_cache.jsonl
+Question Reporting:       every 1
+Background Implications:  off
+Results Directory:        explorations/equational_theories/results/monoid5
+======================================================================
+
+Exploring 444 Equational Laws:
+  - Eq1: x = x
+  - Eq2: x = y
+  - Eq3: x = (x * x)
+  - Eq4: x = (x * y)
+  - Eq5: x = (y * x)
+  - Eq8: x = (x * (x * x))
+  - Eq10: x = (x * (y * x))
+  - Eq11: x = (x * (y * y))
+  - Eq14: x = (y * (x * y))
+  - Eq16: x = (y * (y * x))
+  - Eq38: (x * x) = (x * y)
+  - Eq39: (x * x) = (y * x)
+  - Eq40: (x * x) = (y * y)
+  - Eq41: (x * x) = (y * z)
+  - Eq43: (x * y) = (y * x)
+  - Eq47: x = (x * (x * (x * x)))
+  - Eq56: x = (x * (y * (y * y)))
+  - Eq66: x = (y * (x * (y * y)))
+  - Eq73: x = (y * (y * (x * y)))
+  - Eq75: x = (y * (y * (y * x)))
+  - Eq307: (x * x) = (x * (x * x))
+  - Eq308: (x * x) = (x * (x * y))
+  - Eq309: (x * x) = (x * (y * x))
+  - Eq310: (x * x) = (x * (y * y))
+  - Eq311: (x * x) = (x * (y * z))
+  - Eq312: (x * x) = (y * (x * x))
+  - Eq313: (x * x) = (y * (x * y))
+  - Eq314: (x * x) = (y * (x * z))
+  - Eq315: (x * x) = (y * (y * x))
+  - Eq316: (x * x) = (y * (y * y))
+  - Eq318: (x * x) = (y * (z * x))
+  - Eq325: (x * y) = (x * (y * x))
+  - Eq326: (x * y) = (x * (y * y))
+  - Eq327: (x * y) = (x * (y * z))
+  - Eq329: (x * y) = (x * (z * y))
+  - Eq3345: (x * y) = (y * (x * (y * x)))
+  - Eq333: (x * y) = (y * (x * y))
+  - Eq343: (x * y) = (z * (x * y))
+  - Eq323: (x * (x * y)) = (x * y)
+  - Eq411: x = (x * (x * (x * (x * x))))
+  - Eq419: x = (x * (x * (y * (y * x))))
+  - Eq436: x = (x * (y * (y * (x * x))))
+  - Eq429: x = (x * (y * (x * (y * x))))
+  - Eq440: x = (x * (y * (y * (y * y))))
+  - Eq477: x = (y * (x * (y * (y * y))))
+  - Eq511: x = (y * (y * (y * (x * y))))
+  - Eq504: x = (y * (y * (x * (y * y))))
+  - Eq513: x = (y * (y * (y * (y * x))))
+  - Eq3253: (x * x) = (x * (x * (x * x)))
+  - Eq3255: (x * x) = (x * (x * (y * x)))
+  - Eq3256: (x * x) = (x * (x * (y * y)))
+  - Eq3258: (x * x) = (x * (y * (x * x)))
+  - Eq3259: (x * x) = (x * (y * (x * y)))
+  - Eq3260: (x * x) = (x * (y * (x * z)))
+  - Eq3261: (x * x) = (x * (y * (y * x)))
+  - Eq3264: (x * x) = (x * (y * (z * x)))
+  - Eq3265: (x * x) = (x * (y * (z * y)))
+  - Eq3267: (x * x) = (x * (y * (z * w)))
+  - Eq3271: (x * x) = (y * (x * (y * x)))
+  - Eq3273: (x * x) = (y * (x * (y * z)))
+  - Eq3274: (x * x) = (y * (x * (z * x)))
+  - Eq3301: (x * x) = (y * (z * (w * y)))
+  - Eq3304: (x * x) = (y * (z * (w * u)))
+  - Eq3278: (x * x) = (y * (y * (x * x)))
+  - Eq3290: (x * x) = (y * (z * (x * z)))
+  - Eq3292: (x * x) = (y * (z * (y * x)))
+  - Eq3300: (x * x) = (y * (z * (w * x)))
+  - Eq3315: (x * y) = (x * (y * (x * x)))
+  - Eq3316: (x * y) = (x * (y * (x * y)))
+  - Eq3319: (x * y) = (x * (y * (y * y)))
+  - Eq3322: (x * y) = (x * (y * (z * y)))
+  - Eq3323: (x * y) = (x * (y * (z * z)))
+  - Eq3326: (x * y) = (x * (z * (x * y)))
+  - Eq3331: (x * y) = (x * (z * (y * z)))
+  - Eq3334: (x * y) = (x * (z * (z * y)))
+  - Eq3342: (x * y) = (y * (x * (x * x)))
+  - Eq3355: (x * (x * (x * y))) = (y * x)
+  - Eq3346: (x * y) = (y * (x * (y * y)))
+  - Eq3370: (x * y) = (y * (z * (z * x)))
+  - Eq3388: (x * y) = (z * (x * (z * y)))
+  - Eq4268: (x * (x * x)) = (x * (x * y))
+  - Eq4269: (x * (x * x)) = (x * (y * x))
+  - Eq4270: (x * (x * x)) = (x * (y * y))
+  - Eq4271: (x * (x * x)) = (x * (y * z))
+  - Eq4272: (x * (x * x)) = (y * (x * x))
+  - Eq4273: (x * (x * x)) = (y * (x * y))
+  - Eq4274: (x * (x * x)) = (y * (x * z))
+  - Eq4275: (x * (x * x)) = (y * (y * x))
+  - Eq4276: (x * (x * x)) = (y * (y * y))
+  - Eq4277: (x * (x * x)) = (y * (y * z))
+  - Eq4278: (x * (x * x)) = (y * (z * x))
+  - Eq4279: (x * (x * x)) = (y * (z * y))
+  - Eq4280: (x * (x * x)) = (y * (z * z))
+  - Eq4283: (x * (x * y)) = (x * (y * x))
+  - Eq4284: (x * (x * y)) = (x * (y * y))
+  - Eq4286: (x * (x * y)) = (x * (z * x))
+  - Eq4360: (x * (y * z)) = (x * (w * z))
+  - Eq4288: (x * (x * y)) = (x * (z * z))
+  - Eq4290: (x * (x * y)) = (y * (x * x))
+  - Eq4291: (x * (x * y)) = (y * (x * y))
+  - Eq4293: (x * (x * y)) = (y * (y * x))
+  - Eq4296: (x * (x * y)) = (y * (z * y))
+  - Eq4297: (x * (x * y)) = (y * (z * z))
+  - Eq4299: (x * (x * y)) = (z * (x * x))
+  - Eq4300: (x * (x * y)) = (z * (x * y))
+  - Eq4301: (x * (x * y)) = (z * (x * z))
+  - Eq4304: (x * (x * y)) = (z * (y * y))
+  - Eq4305: (x * (x * y)) = (z * (y * z))
+  - Eq4314: (x * (y * x)) = (x * (y * y))
+  - Eq4339: (x * (y * y)) = (x * (y * z))
+  - Eq4318: (x * (y * x)) = (x * (z * z))
+  - Eq4320: (x * (y * x)) = (y * (x * x))
+  - Eq4321: (x * (y * x)) = (y * (x * y))
+  - Eq4325: (x * (y * x)) = (y * (z * z))
+  - Eq4327: (x * (y * x)) = (z * (x * x))
+  - Eq4331: (x * (y * x)) = (z * (y * y))
+  - Eq4343: (x * (y * y)) = (y * (x * x))
+  - Eq4358: (x * (y * z)) = (x * (z * y))
+  - Eq4362: (x * (y * z)) = (y * (x * z))
+  - Eq4364: (x * (y * z)) = (y * (z * x))
+  - Eq4369: (x * (y * z)) = (z * (y * x))
+  - Eq3306: (x * (x * (x * y))) = (x * y)
+  - Eq3308: (x * (x * (y * x))) = (x * y)
+  - Eq3353: (x * (x * (y * x))) = (y * x)
+  - Eq3309: (x * (x * (y * y))) = (x * y)
+  - Eq3414: (x * (x * (y * z))) = (y * z)
+  - x = xxxxxx: x = (x * (x * (x * (x * (x * x)))))
+  - x = xyyyyy: x = (x * (y * (y * (y * (y * y)))))
+  - x = yxyyyy: x = (y * (x * (y * (y * (y * y)))))
+  - x = yyyyxy: x = (y * (y * (y * (y * (x * y)))))
+  - x = yyyyyx: x = (y * (y * (y * (y * (y * x)))))
+  - xx = xxxxx: (x * x) = (x * (x * (x * (x * x))))
+  - xx = xxyxx: (x * x) = (x * (x * (y * (x * x))))
+  - xx = xxyyy: (x * x) = (x * (x * (y * (y * y))))
+  - xx = xyxyx: (x * x) = (x * (y * (x * (y * x))))
+  - xx = xyxyy: (x * x) = (x * (y * (x * (y * y))))
+  - xx = xyxzx: (x * x) = (x * (y * (x * (z * x))))
+  - xx = xyxzy: (x * x) = (x * (y * (x * (z * y))))
+  - xx = xyxzw: (x * x) = (x * (y * (x * (z * w))))
+  - xx = xyyyx: (x * x) = (x * (y * (y * (y * x))))
+  - xx = xyzxy: (x * x) = (x * (y * (z * (x * y))))
+  - xx = xyzxz: (x * x) = (x * (y * (z * (x * z))))
+  - xx = xyzxw: (x * x) = (x * (y * (z * (x * w))))
+  - xx = xyzyx: (x * x) = (x * (y * (z * (y * x))))
+  - xx = xyzyw: (x * x) = (x * (y * (z * (y * w))))
+  - xx = xyzwx: (x * x) = (x * (y * (z * (w * x))))
+  - xx = xyzwy: (x * x) = (x * (y * (z * (w * y))))
+  - xx = xyzwz: (x * x) = (x * (y * (z * (w * z))))
+  - xx = xyzwu: (x * x) = (x * (y * (z * (w * u))))
+  - xx = yxxyy: (x * x) = (y * (x * (x * (y * y))))
+  - xx = yyxxy: (x * x) = (y * (y * (x * (x * y))))
+  - xx = yxyxy: (x * x) = (y * (x * (y * (x * y))))
+  - xx = yyxyx: (x * x) = (y * (y * (x * (y * x))))
+  - xx = yxyzx: (x * x) = (y * (x * (y * (z * x))))
+  - xx = yzywy: (x * x) = (y * (z * (y * (w * y))))
+  - xx = yxyzw: (x * x) = (y * (x * (y * (z * w))))
+  - xx = yxzxy: (x * x) = (y * (x * (z * (x * y))))
+  - xx = yxzxw: (x * x) = (y * (x * (z * (x * w))))
+  - xx = yxzyx: (x * x) = (y * (x * (z * (y * x))))
+  - xx = yxzyz: (x * x) = (y * (x * (z * (y * z))))
+  - xx = yxzyw: (x * x) = (y * (x * (z * (y * w))))
+  - xx = yxzwx: (x * x) = (y * (x * (z * (w * x))))
+  - xx = yzxwy: (x * x) = (y * (z * (x * (w * y))))
+  - xx = yzwxw: (x * x) = (y * (z * (w * (x * w))))
+  - xx = yzxwu: (x * x) = (y * (z * (x * (w * u))))
+  - xx = yyyxx: (x * x) = (y * (y * (y * (x * x))))
+  - xx = yzxyx: (x * x) = (y * (z * (x * (y * x))))
+  - xx = yzxyz: (x * x) = (y * (z * (x * (y * z))))
+  - xx = yzxwx: (x * x) = (y * (z * (x * (w * x))))
+  - xx = yzwxz: (x * x) = (y * (z * (w * (x * z))))
+  - xx = yzyxz: (x * x) = (y * (z * (y * (x * z))))
+  - xx = yzywx: (x * x) = (y * (z * (y * (w * x))))
+  - xx = yzwyx: (x * x) = (y * (z * (w * (y * x))))
+  - xx = yzwzx: (x * x) = (y * (z * (w * (z * x))))
+  - xx = yzwux: (x * x) = (y * (z * (w * (u * x))))
+  - xy = xyxxx: (x * y) = (x * (y * (x * (x * x))))
+  - xy = xyxyy: (x * y) = (x * (y * (x * (y * y))))
+  - xy = xyyyy: (x * y) = (x * (y * (y * (y * y))))
+  - xy = xyzxy: (x * y) = (x * (y * (z * (x * y))))
+  - xy = xyzzz: (x * y) = (x * (y * (z * (z * z))))
+  - xy = xzyzz: (x * y) = (x * (z * (y * (z * z))))
+  - xy = xzzzy: (x * y) = (x * (z * (z * (z * y))))
+  - xy = yxxxx: (x * y) = (y * (x * (x * (x * x))))
+  - xxxxy = yx: (x * (x * (x * (x * y)))) = (y * x)
+  - xy = yxxyy: (x * y) = (y * (x * (x * (y * y))))
+  - xy = yxyyy: (x * y) = (y * (x * (y * (y * y))))
+  - xy = yzzzx: (x * y) = (y * (z * (z * (z * x))))
+  - xxyxz = yz: (x * (x * (y * (x * z)))) = (y * z)
+  - xxx = xxxx: (x * (x * x)) = (x * (x * (x * x)))
+  - xxx = xxxy: (x * (x * x)) = (x * (x * (x * y)))
+  - xxx = xxyx: (x * (x * x)) = (x * (x * (y * x)))
+  - xxx = xxyy: (x * (x * x)) = (x * (x * (y * y)))
+  - xxx = xxyz: (x * (x * x)) = (x * (x * (y * z)))
+  - xxx = xyxx: (x * (x * x)) = (x * (y * (x * x)))
+  - xxx = xyxy: (x * (x * x)) = (x * (y * (x * y)))
+  - xxx = xyxz: (x * (x * x)) = (x * (y * (x * z)))
+  - xxx = xyyx: (x * (x * x)) = (x * (y * (y * x)))
+  - xxx = xyyy: (x * (x * x)) = (x * (y * (y * y)))
+  - xxx = xyyz: (x * (x * x)) = (x * (y * (y * z)))
+  - xxx = xyzx: (x * (x * x)) = (x * (y * (z * x)))
+  - xxx = xyzy: (x * (x * x)) = (x * (y * (z * y)))
+  - xxx = xyzz: (x * (x * x)) = (x * (y * (z * z)))
+  - xxx = xyzw: (x * (x * x)) = (x * (y * (z * w)))
+  - xxx = yxxx: (x * (x * x)) = (y * (x * (x * x)))
+  - xxx = yxxy: (x * (x * x)) = (y * (x * (x * y)))
+  - xxx = yxxz: (x * (x * x)) = (y * (x * (x * z)))
+  - xxx = yxyx: (x * (x * x)) = (y * (x * (y * x)))
+  - xxx = yxyy: (x * (x * x)) = (y * (x * (y * y)))
+  - xxx = yxyz: (x * (x * x)) = (y * (x * (y * z)))
+  - xxx = yxzx: (x * (x * x)) = (y * (x * (z * x)))
+  - xxx = yzwy: (x * (x * x)) = (y * (z * (w * y)))
+  - xxx = yxzz: (x * (x * x)) = (y * (x * (z * z)))
+  - xxx = yzwu: (x * (x * x)) = (y * (z * (w * u)))
+  - xxx = yyxx: (x * (x * x)) = (y * (y * (x * x)))
+  - xxx = yyxy: (x * (x * x)) = (y * (y * (x * y)))
+  - xxx = yyxz: (x * (x * x)) = (y * (y * (x * z)))
+  - xxx = yyyx: (x * (x * x)) = (y * (y * (y * x)))
+  - xxx = yyyy: (x * (x * x)) = (y * (y * (y * y)))
+  - xxx = yyzx: (x * (x * x)) = (y * (y * (z * x)))
+  - xxx = yyzz: (x * (x * x)) = (y * (y * (z * z)))
+  - xxx = yzxx: (x * (x * x)) = (y * (z * (x * x)))
+  - xxx = yzxz: (x * (x * x)) = (y * (z * (x * z)))
+  - xxx = yzyx: (x * (x * x)) = (y * (z * (y * x)))
+  - xxx = yzyz: (x * (x * x)) = (y * (z * (y * z)))
+  - xxx = yzzx: (x * (x * x)) = (y * (z * (z * x)))
+  - xxx = yzwx: (x * (x * x)) = (y * (z * (w * x)))
+  - xxy = xxyx: (x * (x * y)) = (x * (x * (y * x)))
+  - xxy = xxyy: (x * (x * y)) = (x * (x * (y * y)))
+  - xxy = xxyz: (x * (x * y)) = (x * (x * (y * z)))
+  - xxy = xxzy: (x * (x * y)) = (x * (x * (z * y)))
+  - xxy = xyxx: (x * (x * y)) = (x * (y * (x * x)))
+  - xxy = xyxy: (x * (x * y)) = (x * (y * (x * y)))
+  - xxy = xyxz: (x * (x * y)) = (x * (y * (x * z)))
+  - xxy = xyyx: (x * (x * y)) = (x * (y * (y * x)))
+  - xxy = xyyy: (x * (x * y)) = (x * (y * (y * y)))
+  - xxy = xyyz: (x * (x * y)) = (x * (y * (y * z)))
+  - xxy = xyzx: (x * (x * y)) = (x * (y * (z * x)))
+  - xxy = xyzy: (x * (x * y)) = (x * (y * (z * y)))
+  - xxy = xyzz: (x * (x * y)) = (x * (y * (z * z)))
+  - xxy = xyzw: (x * (x * y)) = (x * (y * (z * w)))
+  - xxy = xzxx: (x * (x * y)) = (x * (z * (x * x)))
+  - xxy = xzxy: (x * (x * y)) = (x * (z * (x * y)))
+  - xxy = xzxz: (x * (x * y)) = (x * (z * (x * z)))
+  - xxy = xzyy: (x * (x * y)) = (x * (z * (y * y)))
+  - xxy = xzyz: (x * (x * y)) = (x * (z * (y * z)))
+  - xxy = xzzy: (x * (x * y)) = (x * (z * (z * y)))
+  - xxy = xzwy: (x * (x * y)) = (x * (z * (w * y)))
+  - xxy = yxxx: (x * (x * y)) = (y * (x * (x * x)))
+  - xxy = yxxy: (x * (x * y)) = (y * (x * (x * y)))
+  - xxy = yxyx: (x * (x * y)) = (y * (x * (y * x)))
+  - xxy = yxyy: (x * (x * y)) = (y * (x * (y * y)))
+  - xxy = yxyz: (x * (x * y)) = (y * (x * (y * z)))
+  - xxy = yxzx: (x * (x * y)) = (y * (x * (z * x)))
+  - xxy = yxzy: (x * (x * y)) = (y * (x * (z * y)))
+  - xxy = yxzz: (x * (x * y)) = (y * (x * (z * z)))
+  - xxy = yxzw: (x * (x * y)) = (y * (x * (z * w)))
+  - xxy = yyxx: (x * (x * y)) = (y * (y * (x * x)))
+  - xxy = yyxy: (x * (x * y)) = (y * (y * (x * y)))
+  - xxy = yyzy: (x * (x * y)) = (y * (y * (z * y)))
+  - xxy = yzxy: (x * (x * y)) = (y * (z * (x * y)))
+  - xxy = yzyy: (x * (x * y)) = (y * (z * (y * y)))
+  - xxy = yzyz: (x * (x * y)) = (y * (z * (y * z)))
+  - xxy = zxxy: (x * (x * y)) = (z * (x * (x * y)))
+  - xxy = zxyy: (x * (x * y)) = (z * (x * (y * y)))
+  - xxy = zxyz: (x * (x * y)) = (z * (x * (y * z)))
+  - xxy = zxzy: (x * (x * y)) = (z * (x * (z * y)))
+  - xxy = zxzz: (x * (x * y)) = (z * (x * (z * z)))
+  - xxy = zxwy: (x * (x * y)) = (z * (x * (w * y)))
+  - xxy = zyxy: (x * (x * y)) = (z * (y * (x * y)))
+  - xxy = zyzy: (x * (x * y)) = (z * (y * (z * y)))
+  - xxy = zywy: (x * (x * y)) = (z * (y * (w * y)))
+  - xxy = zzxy: (x * (x * y)) = (z * (z * (x * y)))
+  - xxy = zwxy: (x * (x * y)) = (z * (w * (x * y)))
+  - xyx = xyxx: (x * (y * x)) = (x * (y * (x * x)))
+  - xyx = xyxy: (x * (y * x)) = (x * (y * (x * y)))
+  - xyx = xyxz: (x * (y * x)) = (x * (y * (x * z)))
+  - xyx = xyyx: (x * (y * x)) = (x * (y * (y * x)))
+  - xyx = xyyy: (x * (y * x)) = (x * (y * (y * y)))
+  - xyx = xyyz: (x * (y * x)) = (x * (y * (y * z)))
+  - xyx = xyzx: (x * (y * x)) = (x * (y * (z * x)))
+  - xyx = xyzy: (x * (y * x)) = (x * (y * (z * y)))
+  - xyx = xyzz: (x * (y * x)) = (x * (y * (z * z)))
+  - xyx = xyzw: (x * (y * x)) = (x * (y * (z * w)))
+  - xyx = xzxy: (x * (y * x)) = (x * (z * (x * y)))
+  - xyx = xzyx: (x * (y * x)) = (x * (z * (y * x)))
+  - xyx = xzyy: (x * (y * x)) = (x * (z * (y * y)))
+  - xyx = xzyw: (x * (y * x)) = (x * (z * (y * w)))
+  - xyx = xzzy: (x * (y * x)) = (x * (z * (z * y)))
+  - xyx = yxxx: (x * (y * x)) = (y * (x * (x * x)))
+  - xyx = yxxy: (x * (y * x)) = (y * (x * (x * y)))
+  - xyx = zxxw: (x * (y * x)) = (z * (x * (x * w)))
+  - xyx = yxyx: (x * (y * x)) = (y * (x * (y * x)))
+  - xyx = yxzx: (x * (y * x)) = (y * (x * (z * x)))
+  - xyx = yxzz: (x * (y * x)) = (y * (x * (z * z)))
+  - xyx = zwuv: (x * (y * x)) = (z * (w * (u * v)))
+  - xyx = yzxx: (x * (y * x)) = (y * (z * (x * x)))
+  - xyx = yzyx: (x * (y * x)) = (y * (z * (y * x)))
+  - xyx = yzzx: (x * (y * x)) = (y * (z * (z * x)))
+  - xyx = zywx: (x * (y * x)) = (z * (y * (w * x)))
+  - xyx = zxyx: (x * (y * x)) = (z * (x * (y * x)))
+  - xyx = zyyx: (x * (y * x)) = (z * (y * (y * x)))
+  - xyx = zwyx: (x * (y * x)) = (z * (w * (y * x)))
+  - xyy = xyyx: (x * (y * y)) = (x * (y * (y * x)))
+  - xyy = xyyy: (x * (y * y)) = (x * (y * (y * y)))
+  - xyy = xyyz: (x * (y * y)) = (x * (y * (y * z)))
+  - xyy = xyzx: (x * (y * y)) = (x * (y * (z * x)))
+  - xyy = xyzy: (x * (y * y)) = (x * (y * (z * y)))
+  - xyy = xyzz: (x * (y * y)) = (x * (y * (z * z)))
+  - xyy = xyzw: (x * (y * y)) = (x * (y * (z * w)))
+  - xyy = xzyx: (x * (y * y)) = (x * (z * (y * x)))
+  - xyy = xzyy: (x * (y * y)) = (x * (z * (y * y)))
+  - xyy = xzyz: (x * (y * y)) = (x * (z * (y * z)))
+  - xyy = xzyw: (x * (y * y)) = (x * (z * (y * w)))
+  - xyxx = xzz: (x * (y * (x * x))) = (x * (z * z))
+  - xyy = xzzy: (x * (y * y)) = (x * (z * (z * y)))
+  - xyy = xzwy: (x * (y * y)) = (x * (z * (w * y)))
+  - xxyy = yxx: (x * (x * (y * y))) = (y * (x * x))
+  - xyy = yxxy: (x * (y * y)) = (y * (x * (x * y)))
+  - xyy = zxyx: (x * (y * y)) = (z * (x * (y * x)))
+  - xyy = yzxy: (x * (y * y)) = (y * (z * (x * y)))
+  - xyy = zwyx: (x * (y * y)) = (z * (w * (y * x)))
+  - xyy = zxxy: (x * (y * y)) = (z * (x * (x * y)))
+  - xyy = zxyy: (x * (y * y)) = (z * (x * (y * y)))
+  - xyy = zxyz: (x * (y * y)) = (z * (x * (y * z)))
+  - xyy = zwxy: (x * (y * y)) = (z * (w * (x * y)))
+  - xyy = zyxy: (x * (y * y)) = (z * (y * (x * y)))
+  - xyz = xyzx: (x * (y * z)) = (x * (y * (z * x)))
+  - xyz = xyzy: (x * (y * z)) = (x * (y * (z * y)))
+  - xyz = xyzz: (x * (y * z)) = (x * (y * (z * z)))
+  - xyz = xyzw: (x * (y * z)) = (x * (y * (z * w)))
+  - xyz = xywz: (x * (y * z)) = (x * (y * (w * z)))
+  - xyz = xzyx: (x * (y * z)) = (x * (z * (y * x)))
+  - xyz = xzyy: (x * (y * z)) = (x * (z * (y * y)))
+  - xyz = xzyz: (x * (y * z)) = (x * (z * (y * z)))
+  - xyz = xwyz: (x * (y * z)) = (x * (w * (y * z)))
+  - xyz = yxzy: (x * (y * z)) = (y * (x * (z * y)))
+  - xyz = zyxz: (x * (y * z)) = (z * (y * (x * z)))
+  - xyz = zxyz: (x * (y * z)) = (z * (x * (y * z)))
+  - xyz = wxyz: (x * (y * z)) = (w * (x * (y * z)))
+  - xxxy = xxy: (x * (x * (x * y))) = (x * (x * y))
+  - xxxy = xyx: (x * (x * (x * y))) = (x * (y * x))
+  - xxxy = xyy: (x * (x * (x * y))) = (x * (y * y))
+  - xxxy = yxx: (x * (x * (x * y))) = (y * (x * x))
+  - xxxy = yxy: (x * (x * (x * y))) = (y * (x * y))
+  - xxyx = xyx: (x * (x * (y * x))) = (x * (y * x))
+  - xxyx = xyy: (x * (x * (y * x))) = (x * (y * y))
+  - xxyx = xzz: (x * (x * (y * x))) = (x * (z * z))
+  - xxyx = yxx: (x * (x * (y * x))) = (y * (x * x))
+  - xxyx = zyy: (x * (x * (y * x))) = (z * (y * y))
+  - xxyx = zxx: (x * (x * (y * x))) = (z * (x * x))
+  - xxyy = xyx: (x * (x * (y * y))) = (x * (y * x))
+  - xxyy = xyy: (x * (x * (y * y))) = (x * (y * y))
+  - xxyy = xzx: (x * (x * (y * y))) = (x * (z * x))
+  - xxyy = yxy: (x * (x * (y * y))) = (y * (x * y))
+  - xxyy = yzy: (x * (x * (y * y))) = (y * (z * y))
+  - xxyy = zwz: (x * (x * (y * y))) = (z * (w * z))
+  - xxyz = xzx: (x * (x * (y * z))) = (x * (z * x))
+  - xxyz = xyy: (x * (x * (y * z))) = (x * (y * y))
+  - xxyz = xyz: (x * (x * (y * z))) = (x * (y * z))
+  - xxyz = xzz: (x * (x * (y * z))) = (x * (z * z))
+  - xxyz = zyy: (x * (x * (y * z))) = (z * (y * y))
+  - xxyz = yzy: (x * (x * (y * z))) = (y * (z * y))
+  - xxyz = yxz: (x * (x * (y * z))) = (y * (x * z))
+  - xxyz = yzz: (x * (x * (y * z))) = (y * (z * z))
+  - xxyz = zxz: (x * (x * (y * z))) = (z * (x * z))
+  - xxyz = zyz: (x * (x * (y * z))) = (z * (y * z))
+  - xyxx = xyy: (x * (y * (x * x))) = (x * (y * y))
+  - xyxx = yxx: (x * (y * (x * x))) = (y * (x * x))
+  - xyxy = xyy: (x * (y * (x * y))) = (x * (y * y))
+  - xyxy = xzz: (x * (y * (x * y))) = (x * (z * z))
+  - xyxy = yxx: (x * (y * (x * y))) = (y * (x * x))
+  - xyxy = yzz: (x * (y * (x * y))) = (y * (z * z))
+  - xyxy = zyy: (x * (y * (x * y))) = (z * (y * y))
+  - xyxz = xyy: (x * (y * (x * z))) = (x * (y * y))
+  - xyxz = xyz: (x * (y * (x * z))) = (x * (y * z))
+  - xyxz = xzz: (x * (y * (x * z))) = (x * (z * z))
+  - xyxz = xww: (x * (y * (x * z))) = (x * (w * w))
+  - xyxz = zxx: (x * (y * (x * z))) = (z * (x * x))
+  - xyxz = yxz: (x * (y * (x * z))) = (y * (x * z))
+  - xyxz = yzz: (x * (y * (x * z))) = (y * (z * z))
+  - xyyz = xyz: (x * (y * (y * z))) = (x * (y * z))
+  - xxxxy = xy: (x * (x * (x * (x * y)))) = (x * y)
+  - xxxyx = xy: (x * (x * (x * (y * x)))) = (x * y)
+  - xxxyx = yx: (x * (x * (x * (y * x)))) = (y * x)
+  - xxxyz = yz: (x * (x * (x * (y * z)))) = (y * z)
+  - xxyxy = xy: (x * (x * (y * (x * y)))) = (x * y)
+  - xxyyx = xy: (x * (x * (y * (y * x)))) = (x * y)
+  - Eq4512: (x * (y * z)) = ((x * y) * z)
+  - x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x))))))
+  - x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y))))))
+  - x = yyyyzzx: x = (y * (y * (y * (y * (z * (z * x))))))
+  - x = xyyzzzz: x = (x * (y * (y * (z * (z * (z * z))))))
+  - x = yyyzyzx: x = (y * (y * (y * (z * (y * (z * x))))))
+  - x = xyzyzzz: x = (x * (y * (z * (y * (z * (z * z))))))
+  - x = yyyzzyx: x = (y * (y * (y * (z * (z * (y * x))))))
+  - x = xyzzyyy: x = (x * (y * (z * (z * (y * (y * y))))))
+  - x = yyyzzzx: x = (y * (y * (y * (z * (z * (z * x))))))
+  - x = xyyyzzz: x = (x * (y * (y * (y * (z * (z * z))))))
+  - x = yyzyyzx: x = (y * (y * (z * (y * (y * (z * x))))))
+  - x = xyzzyzz: x = (x * (y * (z * (z * (y * (z * z))))))
+  - x = yyzyzyx: x = (y * (y * (z * (y * (z * (y * x))))))
+  - x = xyzyzyy: x = (x * (y * (z * (y * (z * (y * y))))))
+  - x = yyzyzzx: x = (y * (y * (z * (y * (z * (z * x))))))
+  - x = xyyzyzz: x = (x * (y * (y * (z * (y * (z * z))))))
+  - x = yyzzyyx: x = (y * (y * (z * (z * (y * (y * x))))))
+  - x = xyyzzyy: x = (x * (y * (y * (z * (z * (y * y))))))
+  - x = yyzzyzx: x = (y * (y * (z * (z * (y * (z * x))))))
+  - x = xyzyyzz: x = (x * (y * (z * (y * (y * (z * z))))))
+  - x = yyzzzyx: x = (y * (y * (z * (z * (z * (y * x))))))
+  - x = xyzzzyy: x = (x * (y * (z * (z * (z * (y * y))))))
+  - x = yyzzwwx: x = (y * (y * (z * (z * (w * (w * x))))))
+  - x = xyyzzww: x = (x * (y * (y * (z * (z * (w * w))))))
+  - x = yyzwzwx: x = (y * (y * (z * (w * (z * (w * x))))))
+  - x = xyzyzww: x = (x * (y * (z * (y * (z * (w * w))))))
+  - x = yyzwwzx: x = (y * (y * (z * (w * (w * (z * x))))))
+  - x = xyzzyww: x = (x * (y * (z * (z * (y * (w * w))))))
+  - x = yzyyyzx: x = (y * (z * (y * (y * (y * (z * x))))))
+  - x = xyzzzyz: x = (x * (y * (z * (z * (z * (y * z))))))
+  - x = yzyyzyx: x = (y * (z * (y * (y * (z * (y * x))))))
+  - x = xyzyyzy: x = (x * (y * (z * (y * (y * (z * y))))))
+  - x = yzyzyzx: x = (y * (z * (y * (z * (y * (z * x))))))
+  - x = xyzyzyz: x = (x * (y * (z * (y * (z * (y * z))))))
+  - x = yzyzzyx: x = (y * (z * (y * (z * (z * (y * x))))))
+  - x = xyzzyzy: x = (x * (y * (z * (z * (y * (z * y))))))
+  - x = yzywzwx: x = (y * (z * (y * (w * (z * (w * x))))))
+  - x = xyzywzw: x = (x * (y * (z * (y * (w * (z * w))))))
+  - x = yzywwzx: x = (y * (z * (y * (w * (w * (z * x))))))
+  - x = xyzzwyw: x = (x * (y * (z * (z * (w * (y * w))))))
+  - x = yzzyyzx: x = (y * (z * (z * (y * (y * (z * x))))))
+  - x = xyzzyyz: x = (x * (y * (z * (z * (y * (y * z))))))
+  - x = yzzzzyx: x = (y * (z * (z * (z * (z * (y * x))))))
+  - x = xyzzzzy: x = (x * (y * (z * (z * (z * (z * y))))))
+  - x = yzzwwyx: x = (y * (z * (z * (w * (w * (y * x))))))
+  - x = xyzzwwy: x = (x * (y * (z * (z * (w * (w * y))))))
+  - x = yzwyzwx: x = (y * (z * (w * (y * (z * (w * x))))))
+  - x = xyzwyzw: x = (x * (y * (z * (w * (y * (z * w))))))
+  - x = yzwywzx: x = (y * (z * (w * (y * (w * (z * x))))))
+  - x = xyzwzyw: x = (x * (y * (z * (w * (z * (y * w))))))
+  - x = yzwzwyx: x = (y * (z * (w * (z * (w * (y * x))))))
+  - x = xyzwzwy: x = (x * (y * (z * (w * (z * (w * y))))))
+  - x = yzwwyzx: x = (y * (z * (w * (w * (y * (z * x))))))
+  - x = xyzwwyz: x = (x * (y * (z * (w * (w * (y * z))))))
+  - x = yzwwzyx: x = (y * (z * (w * (w * (z * (y * x))))))
+  - x = xyzwwzy: x = (x * (y * (z * (w * (w * (z * y))))))
+
+Took 4204 Background Implications from explorations/equational_theories/background_monoid5.json.
+
+Assumed in Every Object:  Eq4512: (x * (y * z)) = ((x * y) * z)
+Dropped 0 of the 543 magmas to seed, which violate an axiom.
+Seeded the context with 19 of 543 magmas, the others being redundant.
+
+Starting Attribute Exploration...
+
+Number of implications: 4290
+Number of objects: 25
+Question 1: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), xxx = xxxx: (x * (x * x)) = (x * (x * (x * x))), Eq1: x = x, Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xxxxxx: x = (x * (x * (x * (x * (x * x))))), x = xyyyyy: x = (x * (y * (y * (y * (y * y))))), x = xyyyzzz: x = (x * (y * (y * (y * (z * (z * z)))))), x = xyyzyzz: x = (x * (y * (y * (z * (y * (z * z)))))), x = xyyzzww: x = (x * (y * (y * (z * (z * (w * w)))))), x = xyyzzyy: x = (x * (y * (y * (z * (z * (y * y)))))), x = xyyzzzz: x = (x * (y * (y * (z * (z * (z * z)))))), x = xyzwwyz: x = (x * (y * (z * (w * (w * (y * z)))))), x = xyzwwzy: x = (x * (y * (z * (w * (w * (z * y)))))), x = xyzwyzw: x = (x * (y * (z * (w * (y * (z * w)))))), x = xyzwzwy: x = (x * (y * (z * (w * (z * (w * y)))))), x = xyzwzyw: x = (x * (y * (z * (w * (z * (y * w)))))), x = xyzywzw: x = (x * (y * (z * (y * (w * (z * w)))))), x = xyzyyzy: x = (x * (y * (z * (y * (y * (z * y)))))), x = xyzyyzz: x = (x * (y * (z * (y * (y * (z * z)))))), x = xyzyzww: x = (x * (y * (z * (y * (z * (w * w)))))), x = xyzyzyy: x = (x * (y * (z * (y * (z * (y * y)))))), x = xyzyzyz: x = (x * (y * (z * (y * (z * (y * z)))))), x = xyzyzzz: x = (x * (y * (z * (y * (z * (z * z)))))), x = xyzzwwy: x = (x * (y * (z * (z * (w * (w * y)))))), x = xyzzwyw: x = (x * (y * (z * (z * (w * (y * w)))))), x = xyzzyww: x = (x * (y * (z * (z * (y * (w * w)))))), x = xyzzyyy: x = (x * (y * (z * (z * (y * (y * y)))))), x = xyzzyyz: x = (x * (y * (z * (z * (y * (y * z)))))), x = xyzzyzy: x = (x * (y * (z * (z * (y * (z * y)))))), x = xyzzyzz: x = (x * (y * (z * (z * (y * (z * z)))))), x = xyzzzyy: x = (x * (y * (z * (z * (z * (y * y)))))), x = xyzzzyz: x = (x * (y * (z * (z * (z * (y * z)))))), x = xyzzzzy: x = (x * (y * (z * (z * (z * (z * y)))))), x = yxyyyy: x = (y * (x * (y * (y * (y * y))))), x = yyyyxy: x = (y * (y * (y * (y * (x * y))))), x = yyyyyx: x = (y * (y * (y * (y * (y * x))))), x = yyyyzzx: x = (y * (y * (y * (y * (z * (z * x)))))), x = yyyzyzx: x = (y * (y * (y * (z * (y * (z * x)))))), x = yyyzzyx: x = (y * (y * (y * (z * (z * (y * x)))))), x = yyyzzzx: x = (y * (y * (y * (z * (z * (z * x)))))), x = yyzwwzx: x = (y * (y * (z * (w * (w * (z * x)))))), x = yyzwzwx: x = (y * (y * (z * (w * (z * (w * x)))))), x = yyzyyzx: x = (y * (y * (z * (y * (y * (z * x)))))), x = yyzyzyx: x = (y * (y * (z * (y * (z * (y * x)))))), x = yyzyzzx: x = (y * (y * (z * (y * (z * (z * x)))))), x = yyzzwwx: x = (y * (y * (z * (z * (w * (w * x)))))), x = yyzzyyx: x = (y * (y * (z * (z * (y * (y * x)))))), x = yyzzyzx: x = (y * (y * (z * (z * (y * (z * x)))))), x = yyzzzyx: x = (y * (y * (z * (z * (z * (y * x)))))), x = yzwwyzx: x = (y * (z * (w * (w * (y * (z * x)))))), x = yzwwzyx: x = (y * (z * (w * (w * (z * (y * x)))))), x = yzwywzx: x = (y * (z * (w * (y * (w * (z * x)))))), x = yzwyzwx: x = (y * (z * (w * (y * (z * (w * x)))))), x = yzwzwyx: x = (y * (z * (w * (z * (w * (y * x)))))), x = yzywwzx: x = (y * (z * (y * (w * (w * (z * x)))))), x = yzywzwx: x = (y * (z * (y * (w * (z * (w * x)))))), x = yzyyyzx: x = (y * (z * (y * (y * (y * (z * x)))))), x = yzyyzyx: x = (y * (z * (y * (y * (z * (y * x)))))), x = yzyzyzx: x = (y * (z * (y * (z * (y * (z * x)))))), x = yzyzzyx: x = (y * (z * (y * (z * (z * (y * x)))))), x = yzzwwyx: x = (y * (z * (z * (w * (w * (y * x)))))), x = yzzyyzx: x = (y * (z * (z * (y * (y * (z * x)))))), x = yzzzzyx: x = (y * (z * (z * (z * (z * (y * x)))))), xx = xxxxx: (x * x) = (x * (x * (x * (x * x)))), xx = xxyxx: (x * x) = (x * (x * (y * (x * x)))), xx = xxyyy: (x * x) = (x * (x * (y * (y * y)))), xx = xyxyx: (x * x) = (x * (y * (x * (y * x)))), xx = xyxyy: (x * x) = (x * (y * (x * (y * y)))), xx = xyxzw: (x * x) = (x * (y * (x * (z * w)))), xx = xyxzx: (x * x) = (x * (y * (x * (z * x)))), xx = xyxzy: (x * x) = (x * (y * (x * (z * y)))), xx = xyyyx: (x * x) = (x * (y * (y * (y * x)))), xx = xyzwu: (x * x) = (x * (y * (z * (w * u)))), xx = xyzwx: (x * x) = (x * (y * (z * (w * x)))), xx = xyzwy: (x * x) = (x * (y * (z * (w * y)))), xx = xyzwz: (x * x) = (x * (y * (z * (w * z)))), xx = xyzxw: (x * x) = (x * (y * (z * (x * w)))), xx = xyzxy: (x * x) = (x * (y * (z * (x * y)))), xx = xyzxz: (x * x) = (x * (y * (z * (x * z)))), xx = xyzyw: (x * x) = (x * (y * (z * (y * w)))), xx = xyzyx: (x * x) = (x * (y * (z * (y * x)))), xx = yxxyy: (x * x) = (y * (x * (x * (y * y)))), xx = yxyxy: (x * x) = (y * (x * (y * (x * y)))), xx = yxyzw: (x * x) = (y * (x * (y * (z * w)))), xx = yxyzx: (x * x) = (y * (x * (y * (z * x)))), xx = yxzwx: (x * x) = (y * (x * (z * (w * x)))), xx = yxzxw: (x * x) = (y * (x * (z * (x * w)))), xx = yxzxy: (x * x) = (y * (x * (z * (x * y)))), xx = yxzyw: (x * x) = (y * (x * (z * (y * w)))), xx = yxzyx: (x * x) = (y * (x * (z * (y * x)))), xx = yxzyz: (x * x) = (y * (x * (z * (y * z)))), xx = yyxxy: (x * x) = (y * (y * (x * (x * y)))), xx = yyxyx: (x * x) = (y * (y * (x * (y * x)))), xx = yyyxx: (x * x) = (y * (y * (y * (x * x)))), xx = yzwux: (x * x) = (y * (z * (w * (u * x)))), xx = yzwxw: (x * x) = (y * (z * (w * (x * w)))), xx = yzwxz: (x * x) = (y * (z * (w * (x * z)))), xx = yzwyx: (x * x) = (y * (z * (w * (y * x)))), xx = yzwzx: (x * x) = (y * (z * (w * (z * x)))), xx = yzxwu: (x * x) = (y * (z * (x * (w * u)))), xx = yzxwx: (x * x) = (y * (z * (x * (w * x)))), xx = yzxwy: (x * x) = (y * (z * (x * (w * y)))), xx = yzxyx: (x * x) = (y * (z * (x * (y * x)))), xx = yzxyz: (x * x) = (y * (z * (x * (y * z)))), xx = yzywx: (x * x) = (y * (z * (y * (w * x)))), xx = yzywy: (x * x) = (y * (z * (y * (w * y)))), xx = yzyxz: (x * x) = (y * (z * (y * (x * z)))), xxx = xxxy: (x * (x * x)) = (x * (x * (x * y))), xxx = xxyx: (x * (x * x)) = (x * (x * (y * x))), xxx = xxyy: (x * (x * x)) = (x * (x * (y * y))), xxx = xxyz: (x * (x * x)) = (x * (x * (y * z))), xxx = xyxx: (x * (x * x)) = (x * (y * (x * x))), xxx = xyxy: (x * (x * x)) = (x * (y * (x * y))), xxx = xyxz: (x * (x * x)) = (x * (y * (x * z))), xxx = xyyx: (x * (x * x)) = (x * (y * (y * x))), xxx = xyyy: (x * (x * x)) = (x * (y * (y * y))), xxx = xyyz: (x * (x * x)) = (x * (y * (y * z))), xxx = xyzw: (x * (x * x)) = (x * (y * (z * w))), xxx = xyzx: (x * (x * x)) = (x * (y * (z * x))), xxx = xyzy: (x * (x * x)) = (x * (y * (z * y))), xxx = xyzz: (x * (x * x)) = (x * (y * (z * z))), xxx = yxxx: (x * (x * x)) = (y * (x * (x * x))), xxx = yxxy: (x * (x * x)) = (y * (x * (x * y))), xxx = yxxz: (x * (x * x)) = (y * (x * (x * z))), xxx = yxyx: (x * (x * x)) = (y * (x * (y * x))), xxx = yxyy: (x * (x * x)) = (y * (x * (y * y))), xxx = yxyz: (x * (x * x)) = (y * (x * (y * z))), xxx = yxzx: (x * (x * x)) = (y * (x * (z * x))), xxx = yxzz: (x * (x * x)) = (y * (x * (z * z))), xxx = yyxx: (x * (x * x)) = (y * (y * (x * x))), xxx = yyxy: (x * (x * x)) = (y * (y * (x * y))), xxx = yyxz: (x * (x * x)) = (y * (y * (x * z))), xxx = yyyx: (x * (x * x)) = (y * (y * (y * x))), xxx = yyyy: (x * (x * x)) = (y * (y * (y * y))), xxx = yyzx: (x * (x * x)) = (y * (y * (z * x))), xxx = yyzz: (x * (x * x)) = (y * (y * (z * z))), xxx = yzwu: (x * (x * x)) = (y * (z * (w * u))), xxx = yzwx: (x * (x * x)) = (y * (z * (w * x))), xxx = yzwy: (x * (x * x)) = (y * (z * (w * y))), xxx = yzxx: (x * (x * x)) = (y * (z * (x * x))), xxx = yzxz: (x * (x * x)) = (y * (z * (x * z))), xxx = yzyx: (x * (x * x)) = (y * (z * (y * x))), xxx = yzyz: (x * (x * x)) = (y * (z * (y * z))), xxx = yzzx: (x * (x * x)) = (y * (z * (z * x))), xxxxy = xy: (x * (x * (x * (x * y)))) = (x * y), xxxxy = yx: (x * (x * (x * (x * y)))) = (y * x), xxxy = xxy: (x * (x * (x * y))) = (x * (x * y)), xxxy = xyx: (x * (x * (x * y))) = (x * (y * x)), xxxy = xyy: (x * (x * (x * y))) = (x * (y * y)), xxxy = yxx: (x * (x * (x * y))) = (y * (x * x)), xxxy = yxy: (x * (x * (x * y))) = (y * (x * y)), xxxyx = xy: (x * (x * (x * (y * x)))) = (x * y), xxxyx = yx: (x * (x * (x * (y * x)))) = (y * x), xxxyz = yz: (x * (x * (x * (y * z)))) = (y * z), xxy = xxyx: (x * (x * y)) = (x * (x * (y * x))), xxy = xxyy: (x * (x * y)) = (x * (x * (y * y))), xxy = xxyz: (x * (x * y)) = (x * (x * (y * z))), xxy = xxzy: (x * (x * y)) = (x * (x * (z * y))), xxy = xyxx: (x * (x * y)) = (x * (y * (x * x))), xxy = xyxy: (x * (x * y)) = (x * (y * (x * y))), xxy = xyxz: (x * (x * y)) = (x * (y * (x * z))), xxy = xyyx: (x * (x * y)) = (x * (y * (y * x))), xxy = xyyy: (x * (x * y)) = (x * (y * (y * y))), xxy = xyyz: (x * (x * y)) = (x * (y * (y * z))), xxy = xyzw: (x * (x * y)) = (x * (y * (z * w))), xxy = xyzx: (x * (x * y)) = (x * (y * (z * x))), xxy = xyzy: (x * (x * y)) = (x * (y * (z * y))), xxy = xyzz: (x * (x * y)) = (x * (y * (z * z))), xxy = xzwy: (x * (x * y)) = (x * (z * (w * y))), xxy = xzxx: (x * (x * y)) = (x * (z * (x * x))), xxy = xzxy: (x * (x * y)) = (x * (z * (x * y))), xxy = xzxz: (x * (x * y)) = (x * (z * (x * z))), xxy = xzyy: (x * (x * y)) = (x * (z * (y * y))), xxy = xzyz: (x * (x * y)) = (x * (z * (y * z))), xxy = xzzy: (x * (x * y)) = (x * (z * (z * y))), xxy = yxxx: (x * (x * y)) = (y * (x * (x * x))), xxy = yxxy: (x * (x * y)) = (y * (x * (x * y))), xxy = yxyx: (x * (x * y)) = (y * (x * (y * x))), xxy = yxyy: (x * (x * y)) = (y * (x * (y * y))), xxy = yxyz: (x * (x * y)) = (y * (x * (y * z))), xxy = yxzw: (x * (x * y)) = (y * (x * (z * w))), xxy = yxzx: (x * (x * y)) = (y * (x * (z * x))), xxy = yxzy: (x * (x * y)) = (y * (x * (z * y))), xxy = yxzz: (x * (x * y)) = (y * (x * (z * z))), xxy = yyxx: (x * (x * y)) = (y * (y * (x * x))), xxy = yyxy: (x * (x * y)) = (y * (y * (x * y))), xxy = yyzy: (x * (x * y)) = (y * (y * (z * y))), xxy = yzxy: (x * (x * y)) = (y * (z * (x * y))), xxy = yzyy: (x * (x * y)) = (y * (z * (y * y))), xxy = yzyz: (x * (x * y)) = (y * (z * (y * z))), xxy = zwxy: (x * (x * y)) = (z * (w * (x * y))), xxy = zxwy: (x * (x * y)) = (z * (x * (w * y))), xxy = zxxy: (x * (x * y)) = (z * (x * (x * y))), xxy = zxyy: (x * (x * y)) = (z * (x * (y * y))), xxy = zxyz: (x * (x * y)) = (z * (x * (y * z))), xxy = zxzy: (x * (x * y)) = (z * (x * (z * y))), xxy = zxzz: (x * (x * y)) = (z * (x * (z * z))), xxy = zywy: (x * (x * y)) = (z * (y * (w * y))), xxy = zyxy: (x * (x * y)) = (z * (y * (x * y))), xxy = zyzy: (x * (x * y)) = (z * (y * (z * y))), xxy = zzxy: (x * (x * y)) = (z * (z * (x * y))), xxyx = xyx: (x * (x * (y * x))) = (x * (y * x)), xxyx = xyy: (x * (x * (y * x))) = (x * (y * y)), xxyx = xzz: (x * (x * (y * x))) = (x * (z * z)), xxyx = yxx: (x * (x * (y * x))) = (y * (x * x)), xxyx = zxx: (x * (x * (y * x))) = (z * (x * x)), xxyx = zyy: (x * (x * (y * x))) = (z * (y * y)), xxyxy = xy: (x * (x * (y * (x * y)))) = (x * y), xxyxz = yz: (x * (x * (y * (x * z)))) = (y * z), xxyy = xyx: (x * (x * (y * y))) = (x * (y * x)), xxyy = xyy: (x * (x * (y * y))) = (x * (y * y)), xxyy = xzx: (x * (x * (y * y))) = (x * (z * x)), xxyy = yxx: (x * (x * (y * y))) = (y * (x * x)), xxyy = yxy: (x * (x * (y * y))) = (y * (x * y)), xxyy = yzy: (x * (x * (y * y))) = (y * (z * y)), xxyy = zwz: (x * (x * (y * y))) = (z * (w * z)), xxyyx = xy: (x * (x * (y * (y * x)))) = (x * y), xxyz = xyy: (x * (x * (y * z))) = (x * (y * y)), xxyz = xyz: (x * (x * (y * z))) = (x * (y * z)), xxyz = xzx: (x * (x * (y * z))) = (x * (z * x)), xxyz = xzz: (x * (x * (y * z))) = (x * (z * z)), xxyz = yxz: (x * (x * (y * z))) = (y * (x * z)), xxyz = yzy: (x * (x * (y * z))) = (y * (z * y)), xxyz = yzz: (x * (x * (y * z))) = (y * (z * z)), xxyz = zxz: (x * (x * (y * z))) = (z * (x * z)), xxyz = zyy: (x * (x * (y * z))) = (z * (y * y)), xxyz = zyz: (x * (x * (y * z))) = (z * (y * z)), xy = xyxxx: (x * y) = (x * (y * (x * (x * x)))), xy = xyxyy: (x * y) = (x * (y * (x * (y * y)))), xy = xyyyy: (x * y) = (x * (y * (y * (y * y)))), xy = xyzxy: (x * y) = (x * (y * (z * (x * y)))), xy = xyzzz: (x * y) = (x * (y * (z * (z * z)))), xy = xzyzz: (x * y) = (x * (z * (y * (z * z)))), xy = xzzzy: (x * y) = (x * (z * (z * (z * y)))), xy = yxxxx: (x * y) = (y * (x * (x * (x * x)))), xy = yxxyy: (x * y) = (y * (x * (x * (y * y)))), xy = yxyyy: (x * y) = (y * (x * (y * (y * y)))), xy = yzzzx: (x * y) = (y * (z * (z * (z * x)))), xyx = xyxx: (x * (y * x)) = (x * (y * (x * x))), xyx = xyxy: (x * (y * x)) = (x * (y * (x * y))), xyx = xyxz: (x * (y * x)) = (x * (y * (x * z))), xyx = xyyx: (x * (y * x)) = (x * (y * (y * x))), xyx = xyyy: (x * (y * x)) = (x * (y * (y * y))), xyx = xyyz: (x * (y * x)) = (x * (y * (y * z))), xyx = xyzw: (x * (y * x)) = (x * (y * (z * w))), xyx = xyzx: (x * (y * x)) = (x * (y * (z * x))), xyx = xyzy: (x * (y * x)) = (x * (y * (z * y))), xyx = xyzz: (x * (y * x)) = (x * (y * (z * z))), xyx = xzxy: (x * (y * x)) = (x * (z * (x * y))), xyx = xzyw: (x * (y * x)) = (x * (z * (y * w))), xyx = xzyx: (x * (y * x)) = (x * (z * (y * x))), xyx = xzyy: (x * (y * x)) = (x * (z * (y * y))), xyx = xzzy: (x * (y * x)) = (x * (z * (z * y))), xyx = yxxx: (x * (y * x)) = (y * (x * (x * x))), xyx = yxxy: (x * (y * x)) = (y * (x * (x * y))), xyx = yxyx: (x * (y * x)) = (y * (x * (y * x))), xyx = yxzx: (x * (y * x)) = (y * (x * (z * x))), xyx = yxzz: (x * (y * x)) = (y * (x * (z * z))), xyx = yzxx: (x * (y * x)) = (y * (z * (x * x))), xyx = yzyx: (x * (y * x)) = (y * (z * (y * x))), xyx = yzzx: (x * (y * x)) = (y * (z * (z * x))), xyx = zwuv: (x * (y * x)) = (z * (w * (u * v))), xyx = zwyx: (x * (y * x)) = (z * (w * (y * x))), xyx = zxxw: (x * (y * x)) = (z * (x * (x * w))), xyx = zxyx: (x * (y * x)) = (z * (x * (y * x))), xyx = zywx: (x * (y * x)) = (z * (y * (w * x))), xyx = zyyx: (x * (y * x)) = (z * (y * (y * x))), xyxx = xyy: (x * (y * (x * x))) = (x * (y * y)), xyxx = xzz: (x * (y * (x * x))) = (x * (z * z)), xyxx = yxx: (x * (y * (x * x))) = (y * (x * x)), xyxy = xyy: (x * (y * (x * y))) = (x * (y * y)), xyxy = xzz: (x * (y * (x * y))) = (x * (z * z)), xyxy = yxx: (x * (y * (x * y))) = (y * (x * x)), xyxy = yzz: (x * (y * (x * y))) = (y * (z * z)), xyxy = zyy: (x * (y * (x * y))) = (z * (y * y)), xyxz = xww: (x * (y * (x * z))) = (x * (w * w)), xyxz = xyy: (x * (y * (x * z))) = (x * (y * y)), xyxz = xyz: (x * (y * (x * z))) = (x * (y * z)), xyxz = xzz: (x * (y * (x * z))) = (x * (z * z)), xyxz = yxz: (x * (y * (x * z))) = (y * (x * z)), xyxz = yzz: (x * (y * (x * z))) = (y * (z * z)), xyxz = zxx: (x * (y * (x * z))) = (z * (x * x)), xyy = xyyx: (x * (y * y)) = (x * (y * (y * x))), xyy = xyyy: (x * (y * y)) = (x * (y * (y * y))), xyy = xyyz: (x * (y * y)) = (x * (y * (y * z))), xyy = xyzw: (x * (y * y)) = (x * (y * (z * w))), xyy = xyzx: (x * (y * y)) = (x * (y * (z * x))), xyy = xyzy: (x * (y * y)) = (x * (y * (z * y))), xyy = xyzz: (x * (y * y)) = (x * (y * (z * z))), xyy = xzwy: (x * (y * y)) = (x * (z * (w * y))), xyy = xzyw: (x * (y * y)) = (x * (z * (y * w))), xyy = xzyx: (x * (y * y)) = (x * (z * (y * x))), xyy = xzyy: (x * (y * y)) = (x * (z * (y * y))), xyy = xzyz: (x * (y * y)) = (x * (z * (y * z))), xyy = xzzy: (x * (y * y)) = (x * (z * (z * y))), xyy = yxxy: (x * (y * y)) = (y * (x * (x * y))), xyy = yzxy: (x * (y * y)) = (y * (z * (x * y))), xyy = zwxy: (x * (y * y)) = (z * (w * (x * y))), xyy = zwyx: (x * (y * y)) = (z * (w * (y * x))), xyy = zxxy: (x * (y * y)) = (z * (x * (x * y))), xyy = zxyx: (x * (y * y)) = (z * (x * (y * x))), xyy = zxyy: (x * (y * y)) = (z * (x * (y * y))), xyy = zxyz: (x * (y * y)) = (z * (x * (y * z))), xyy = zyxy: (x * (y * y)) = (z * (y * (x * y))), xyyz = xyz: (x * (y * (y * z))) = (x * (y * z)), xyz = wxyz: (x * (y * z)) = (w * (x * (y * z))), xyz = xwyz: (x * (y * z)) = (x * (w * (y * z))), xyz = xywz: (x * (y * z)) = (x * (y * (w * z))), xyz = xyzw: (x * (y * z)) = (x * (y * (z * w))), xyz = xyzx: (x * (y * z)) = (x * (y * (z * x))), xyz = xyzy: (x * (y * z)) = (x * (y * (z * y))), xyz = xyzz: (x * (y * z)) = (x * (y * (z * z))), xyz = xzyx: (x * (y * z)) = (x * (z * (y * x))), xyz = xzyy: (x * (y * z)) = (x * (z * (y * y))), xyz = xzyz: (x * (y * z)) = (x * (z * (y * z))), xyz = yxzy: (x * (y * z)) = (y * (x * (z * y))), xyz = zxyz: (x * (y * z)) = (z * (x * (y * z))), xyz = zyxz: (x * (y * z)) = (z * (y * (x * z))), Eq2: x = y, Eq3: x = (x * x), Eq4: x = (x * y), Eq5: x = (y * x), Eq8: x = (x * (x * x)), Eq10: x = (x * (y * x)), Eq11: x = (x * (y * y)), Eq14: x = (y * (x * y)), Eq16: x = (y * (y * x)), Eq38: (x * x) = (x * y), Eq39: (x * x) = (y * x), Eq40: (x * x) = (y * y), Eq41: (x * x) = (y * z), Eq43: (x * y) = (y * x), Eq47: x = (x * (x * (x * x))), Eq56: x = (x * (y * (y * y))), Eq66: x = (y * (x * (y * y))), Eq73: x = (y * (y * (x * y))), Eq75: x = (y * (y * (y * x))), Eq307: (x * x) = (x * (x * x)), Eq308: (x * x) = (x * (x * y)), Eq309: (x * x) = (x * (y * x)), Eq310: (x * x) = (x * (y * y)), Eq311: (x * x) = (x * (y * z)), Eq312: (x * x) = (y * (x * x)), Eq313: (x * x) = (y * (x * y)), Eq314: (x * x) = (y * (x * z)), Eq315: (x * x) = (y * (y * x)), Eq316: (x * x) = (y * (y * y)), Eq318: (x * x) = (y * (z * x)), Eq323: (x * (x * y)) = (x * y), Eq325: (x * y) = (x * (y * x)), Eq326: (x * y) = (x * (y * y)), Eq327: (x * y) = (x * (y * z)), Eq329: (x * y) = (x * (z * y)), Eq333: (x * y) = (y * (x * y)), Eq343: (x * y) = (z * (x * y)), Eq411: x = (x * (x * (x * (x * x)))), Eq419: x = (x * (x * (y * (y * x)))), Eq429: x = (x * (y * (x * (y * x)))), Eq436: x = (x * (y * (y * (x * x)))), Eq440: x = (x * (y * (y * (y * y)))), Eq477: x = (y * (x * (y * (y * y)))), Eq504: x = (y * (y * (x * (y * y)))), Eq511: x = (y * (y * (y * (x * y)))), Eq513: x = (y * (y * (y * (y * x)))), Eq3253: (x * x) = (x * (x * (x * x))), Eq3255: (x * x) = (x * (x * (y * x))), Eq3256: (x * x) = (x * (x * (y * y))), Eq3258: (x * x) = (x * (y * (x * x))), Eq3259: (x * x) = (x * (y * (x * y))), Eq3260: (x * x) = (x * (y * (x * z))), Eq3261: (x * x) = (x * (y * (y * x))), Eq3264: (x * x) = (x * (y * (z * x))), Eq3265: (x * x) = (x * (y * (z * y))), Eq3267: (x * x) = (x * (y * (z * w))), Eq3271: (x * x) = (y * (x * (y * x))), Eq3273: (x * x) = (y * (x * (y * z))), Eq3274: (x * x) = (y * (x * (z * x))), Eq3278: (x * x) = (y * (y * (x * x))), Eq3290: (x * x) = (y * (z * (x * z))), Eq3292: (x * x) = (y * (z * (y * x))), Eq3300: (x * x) = (y * (z * (w * x))), Eq3301: (x * x) = (y * (z * (w * y))), Eq3304: (x * x) = (y * (z * (w * u))), Eq3306: (x * (x * (x * y))) = (x * y), Eq3308: (x * (x * (y * x))) = (x * y), Eq3309: (x * (x * (y * y))) = (x * y), Eq3315: (x * y) = (x * (y * (x * x))), Eq3316: (x * y) = (x * (y * (x * y))), Eq3319: (x * y) = (x * (y * (y * y))), Eq3322: (x * y) = (x * (y * (z * y))), Eq3323: (x * y) = (x * (y * (z * z))), Eq3326: (x * y) = (x * (z * (x * y))), Eq3331: (x * y) = (x * (z * (y * z))), Eq3334: (x * y) = (x * (z * (z * y))), Eq3342: (x * y) = (y * (x * (x * x))), Eq3345: (x * y) = (y * (x * (y * x))), Eq3346: (x * y) = (y * (x * (y * y))), Eq3353: (x * (x * (y * x))) = (y * x), Eq3355: (x * (x * (x * y))) = (y * x), Eq3370: (x * y) = (y * (z * (z * x))), Eq3388: (x * y) = (z * (x * (z * y))), Eq3414: (x * (x * (y * z))) = (y * z), Eq4268: (x * (x * x)) = (x * (x * y)), Eq4269: (x * (x * x)) = (x * (y * x)), Eq4270: (x * (x * x)) = (x * (y * y)), Eq4271: (x * (x * x)) = (x * (y * z)), Eq4272: (x * (x * x)) = (y * (x * x)), Eq4273: (x * (x * x)) = (y * (x * y)), Eq4274: (x * (x * x)) = (y * (x * z)), Eq4275: (x * (x * x)) = (y * (y * x)), Eq4276: (x * (x * x)) = (y * (y * y)), Eq4277: (x * (x * x)) = (y * (y * z)), Eq4278: (x * (x * x)) = (y * (z * x)), Eq4279: (x * (x * x)) = (y * (z * y)), Eq4280: (x * (x * x)) = (y * (z * z)), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4284: (x * (x * y)) = (x * (y * y)), Eq4286: (x * (x * y)) = (x * (z * x)), Eq4288: (x * (x * y)) = (x * (z * z)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4291: (x * (x * y)) = (y * (x * y)), Eq4293: (x * (x * y)) = (y * (y * x)), Eq4296: (x * (x * y)) = (y * (z * y)), Eq4297: (x * (x * y)) = (y * (z * z)), Eq4299: (x * (x * y)) = (z * (x * x)), Eq4300: (x * (x * y)) = (z * (x * y)), Eq4301: (x * (x * y)) = (z * (x * z)), Eq4304: (x * (x * y)) = (z * (y * y)), Eq4305: (x * (x * y)) = (z * (y * z)), Eq4314: (x * (y * x)) = (x * (y * y)), Eq4318: (x * (y * x)) = (x * (z * z)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4321: (x * (y * x)) = (y * (x * y)), Eq4325: (x * (y * x)) = (y * (z * z)), Eq4327: (x * (y * x)) = (z * (x * x)), Eq4331: (x * (y * x)) = (z * (y * y)), Eq4339: (x * (y * y)) = (x * (y * z)), Eq4343: (x * (y * y)) = (y * (x * x)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4360: (x * (y * z)) = (x * (w * z)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x))
+Confirmed
+
+
+Number of implications: 4291
+Number of objects: 25
+Question 2: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), xx = xxxxx: (x * x) = (x * (x * (x * (x * x)))), Eq1: x = x, Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyyyzzz: x = (x * (y * (y * (y * (z * (z * z)))))), x = xyzyzyz: x = (x * (y * (z * (y * (z * (y * z)))))), x = xyzzzyy: x = (x * (y * (z * (z * (z * (y * y)))))), x = yyyzzzx: x = (y * (y * (y * (z * (z * (z * x)))))), x = yyzzzyx: x = (y * (y * (z * (z * (z * (y * x)))))), x = yzyzyzx: x = (y * (z * (y * (z * (y * (z * x)))))), xx = xxyyy: (x * x) = (x * (x * (y * (y * y)))), xx = xyyyx: (x * x) = (x * (y * (y * (y * x)))), xx = yxyxy: (x * x) = (y * (x * (y * (x * y)))), xx = yyyxx: (x * x) = (y * (y * (y * (x * x)))), xxxxy = xy: (x * (x * (x * (x * y)))) = (x * y), xxxyx = yx: (x * (x * (x * (y * x)))) = (y * x), xxxyz = yz: (x * (x * (x * (y * z)))) = (y * z), xy = xyxxx: (x * y) = (x * (y * (x * (x * x)))), xy = xyyyy: (x * y) = (x * (y * (y * (y * y)))), xy = xyzzz: (x * y) = (x * (y * (z * (z * z)))), xy = xzzzy: (x * y) = (x * (z * (z * (z * y)))), Eq47: x = (x * (x * (x * x))), Eq56: x = (x * (y * (y * y))), Eq75: x = (y * (y * (y * x))), Eq4276: (x * (x * x)) = (y * (y * y))
+Confirmed
+
+
+Number of implications: 4292
+Number of objects: 25
+Question 3: x = xxxxxx: x = (x * (x * (x * (x * (x * x))))), x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), Eq1: x = x, Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyyyyy: x = (x * (y * (y * (y * (y * y))))), x = xyyyzzz: x = (x * (y * (y * (y * (z * (z * z)))))), x = xyyzyzz: x = (x * (y * (y * (z * (y * (z * z)))))), x = xyyzzww: x = (x * (y * (y * (z * (z * (w * w)))))), x = xyyzzyy: x = (x * (y * (y * (z * (z * (y * y)))))), x = xyyzzzz: x = (x * (y * (y * (z * (z * (z * z)))))), x = xyzwwyz: x = (x * (y * (z * (w * (w * (y * z)))))), x = xyzwwzy: x = (x * (y * (z * (w * (w * (z * y)))))), x = xyzwyzw: x = (x * (y * (z * (w * (y * (z * w)))))), x = xyzwzwy: x = (x * (y * (z * (w * (z * (w * y)))))), x = xyzwzyw: x = (x * (y * (z * (w * (z * (y * w)))))), x = xyzywzw: x = (x * (y * (z * (y * (w * (z * w)))))), x = xyzyyzy: x = (x * (y * (z * (y * (y * (z * y)))))), x = xyzyyzz: x = (x * (y * (z * (y * (y * (z * z)))))), x = xyzyzww: x = (x * (y * (z * (y * (z * (w * w)))))), x = xyzyzyy: x = (x * (y * (z * (y * (z * (y * y)))))), x = xyzyzyz: x = (x * (y * (z * (y * (z * (y * z)))))), x = xyzyzzz: x = (x * (y * (z * (y * (z * (z * z)))))), x = xyzzwwy: x = (x * (y * (z * (z * (w * (w * y)))))), x = xyzzwyw: x = (x * (y * (z * (z * (w * (y * w)))))), x = xyzzyww: x = (x * (y * (z * (z * (y * (w * w)))))), x = xyzzyyy: x = (x * (y * (z * (z * (y * (y * y)))))), x = xyzzyyz: x = (x * (y * (z * (z * (y * (y * z)))))), x = xyzzyzy: x = (x * (y * (z * (z * (y * (z * y)))))), x = xyzzyzz: x = (x * (y * (z * (z * (y * (z * z)))))), x = xyzzzyy: x = (x * (y * (z * (z * (z * (y * y)))))), x = xyzzzyz: x = (x * (y * (z * (z * (z * (y * z)))))), x = xyzzzzy: x = (x * (y * (z * (z * (z * (z * y)))))), x = yxyyyy: x = (y * (x * (y * (y * (y * y))))), x = yyyyxy: x = (y * (y * (y * (y * (x * y))))), x = yyyyyx: x = (y * (y * (y * (y * (y * x))))), x = yyyyzzx: x = (y * (y * (y * (y * (z * (z * x)))))), x = yyyzyzx: x = (y * (y * (y * (z * (y * (z * x)))))), x = yyyzzyx: x = (y * (y * (y * (z * (z * (y * x)))))), x = yyyzzzx: x = (y * (y * (y * (z * (z * (z * x)))))), x = yyzwwzx: x = (y * (y * (z * (w * (w * (z * x)))))), x = yyzwzwx: x = (y * (y * (z * (w * (z * (w * x)))))), x = yyzyyzx: x = (y * (y * (z * (y * (y * (z * x)))))), x = yyzyzyx: x = (y * (y * (z * (y * (z * (y * x)))))), x = yyzyzzx: x = (y * (y * (z * (y * (z * (z * x)))))), x = yyzzwwx: x = (y * (y * (z * (z * (w * (w * x)))))), x = yyzzyyx: x = (y * (y * (z * (z * (y * (y * x)))))), x = yyzzyzx: x = (y * (y * (z * (z * (y * (z * x)))))), x = yyzzzyx: x = (y * (y * (z * (z * (z * (y * x)))))), x = yzwwyzx: x = (y * (z * (w * (w * (y * (z * x)))))), x = yzwwzyx: x = (y * (z * (w * (w * (z * (y * x)))))), x = yzwywzx: x = (y * (z * (w * (y * (w * (z * x)))))), x = yzwyzwx: x = (y * (z * (w * (y * (z * (w * x)))))), x = yzwzwyx: x = (y * (z * (w * (z * (w * (y * x)))))), x = yzywwzx: x = (y * (z * (y * (w * (w * (z * x)))))), x = yzywzwx: x = (y * (z * (y * (w * (z * (w * x)))))), x = yzyyyzx: x = (y * (z * (y * (y * (y * (z * x)))))), x = yzyyzyx: x = (y * (z * (y * (y * (z * (y * x)))))), x = yzyzyzx: x = (y * (z * (y * (z * (y * (z * x)))))), x = yzyzzyx: x = (y * (z * (y * (z * (z * (y * x)))))), x = yzzwwyx: x = (y * (z * (z * (w * (w * (y * x)))))), x = yzzyyzx: x = (y * (z * (z * (y * (y * (z * x)))))), x = yzzzzyx: x = (y * (z * (z * (z * (z * (y * x)))))), xx = xxxxx: (x * x) = (x * (x * (x * (x * x)))), xx = xxyxx: (x * x) = (x * (x * (y * (x * x)))), xx = xxyyy: (x * x) = (x * (x * (y * (y * y)))), xx = xyxyx: (x * x) = (x * (y * (x * (y * x)))), xx = xyxyy: (x * x) = (x * (y * (x * (y * y)))), xx = xyxzw: (x * x) = (x * (y * (x * (z * w)))), xx = xyxzx: (x * x) = (x * (y * (x * (z * x)))), xx = xyxzy: (x * x) = (x * (y * (x * (z * y)))), xx = xyyyx: (x * x) = (x * (y * (y * (y * x)))), xx = xyzwu: (x * x) = (x * (y * (z * (w * u)))), xx = xyzwx: (x * x) = (x * (y * (z * (w * x)))), xx = xyzwy: (x * x) = (x * (y * (z * (w * y)))), xx = xyzwz: (x * x) = (x * (y * (z * (w * z)))), xx = xyzxw: (x * x) = (x * (y * (z * (x * w)))), xx = xyzxy: (x * x) = (x * (y * (z * (x * y)))), xx = xyzxz: (x * x) = (x * (y * (z * (x * z)))), xx = xyzyw: (x * x) = (x * (y * (z * (y * w)))), xx = xyzyx: (x * x) = (x * (y * (z * (y * x)))), xx = yxxyy: (x * x) = (y * (x * (x * (y * y)))), xx = yxyxy: (x * x) = (y * (x * (y * (x * y)))), xx = yxyzw: (x * x) = (y * (x * (y * (z * w)))), xx = yxyzx: (x * x) = (y * (x * (y * (z * x)))), xx = yxzwx: (x * x) = (y * (x * (z * (w * x)))), xx = yxzxw: (x * x) = (y * (x * (z * (x * w)))), xx = yxzxy: (x * x) = (y * (x * (z * (x * y)))), xx = yxzyw: (x * x) = (y * (x * (z * (y * w)))), xx = yxzyx: (x * x) = (y * (x * (z * (y * x)))), xx = yxzyz: (x * x) = (y * (x * (z * (y * z)))), xx = yyxxy: (x * x) = (y * (y * (x * (x * y)))), xx = yyxyx: (x * x) = (y * (y * (x * (y * x)))), xx = yyyxx: (x * x) = (y * (y * (y * (x * x)))), xx = yzwux: (x * x) = (y * (z * (w * (u * x)))), xx = yzwxw: (x * x) = (y * (z * (w * (x * w)))), xx = yzwxz: (x * x) = (y * (z * (w * (x * z)))), xx = yzwyx: (x * x) = (y * (z * (w * (y * x)))), xx = yzwzx: (x * x) = (y * (z * (w * (z * x)))), xx = yzxwu: (x * x) = (y * (z * (x * (w * u)))), xx = yzxwx: (x * x) = (y * (z * (x * (w * x)))), xx = yzxwy: (x * x) = (y * (z * (x * (w * y)))), xx = yzxyx: (x * x) = (y * (z * (x * (y * x)))), xx = yzxyz: (x * x) = (y * (z * (x * (y * z)))), xx = yzywx: (x * x) = (y * (z * (y * (w * x)))), xx = yzywy: (x * x) = (y * (z * (y * (w * y)))), xx = yzyxz: (x * x) = (y * (z * (y * (x * z)))), xxx = xxxx: (x * (x * x)) = (x * (x * (x * x))), xxx = xxxy: (x * (x * x)) = (x * (x * (x * y))), xxx = xxyx: (x * (x * x)) = (x * (x * (y * x))), xxx = xxyy: (x * (x * x)) = (x * (x * (y * y))), xxx = xxyz: (x * (x * x)) = (x * (x * (y * z))), xxx = xyxx: (x * (x * x)) = (x * (y * (x * x))), xxx = xyxy: (x * (x * x)) = (x * (y * (x * y))), xxx = xyxz: (x * (x * x)) = (x * (y * (x * z))), xxx = xyyx: (x * (x * x)) = (x * (y * (y * x))), xxx = xyyy: (x * (x * x)) = (x * (y * (y * y))), xxx = xyyz: (x * (x * x)) = (x * (y * (y * z))), xxx = xyzw: (x * (x * x)) = (x * (y * (z * w))), xxx = xyzx: (x * (x * x)) = (x * (y * (z * x))), xxx = xyzy: (x * (x * x)) = (x * (y * (z * y))), xxx = xyzz: (x * (x * x)) = (x * (y * (z * z))), xxx = yxxx: (x * (x * x)) = (y * (x * (x * x))), xxx = yxxy: (x * (x * x)) = (y * (x * (x * y))), xxx = yxxz: (x * (x * x)) = (y * (x * (x * z))), xxx = yxyx: (x * (x * x)) = (y * (x * (y * x))), xxx = yxyy: (x * (x * x)) = (y * (x * (y * y))), xxx = yxyz: (x * (x * x)) = (y * (x * (y * z))), xxx = yxzx: (x * (x * x)) = (y * (x * (z * x))), xxx = yxzz: (x * (x * x)) = (y * (x * (z * z))), xxx = yyxx: (x * (x * x)) = (y * (y * (x * x))), xxx = yyxy: (x * (x * x)) = (y * (y * (x * y))), xxx = yyxz: (x * (x * x)) = (y * (y * (x * z))), xxx = yyyx: (x * (x * x)) = (y * (y * (y * x))), xxx = yyyy: (x * (x * x)) = (y * (y * (y * y))), xxx = yyzx: (x * (x * x)) = (y * (y * (z * x))), xxx = yyzz: (x * (x * x)) = (y * (y * (z * z))), xxx = yzwu: (x * (x * x)) = (y * (z * (w * u))), xxx = yzwx: (x * (x * x)) = (y * (z * (w * x))), xxx = yzwy: (x * (x * x)) = (y * (z * (w * y))), xxx = yzxx: (x * (x * x)) = (y * (z * (x * x))), xxx = yzxz: (x * (x * x)) = (y * (z * (x * z))), xxx = yzyx: (x * (x * x)) = (y * (z * (y * x))), xxx = yzyz: (x * (x * x)) = (y * (z * (y * z))), xxx = yzzx: (x * (x * x)) = (y * (z * (z * x))), xxxxy = xy: (x * (x * (x * (x * y)))) = (x * y), xxxxy = yx: (x * (x * (x * (x * y)))) = (y * x), xxxy = xxy: (x * (x * (x * y))) = (x * (x * y)), xxxy = xyx: (x * (x * (x * y))) = (x * (y * x)), xxxy = xyy: (x * (x * (x * y))) = (x * (y * y)), xxxy = yxx: (x * (x * (x * y))) = (y * (x * x)), xxxy = yxy: (x * (x * (x * y))) = (y * (x * y)), xxxyx = xy: (x * (x * (x * (y * x)))) = (x * y), xxxyx = yx: (x * (x * (x * (y * x)))) = (y * x), xxxyz = yz: (x * (x * (x * (y * z)))) = (y * z), xxy = xxyx: (x * (x * y)) = (x * (x * (y * x))), xxy = xxyy: (x * (x * y)) = (x * (x * (y * y))), xxy = xxyz: (x * (x * y)) = (x * (x * (y * z))), xxy = xxzy: (x * (x * y)) = (x * (x * (z * y))), xxy = xyxx: (x * (x * y)) = (x * (y * (x * x))), xxy = xyxy: (x * (x * y)) = (x * (y * (x * y))), xxy = xyxz: (x * (x * y)) = (x * (y * (x * z))), xxy = xyyx: (x * (x * y)) = (x * (y * (y * x))), xxy = xyyy: (x * (x * y)) = (x * (y * (y * y))), xxy = xyyz: (x * (x * y)) = (x * (y * (y * z))), xxy = xyzw: (x * (x * y)) = (x * (y * (z * w))), xxy = xyzx: (x * (x * y)) = (x * (y * (z * x))), xxy = xyzy: (x * (x * y)) = (x * (y * (z * y))), xxy = xyzz: (x * (x * y)) = (x * (y * (z * z))), xxy = xzwy: (x * (x * y)) = (x * (z * (w * y))), xxy = xzxx: (x * (x * y)) = (x * (z * (x * x))), xxy = xzxy: (x * (x * y)) = (x * (z * (x * y))), xxy = xzxz: (x * (x * y)) = (x * (z * (x * z))), xxy = xzyy: (x * (x * y)) = (x * (z * (y * y))), xxy = xzyz: (x * (x * y)) = (x * (z * (y * z))), xxy = xzzy: (x * (x * y)) = (x * (z * (z * y))), xxy = yxxx: (x * (x * y)) = (y * (x * (x * x))), xxy = yxxy: (x * (x * y)) = (y * (x * (x * y))), xxy = yxyx: (x * (x * y)) = (y * (x * (y * x))), xxy = yxyy: (x * (x * y)) = (y * (x * (y * y))), xxy = yxyz: (x * (x * y)) = (y * (x * (y * z))), xxy = yxzw: (x * (x * y)) = (y * (x * (z * w))), xxy = yxzx: (x * (x * y)) = (y * (x * (z * x))), xxy = yxzy: (x * (x * y)) = (y * (x * (z * y))), xxy = yxzz: (x * (x * y)) = (y * (x * (z * z))), xxy = yyxx: (x * (x * y)) = (y * (y * (x * x))), xxy = yyxy: (x * (x * y)) = (y * (y * (x * y))), xxy = yyzy: (x * (x * y)) = (y * (y * (z * y))), xxy = yzxy: (x * (x * y)) = (y * (z * (x * y))), xxy = yzyy: (x * (x * y)) = (y * (z * (y * y))), xxy = yzyz: (x * (x * y)) = (y * (z * (y * z))), xxy = zwxy: (x * (x * y)) = (z * (w * (x * y))), xxy = zxwy: (x * (x * y)) = (z * (x * (w * y))), xxy = zxxy: (x * (x * y)) = (z * (x * (x * y))), xxy = zxyy: (x * (x * y)) = (z * (x * (y * y))), xxy = zxyz: (x * (x * y)) = (z * (x * (y * z))), xxy = zxzy: (x * (x * y)) = (z * (x * (z * y))), xxy = zxzz: (x * (x * y)) = (z * (x * (z * z))), xxy = zywy: (x * (x * y)) = (z * (y * (w * y))), xxy = zyxy: (x * (x * y)) = (z * (y * (x * y))), xxy = zyzy: (x * (x * y)) = (z * (y * (z * y))), xxy = zzxy: (x * (x * y)) = (z * (z * (x * y))), xxyx = xyx: (x * (x * (y * x))) = (x * (y * x)), xxyx = xyy: (x * (x * (y * x))) = (x * (y * y)), xxyx = xzz: (x * (x * (y * x))) = (x * (z * z)), xxyx = yxx: (x * (x * (y * x))) = (y * (x * x)), xxyx = zxx: (x * (x * (y * x))) = (z * (x * x)), xxyx = zyy: (x * (x * (y * x))) = (z * (y * y)), xxyxy = xy: (x * (x * (y * (x * y)))) = (x * y), xxyxz = yz: (x * (x * (y * (x * z)))) = (y * z), xxyy = xyx: (x * (x * (y * y))) = (x * (y * x)), xxyy = xyy: (x * (x * (y * y))) = (x * (y * y)), xxyy = xzx: (x * (x * (y * y))) = (x * (z * x)), xxyy = yxx: (x * (x * (y * y))) = (y * (x * x)), xxyy = yxy: (x * (x * (y * y))) = (y * (x * y)), xxyy = yzy: (x * (x * (y * y))) = (y * (z * y)), xxyy = zwz: (x * (x * (y * y))) = (z * (w * z)), xxyyx = xy: (x * (x * (y * (y * x)))) = (x * y), xxyz = xyy: (x * (x * (y * z))) = (x * (y * y)), xxyz = xyz: (x * (x * (y * z))) = (x * (y * z)), xxyz = xzx: (x * (x * (y * z))) = (x * (z * x)), xxyz = xzz: (x * (x * (y * z))) = (x * (z * z)), xxyz = yxz: (x * (x * (y * z))) = (y * (x * z)), xxyz = yzy: (x * (x * (y * z))) = (y * (z * y)), xxyz = yzz: (x * (x * (y * z))) = (y * (z * z)), xxyz = zxz: (x * (x * (y * z))) = (z * (x * z)), xxyz = zyy: (x * (x * (y * z))) = (z * (y * y)), xxyz = zyz: (x * (x * (y * z))) = (z * (y * z)), xy = xyxxx: (x * y) = (x * (y * (x * (x * x)))), xy = xyxyy: (x * y) = (x * (y * (x * (y * y)))), xy = xyyyy: (x * y) = (x * (y * (y * (y * y)))), xy = xyzxy: (x * y) = (x * (y * (z * (x * y)))), xy = xyzzz: (x * y) = (x * (y * (z * (z * z)))), xy = xzyzz: (x * y) = (x * (z * (y * (z * z)))), xy = xzzzy: (x * y) = (x * (z * (z * (z * y)))), xy = yxxxx: (x * y) = (y * (x * (x * (x * x)))), xy = yxxyy: (x * y) = (y * (x * (x * (y * y)))), xy = yxyyy: (x * y) = (y * (x * (y * (y * y)))), xy = yzzzx: (x * y) = (y * (z * (z * (z * x)))), xyx = xyxx: (x * (y * x)) = (x * (y * (x * x))), xyx = xyxy: (x * (y * x)) = (x * (y * (x * y))), xyx = xyxz: (x * (y * x)) = (x * (y * (x * z))), xyx = xyyx: (x * (y * x)) = (x * (y * (y * x))), xyx = xyyy: (x * (y * x)) = (x * (y * (y * y))), xyx = xyyz: (x * (y * x)) = (x * (y * (y * z))), xyx = xyzw: (x * (y * x)) = (x * (y * (z * w))), xyx = xyzx: (x * (y * x)) = (x * (y * (z * x))), xyx = xyzy: (x * (y * x)) = (x * (y * (z * y))), xyx = xyzz: (x * (y * x)) = (x * (y * (z * z))), xyx = xzxy: (x * (y * x)) = (x * (z * (x * y))), xyx = xzyw: (x * (y * x)) = (x * (z * (y * w))), xyx = xzyx: (x * (y * x)) = (x * (z * (y * x))), xyx = xzyy: (x * (y * x)) = (x * (z * (y * y))), xyx = xzzy: (x * (y * x)) = (x * (z * (z * y))), xyx = yxxx: (x * (y * x)) = (y * (x * (x * x))), xyx = yxxy: (x * (y * x)) = (y * (x * (x * y))), xyx = yxyx: (x * (y * x)) = (y * (x * (y * x))), xyx = yxzx: (x * (y * x)) = (y * (x * (z * x))), xyx = yxzz: (x * (y * x)) = (y * (x * (z * z))), xyx = yzxx: (x * (y * x)) = (y * (z * (x * x))), xyx = yzyx: (x * (y * x)) = (y * (z * (y * x))), xyx = yzzx: (x * (y * x)) = (y * (z * (z * x))), xyx = zwuv: (x * (y * x)) = (z * (w * (u * v))), xyx = zwyx: (x * (y * x)) = (z * (w * (y * x))), xyx = zxxw: (x * (y * x)) = (z * (x * (x * w))), xyx = zxyx: (x * (y * x)) = (z * (x * (y * x))), xyx = zywx: (x * (y * x)) = (z * (y * (w * x))), xyx = zyyx: (x * (y * x)) = (z * (y * (y * x))), xyxx = xyy: (x * (y * (x * x))) = (x * (y * y)), xyxx = xzz: (x * (y * (x * x))) = (x * (z * z)), xyxx = yxx: (x * (y * (x * x))) = (y * (x * x)), xyxy = xyy: (x * (y * (x * y))) = (x * (y * y)), xyxy = xzz: (x * (y * (x * y))) = (x * (z * z)), xyxy = yxx: (x * (y * (x * y))) = (y * (x * x)), xyxy = yzz: (x * (y * (x * y))) = (y * (z * z)), xyxy = zyy: (x * (y * (x * y))) = (z * (y * y)), xyxz = xww: (x * (y * (x * z))) = (x * (w * w)), xyxz = xyy: (x * (y * (x * z))) = (x * (y * y)), xyxz = xyz: (x * (y * (x * z))) = (x * (y * z)), xyxz = xzz: (x * (y * (x * z))) = (x * (z * z)), xyxz = yxz: (x * (y * (x * z))) = (y * (x * z)), xyxz = yzz: (x * (y * (x * z))) = (y * (z * z)), xyxz = zxx: (x * (y * (x * z))) = (z * (x * x)), xyy = xyyx: (x * (y * y)) = (x * (y * (y * x))), xyy = xyyy: (x * (y * y)) = (x * (y * (y * y))), xyy = xyyz: (x * (y * y)) = (x * (y * (y * z))), xyy = xyzw: (x * (y * y)) = (x * (y * (z * w))), xyy = xyzx: (x * (y * y)) = (x * (y * (z * x))), xyy = xyzy: (x * (y * y)) = (x * (y * (z * y))), xyy = xyzz: (x * (y * y)) = (x * (y * (z * z))), xyy = xzwy: (x * (y * y)) = (x * (z * (w * y))), xyy = xzyw: (x * (y * y)) = (x * (z * (y * w))), xyy = xzyx: (x * (y * y)) = (x * (z * (y * x))), xyy = xzyy: (x * (y * y)) = (x * (z * (y * y))), xyy = xzyz: (x * (y * y)) = (x * (z * (y * z))), xyy = xzzy: (x * (y * y)) = (x * (z * (z * y))), xyy = yxxy: (x * (y * y)) = (y * (x * (x * y))), xyy = yzxy: (x * (y * y)) = (y * (z * (x * y))), xyy = zwxy: (x * (y * y)) = (z * (w * (x * y))), xyy = zwyx: (x * (y * y)) = (z * (w * (y * x))), xyy = zxxy: (x * (y * y)) = (z * (x * (x * y))), xyy = zxyx: (x * (y * y)) = (z * (x * (y * x))), xyy = zxyy: (x * (y * y)) = (z * (x * (y * y))), xyy = zxyz: (x * (y * y)) = (z * (x * (y * z))), xyy = zyxy: (x * (y * y)) = (z * (y * (x * y))), xyyz = xyz: (x * (y * (y * z))) = (x * (y * z)), xyz = wxyz: (x * (y * z)) = (w * (x * (y * z))), xyz = xwyz: (x * (y * z)) = (x * (w * (y * z))), xyz = xywz: (x * (y * z)) = (x * (y * (w * z))), xyz = xyzw: (x * (y * z)) = (x * (y * (z * w))), xyz = xyzx: (x * (y * z)) = (x * (y * (z * x))), xyz = xyzy: (x * (y * z)) = (x * (y * (z * y))), xyz = xyzz: (x * (y * z)) = (x * (y * (z * z))), xyz = xzyx: (x * (y * z)) = (x * (z * (y * x))), xyz = xzyy: (x * (y * z)) = (x * (z * (y * y))), xyz = xzyz: (x * (y * z)) = (x * (z * (y * z))), xyz = yxzy: (x * (y * z)) = (y * (x * (z * y))), xyz = zxyz: (x * (y * z)) = (z * (x * (y * z))), xyz = zyxz: (x * (y * z)) = (z * (y * (x * z))), Eq2: x = y, Eq3: x = (x * x), Eq4: x = (x * y), Eq5: x = (y * x), Eq8: x = (x * (x * x)), Eq10: x = (x * (y * x)), Eq11: x = (x * (y * y)), Eq14: x = (y * (x * y)), Eq16: x = (y * (y * x)), Eq38: (x * x) = (x * y), Eq39: (x * x) = (y * x), Eq40: (x * x) = (y * y), Eq41: (x * x) = (y * z), Eq43: (x * y) = (y * x), Eq47: x = (x * (x * (x * x))), Eq56: x = (x * (y * (y * y))), Eq66: x = (y * (x * (y * y))), Eq73: x = (y * (y * (x * y))), Eq75: x = (y * (y * (y * x))), Eq307: (x * x) = (x * (x * x)), Eq308: (x * x) = (x * (x * y)), Eq309: (x * x) = (x * (y * x)), Eq310: (x * x) = (x * (y * y)), Eq311: (x * x) = (x * (y * z)), Eq312: (x * x) = (y * (x * x)), Eq313: (x * x) = (y * (x * y)), Eq314: (x * x) = (y * (x * z)), Eq315: (x * x) = (y * (y * x)), Eq316: (x * x) = (y * (y * y)), Eq318: (x * x) = (y * (z * x)), Eq323: (x * (x * y)) = (x * y), Eq325: (x * y) = (x * (y * x)), Eq326: (x * y) = (x * (y * y)), Eq327: (x * y) = (x * (y * z)), Eq329: (x * y) = (x * (z * y)), Eq333: (x * y) = (y * (x * y)), Eq343: (x * y) = (z * (x * y)), Eq411: x = (x * (x * (x * (x * x)))), Eq419: x = (x * (x * (y * (y * x)))), Eq429: x = (x * (y * (x * (y * x)))), Eq436: x = (x * (y * (y * (x * x)))), Eq440: x = (x * (y * (y * (y * y)))), Eq477: x = (y * (x * (y * (y * y)))), Eq504: x = (y * (y * (x * (y * y)))), Eq511: x = (y * (y * (y * (x * y)))), Eq513: x = (y * (y * (y * (y * x)))), Eq3253: (x * x) = (x * (x * (x * x))), Eq3255: (x * x) = (x * (x * (y * x))), Eq3256: (x * x) = (x * (x * (y * y))), Eq3258: (x * x) = (x * (y * (x * x))), Eq3259: (x * x) = (x * (y * (x * y))), Eq3260: (x * x) = (x * (y * (x * z))), Eq3261: (x * x) = (x * (y * (y * x))), Eq3264: (x * x) = (x * (y * (z * x))), Eq3265: (x * x) = (x * (y * (z * y))), Eq3267: (x * x) = (x * (y * (z * w))), Eq3271: (x * x) = (y * (x * (y * x))), Eq3273: (x * x) = (y * (x * (y * z))), Eq3274: (x * x) = (y * (x * (z * x))), Eq3278: (x * x) = (y * (y * (x * x))), Eq3290: (x * x) = (y * (z * (x * z))), Eq3292: (x * x) = (y * (z * (y * x))), Eq3300: (x * x) = (y * (z * (w * x))), Eq3301: (x * x) = (y * (z * (w * y))), Eq3304: (x * x) = (y * (z * (w * u))), Eq3306: (x * (x * (x * y))) = (x * y), Eq3308: (x * (x * (y * x))) = (x * y), Eq3309: (x * (x * (y * y))) = (x * y), Eq3315: (x * y) = (x * (y * (x * x))), Eq3316: (x * y) = (x * (y * (x * y))), Eq3319: (x * y) = (x * (y * (y * y))), Eq3322: (x * y) = (x * (y * (z * y))), Eq3323: (x * y) = (x * (y * (z * z))), Eq3326: (x * y) = (x * (z * (x * y))), Eq3331: (x * y) = (x * (z * (y * z))), Eq3334: (x * y) = (x * (z * (z * y))), Eq3342: (x * y) = (y * (x * (x * x))), Eq3345: (x * y) = (y * (x * (y * x))), Eq3346: (x * y) = (y * (x * (y * y))), Eq3353: (x * (x * (y * x))) = (y * x), Eq3355: (x * (x * (x * y))) = (y * x), Eq3370: (x * y) = (y * (z * (z * x))), Eq3388: (x * y) = (z * (x * (z * y))), Eq3414: (x * (x * (y * z))) = (y * z), Eq4268: (x * (x * x)) = (x * (x * y)), Eq4269: (x * (x * x)) = (x * (y * x)), Eq4270: (x * (x * x)) = (x * (y * y)), Eq4271: (x * (x * x)) = (x * (y * z)), Eq4272: (x * (x * x)) = (y * (x * x)), Eq4273: (x * (x * x)) = (y * (x * y)), Eq4274: (x * (x * x)) = (y * (x * z)), Eq4275: (x * (x * x)) = (y * (y * x)), Eq4276: (x * (x * x)) = (y * (y * y)), Eq4277: (x * (x * x)) = (y * (y * z)), Eq4278: (x * (x * x)) = (y * (z * x)), Eq4279: (x * (x * x)) = (y * (z * y)), Eq4280: (x * (x * x)) = (y * (z * z)), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4284: (x * (x * y)) = (x * (y * y)), Eq4286: (x * (x * y)) = (x * (z * x)), Eq4288: (x * (x * y)) = (x * (z * z)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4291: (x * (x * y)) = (y * (x * y)), Eq4293: (x * (x * y)) = (y * (y * x)), Eq4296: (x * (x * y)) = (y * (z * y)), Eq4297: (x * (x * y)) = (y * (z * z)), Eq4299: (x * (x * y)) = (z * (x * x)), Eq4300: (x * (x * y)) = (z * (x * y)), Eq4301: (x * (x * y)) = (z * (x * z)), Eq4304: (x * (x * y)) = (z * (y * y)), Eq4305: (x * (x * y)) = (z * (y * z)), Eq4314: (x * (y * x)) = (x * (y * y)), Eq4318: (x * (y * x)) = (x * (z * z)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4321: (x * (y * x)) = (y * (x * y)), Eq4325: (x * (y * x)) = (y * (z * z)), Eq4327: (x * (y * x)) = (z * (x * x)), Eq4331: (x * (y * x)) = (z * (y * y)), Eq4339: (x * (y * y)) = (x * (y * z)), Eq4343: (x * (y * y)) = (y * (x * x)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4360: (x * (y * z)) = (x * (w * z)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x))
+Confirmed
+
+
+Number of implications: 4293
+Number of objects: 25
+Question 4: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), Eq1: x = x, Eq4320: (x * (y * x)) = (y * (x * x)), Eq4512: (x * (y * z)) = ((x * y) * z) -> Eq43: (x * y) = (y * x), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x))
+Confirmed
+
+
+Number of implications: 4295
+Number of objects: 25
+Question 5: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), Eq1: x = x, Eq4290: (x * (x * y)) = (y * (x * x)), Eq4512: (x * (y * z)) = ((x * y) * z) -> Eq43: (x * y) = (y * x), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x))
+Confirmed
+
+
+Number of implications: 4296
+Number of objects: 25
+Question 6: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), Eq1: x = x, Eq3253: (x * x) = (x * (x * (x * x))), Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyyzzww: x = (x * (y * (y * (z * (z * (w * w)))))), x = xyyzzyy: x = (x * (y * (y * (z * (z * (y * y)))))), x = xyyzzzz: x = (x * (y * (y * (z * (z * (z * z)))))), x = xyzwwyz: x = (x * (y * (z * (w * (w * (y * z)))))), x = xyzwwzy: x = (x * (y * (z * (w * (w * (z * y)))))), x = xyzwyzw: x = (x * (y * (z * (w * (y * (z * w)))))), x = xyzwzwy: x = (x * (y * (z * (w * (z * (w * y)))))), x = xyzwzyw: x = (x * (y * (z * (w * (z * (y * w)))))), x = xyzywzw: x = (x * (y * (z * (y * (w * (z * w)))))), x = xyzyyzy: x = (x * (y * (z * (y * (y * (z * y)))))), x = xyzyzww: x = (x * (y * (z * (y * (z * (w * w)))))), x = xyzyzyy: x = (x * (y * (z * (y * (z * (y * y)))))), x = xyzyzzz: x = (x * (y * (z * (y * (z * (z * z)))))), x = xyzzwwy: x = (x * (y * (z * (z * (w * (w * y)))))), x = xyzzwyw: x = (x * (y * (z * (z * (w * (y * w)))))), x = xyzzyww: x = (x * (y * (z * (z * (y * (w * w)))))), x = xyzzyyy: x = (x * (y * (z * (z * (y * (y * y)))))), x = xyzzyzz: x = (x * (y * (z * (z * (y * (z * z)))))), x = xyzzzyz: x = (x * (y * (z * (z * (z * (y * z)))))), x = xyzzzzy: x = (x * (y * (z * (z * (z * (z * y)))))), x = yyyyzzx: x = (y * (y * (y * (y * (z * (z * x)))))), x = yyyzyzx: x = (y * (y * (y * (z * (y * (z * x)))))), x = yyyzzyx: x = (y * (y * (y * (z * (z * (y * x)))))), x = yyzwwzx: x = (y * (y * (z * (w * (w * (z * x)))))), x = yyzwzwx: x = (y * (y * (z * (w * (z * (w * x)))))), x = yyzyyzx: x = (y * (y * (z * (y * (y * (z * x)))))), x = yyzyzyx: x = (y * (y * (z * (y * (z * (y * x)))))), x = yyzzwwx: x = (y * (y * (z * (z * (w * (w * x)))))), x = yyzzyyx: x = (y * (y * (z * (z * (y * (y * x)))))), x = yzwwyzx: x = (y * (z * (w * (w * (y * (z * x)))))), x = yzwwzyx: x = (y * (z * (w * (w * (z * (y * x)))))), x = yzwywzx: x = (y * (z * (w * (y * (w * (z * x)))))), x = yzwyzwx: x = (y * (z * (w * (y * (z * (w * x)))))), x = yzwzwyx: x = (y * (z * (w * (z * (w * (y * x)))))), x = yzywwzx: x = (y * (z * (y * (w * (w * (z * x)))))), x = yzywzwx: x = (y * (z * (y * (w * (z * (w * x)))))), x = yzyyyzx: x = (y * (z * (y * (y * (y * (z * x)))))), x = yzyyzyx: x = (y * (z * (y * (y * (z * (y * x)))))), x = yzzwwyx: x = (y * (z * (z * (w * (w * (y * x)))))), x = yzzzzyx: x = (y * (z * (z * (z * (z * (y * x)))))), Eq8: x = (x * (x * x)), Eq11: x = (x * (y * y)), Eq14: x = (y * (x * y)), Eq16: x = (y * (y * x)), Eq40: (x * x) = (y * y), Eq43: (x * y) = (y * x), Eq411: x = (x * (x * (x * (x * x)))), Eq419: x = (x * (x * (y * (y * x)))), Eq429: x = (x * (y * (x * (y * x)))), Eq436: x = (x * (y * (y * (x * x)))), Eq440: x = (x * (y * (y * (y * y)))), Eq477: x = (y * (x * (y * (y * y)))), Eq504: x = (y * (y * (x * (y * y)))), Eq511: x = (y * (y * (y * (x * y)))), Eq513: x = (y * (y * (y * (y * x)))), Eq3256: (x * x) = (x * (x * (y * y))), Eq3259: (x * x) = (x * (y * (x * y))), Eq3261: (x * x) = (x * (y * (y * x))), Eq3271: (x * x) = (y * (x * (y * x))), Eq3278: (x * x) = (y * (y * (x * x))), Eq3306: (x * (x * (x * y))) = (x * y), Eq3308: (x * (x * (y * x))) = (x * y), Eq3315: (x * y) = (x * (y * (x * x))), Eq3319: (x * y) = (x * (y * (y * y))), Eq3323: (x * y) = (x * (y * (z * z))), Eq3331: (x * y) = (x * (z * (y * z))), Eq3334: (x * y) = (x * (z * (z * y))), Eq3342: (x * y) = (y * (x * (x * x))), Eq3346: (x * y) = (y * (x * (y * y))), Eq3353: (x * (x * (y * x))) = (y * x), Eq3355: (x * (x * (x * y))) = (y * x), Eq3370: (x * y) = (y * (z * (z * x))), Eq3388: (x * y) = (z * (x * (z * y))), Eq3414: (x * (x * (y * z))) = (y * z), Eq4270: (x * (x * x)) = (x * (y * y)), Eq4273: (x * (x * x)) = (y * (x * y)), Eq4275: (x * (x * x)) = (y * (y * x)), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4297: (x * (x * y)) = (y * (z * z)), Eq4305: (x * (x * y)) = (z * (y * z)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4325: (x * (y * x)) = (y * (z * z)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x))
+Confirmed
+
+
+Number of implications: 4297
+Number of objects: 25
+Question 7: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), Eq1: x = x, Eq411: x = (x * (x * (x * (x * x)))), Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyyzzww: x = (x * (y * (y * (z * (z * (w * w)))))), x = xyyzzyy: x = (x * (y * (y * (z * (z * (y * y)))))), x = xyyzzzz: x = (x * (y * (y * (z * (z * (z * z)))))), x = xyzwwyz: x = (x * (y * (z * (w * (w * (y * z)))))), x = xyzwwzy: x = (x * (y * (z * (w * (w * (z * y)))))), x = xyzwyzw: x = (x * (y * (z * (w * (y * (z * w)))))), x = xyzwzwy: x = (x * (y * (z * (w * (z * (w * y)))))), x = xyzwzyw: x = (x * (y * (z * (w * (z * (y * w)))))), x = xyzywzw: x = (x * (y * (z * (y * (w * (z * w)))))), x = xyzyyzy: x = (x * (y * (z * (y * (y * (z * y)))))), x = xyzyzww: x = (x * (y * (z * (y * (z * (w * w)))))), x = xyzyzyy: x = (x * (y * (z * (y * (z * (y * y)))))), x = xyzyzzz: x = (x * (y * (z * (y * (z * (z * z)))))), x = xyzzwwy: x = (x * (y * (z * (z * (w * (w * y)))))), x = xyzzwyw: x = (x * (y * (z * (z * (w * (y * w)))))), x = xyzzyww: x = (x * (y * (z * (z * (y * (w * w)))))), x = xyzzyyy: x = (x * (y * (z * (z * (y * (y * y)))))), x = xyzzyzz: x = (x * (y * (z * (z * (y * (z * z)))))), x = xyzzzyz: x = (x * (y * (z * (z * (z * (y * z)))))), x = xyzzzzy: x = (x * (y * (z * (z * (z * (z * y)))))), x = yyyyzzx: x = (y * (y * (y * (y * (z * (z * x)))))), x = yyyzyzx: x = (y * (y * (y * (z * (y * (z * x)))))), x = yyyzzyx: x = (y * (y * (y * (z * (z * (y * x)))))), x = yyzwwzx: x = (y * (y * (z * (w * (w * (z * x)))))), x = yyzwzwx: x = (y * (y * (z * (w * (z * (w * x)))))), x = yyzyyzx: x = (y * (y * (z * (y * (y * (z * x)))))), x = yyzyzyx: x = (y * (y * (z * (y * (z * (y * x)))))), x = yyzzwwx: x = (y * (y * (z * (z * (w * (w * x)))))), x = yyzzyyx: x = (y * (y * (z * (z * (y * (y * x)))))), x = yzwwyzx: x = (y * (z * (w * (w * (y * (z * x)))))), x = yzwwzyx: x = (y * (z * (w * (w * (z * (y * x)))))), x = yzwywzx: x = (y * (z * (w * (y * (w * (z * x)))))), x = yzwyzwx: x = (y * (z * (w * (y * (z * (w * x)))))), x = yzwzwyx: x = (y * (z * (w * (z * (w * (y * x)))))), x = yzywwzx: x = (y * (z * (y * (w * (w * (z * x)))))), x = yzywzwx: x = (y * (z * (y * (w * (z * (w * x)))))), x = yzyyyzx: x = (y * (z * (y * (y * (y * (z * x)))))), x = yzyyzyx: x = (y * (z * (y * (y * (z * (y * x)))))), x = yzzwwyx: x = (y * (z * (z * (w * (w * (y * x)))))), x = yzzzzyx: x = (y * (z * (z * (z * (z * (y * x)))))), Eq8: x = (x * (x * x)), Eq11: x = (x * (y * y)), Eq14: x = (y * (x * y)), Eq16: x = (y * (y * x)), Eq40: (x * x) = (y * y), Eq43: (x * y) = (y * x), Eq419: x = (x * (x * (y * (y * x)))), Eq429: x = (x * (y * (x * (y * x)))), Eq436: x = (x * (y * (y * (x * x)))), Eq440: x = (x * (y * (y * (y * y)))), Eq477: x = (y * (x * (y * (y * y)))), Eq504: x = (y * (y * (x * (y * y)))), Eq511: x = (y * (y * (y * (x * y)))), Eq513: x = (y * (y * (y * (y * x)))), Eq3253: (x * x) = (x * (x * (x * x))), Eq3256: (x * x) = (x * (x * (y * y))), Eq3259: (x * x) = (x * (y * (x * y))), Eq3261: (x * x) = (x * (y * (y * x))), Eq3271: (x * x) = (y * (x * (y * x))), Eq3278: (x * x) = (y * (y * (x * x))), Eq3306: (x * (x * (x * y))) = (x * y), Eq3308: (x * (x * (y * x))) = (x * y), Eq3315: (x * y) = (x * (y * (x * x))), Eq3319: (x * y) = (x * (y * (y * y))), Eq3323: (x * y) = (x * (y * (z * z))), Eq3331: (x * y) = (x * (z * (y * z))), Eq3334: (x * y) = (x * (z * (z * y))), Eq3342: (x * y) = (y * (x * (x * x))), Eq3346: (x * y) = (y * (x * (y * y))), Eq3353: (x * (x * (y * x))) = (y * x), Eq3355: (x * (x * (x * y))) = (y * x), Eq3370: (x * y) = (y * (z * (z * x))), Eq3388: (x * y) = (z * (x * (z * y))), Eq3414: (x * (x * (y * z))) = (y * z), Eq4270: (x * (x * x)) = (x * (y * y)), Eq4273: (x * (x * x)) = (y * (x * y)), Eq4275: (x * (x * x)) = (y * (y * x)), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4297: (x * (x * y)) = (y * (z * z)), Eq4305: (x * (x * y)) = (z * (y * z)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4325: (x * (y * x)) = (y * (z * z)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x))
+Confirmed
+
+
+Number of implications: 4298
+Number of objects: 25
+Question 8: xx = xxxxx: (x * x) = (x * (x * (x * (x * x)))), xx = xxyyy: (x * x) = (x * (x * (y * (y * y)))), xx = xyyyx: (x * x) = (x * (y * (y * (y * x)))), xx = yxyxy: (x * x) = (y * (x * (y * (x * y)))), xx = yyyxx: (x * x) = (y * (y * (y * (x * x)))), xxxxy = xy: (x * (x * (x * (x * y)))) = (x * y), xxxyx = yx: (x * (x * (x * (y * x)))) = (y * x), xxxyz = yz: (x * (x * (x * (y * z)))) = (y * z), xy = xyxxx: (x * y) = (x * (y * (x * (x * x)))), xy = xyyyy: (x * y) = (x * (y * (y * (y * y)))), xy = xyzzz: (x * y) = (x * (y * (z * (z * z)))), xy = xzzzy: (x * y) = (x * (z * (z * (z * y)))), Eq1: x = x, Eq47: x = (x * (x * (x * x))), Eq56: x = (x * (y * (y * y))), Eq75: x = (y * (y * (y * x))), Eq4276: (x * (x * x)) = (y * (y * y)), Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = xyyyzzz: x = (x * (y * (y * (y * (z * (z * z)))))), x = xyzyzyz: x = (x * (y * (z * (y * (z * (y * z)))))), x = xyzzzyy: x = (x * (y * (z * (z * (z * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), x = yyyzzzx: x = (y * (y * (y * (z * (z * (z * x)))))), x = yyzzzyx: x = (y * (y * (z * (z * (z * (y * x)))))), x = yzyzyzx: x = (y * (z * (y * (z * (y * (z * x))))))
+Confirmed
+
+
+Number of implications: 4299
+Number of objects: 25
+Question 9: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = xyyyzzz: x = (x * (y * (y * (y * (z * (z * z)))))), x = xyzyzyz: x = (x * (y * (z * (y * (z * (y * z)))))), x = xyzzyyz: x = (x * (y * (z * (z * (y * (y * z)))))), x = xyzzzyy: x = (x * (y * (z * (z * (z * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), x = yyyzzzx: x = (y * (y * (y * (z * (z * (z * x)))))), x = yyzzzyx: x = (y * (y * (z * (z * (z * (y * x)))))), x = yzyzyzx: x = (y * (z * (y * (z * (y * (z * x)))))), x = yzzyyzx: x = (y * (z * (z * (y * (y * (z * x)))))), xx = xxxxx: (x * x) = (x * (x * (x * (x * x)))), xx = xxyyy: (x * x) = (x * (x * (y * (y * y)))), xx = xyyyx: (x * x) = (x * (y * (y * (y * x)))), xx = yxyxy: (x * x) = (y * (x * (y * (x * y)))), xx = yyyxx: (x * x) = (y * (y * (y * (x * x)))), xxxxy = xy: (x * (x * (x * (x * y)))) = (x * y), xxxyx = yx: (x * (x * (x * (y * x)))) = (y * x), xxxyz = yz: (x * (x * (x * (y * z)))) = (y * z), xy = xyxxx: (x * y) = (x * (y * (x * (x * x)))), xy = xyyyy: (x * y) = (x * (y * (y * (y * y)))), xy = xyzzz: (x * y) = (x * (y * (z * (z * z)))), xy = xzzzy: (x * y) = (x * (z * (z * (z * y)))), Eq1: x = x, Eq47: x = (x * (x * (x * x))), Eq56: x = (x * (y * (y * y))), Eq75: x = (y * (y * (y * x))), Eq4276: (x * (x * x)) = (y * (y * y)), Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyyzyzz: x = (x * (y * (y * (z * (y * (z * z)))))), x = xyzyyzz: x = (x * (y * (z * (y * (y * (z * z)))))), x = xyzzyzy: x = (x * (y * (z * (z * (y * (z * y)))))), x = yyzyzzx: x = (y * (y * (z * (y * (z * (z * x)))))), x = yyzzyzx: x = (y * (y * (z * (z * (y * (z * x)))))), x = yzyzzyx: x = (y * (z * (y * (z * (z * (y * x)))))), xx = xyxyy: (x * x) = (x * (y * (x * (y * y)))), xx = yxxyy: (x * x) = (y * (x * (x * (y * y)))), xx = yyxxy: (x * x) = (y * (y * (x * (x * y)))), xx = yyxyx: (x * x) = (y * (y * (x * (y * x)))), xxxxy = yx: (x * (x * (x * (x * y)))) = (y * x), xxxyx = xy: (x * (x * (x * (y * x)))) = (x * y), xxyxz = yz: (x * (x * (y * (x * z)))) = (y * z), xy = xzyzz: (x * y) = (x * (z * (y * (z * z)))), xy = yxxxx: (x * y) = (y * (x * (x * (x * x)))), xy = yxyyy: (x * y) = (y * (x * (y * (y * y)))), xy = yzzzx: (x * y) = (y * (z * (z * (z * x)))), Eq43: (x * y) = (y * x), Eq66: x = (y * (x * (y * y))), Eq73: x = (y * (y * (x * y))), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x))
+Confirmed
+
+
+Number of implications: 4300
+Number of objects: 25
+Question 10: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = xyyyzzz: x = (x * (y * (y * (y * (z * (z * z)))))), x = xyzyzyz: x = (x * (y * (z * (y * (z * (y * z)))))), x = xyzzyzy: x = (x * (y * (z * (z * (y * (z * y)))))), x = xyzzzyy: x = (x * (y * (z * (z * (z * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), x = yyyzzzx: x = (y * (y * (y * (z * (z * (z * x)))))), x = yyzzzyx: x = (y * (y * (z * (z * (z * (y * x)))))), x = yzyzyzx: x = (y * (z * (y * (z * (y * (z * x)))))), xx = xxxxx: (x * x) = (x * (x * (x * (x * x)))), xx = xxyyy: (x * x) = (x * (x * (y * (y * y)))), xx = xyyyx: (x * x) = (x * (y * (y * (y * x)))), xx = yxyxy: (x * x) = (y * (x * (y * (x * y)))), xx = yyyxx: (x * x) = (y * (y * (y * (x * x)))), xxxxy = xy: (x * (x * (x * (x * y)))) = (x * y), xxxyx = yx: (x * (x * (x * (y * x)))) = (y * x), xxxyz = yz: (x * (x * (x * (y * z)))) = (y * z), xy = xyxxx: (x * y) = (x * (y * (x * (x * x)))), xy = xyyyy: (x * y) = (x * (y * (y * (y * y)))), xy = xyzzz: (x * y) = (x * (y * (z * (z * z)))), xy = xzzzy: (x * y) = (x * (z * (z * (z * y)))), Eq1: x = x, Eq47: x = (x * (x * (x * x))), Eq56: x = (x * (y * (y * y))), Eq75: x = (y * (y * (y * x))), Eq4276: (x * (x * x)) = (y * (y * y)), Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyyzyzz: x = (x * (y * (y * (z * (y * (z * z)))))), x = xyzyyzz: x = (x * (y * (z * (y * (y * (z * z)))))), x = xyzzyyz: x = (x * (y * (z * (z * (y * (y * z)))))), x = yyzyzzx: x = (y * (y * (z * (y * (z * (z * x)))))), x = yyzzyzx: x = (y * (y * (z * (z * (y * (z * x)))))), x = yzyzzyx: x = (y * (z * (y * (z * (z * (y * x)))))), x = yzzyyzx: x = (y * (z * (z * (y * (y * (z * x)))))), xx = xyxyy: (x * x) = (x * (y * (x * (y * y)))), xx = yxxyy: (x * x) = (y * (x * (x * (y * y)))), xx = yyxxy: (x * x) = (y * (y * (x * (x * y)))), xx = yyxyx: (x * x) = (y * (y * (x * (y * x)))), xxxxy = yx: (x * (x * (x * (x * y)))) = (y * x), xxxyx = xy: (x * (x * (x * (y * x)))) = (x * y), xxyxz = yz: (x * (x * (y * (x * z)))) = (y * z), xy = xzyzz: (x * y) = (x * (z * (y * (z * z)))), xy = yxxxx: (x * y) = (y * (x * (x * (x * x)))), xy = yxyyy: (x * y) = (y * (x * (y * (y * y)))), xy = yzzzx: (x * y) = (y * (z * (z * (z * x)))), Eq43: (x * y) = (y * x), Eq66: x = (y * (x * (y * y))), Eq73: x = (y * (y * (x * y))), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x))
+Confirmed
+
+
+Number of implications: 4302
+Number of objects: 25
+Question 11: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = xyyyzzz: x = (x * (y * (y * (y * (z * (z * z)))))), x = xyzyyzz: x = (x * (y * (z * (y * (y * (z * z)))))), x = xyzyzyz: x = (x * (y * (z * (y * (z * (y * z)))))), x = xyzzzyy: x = (x * (y * (z * (z * (z * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), x = yyyzzzx: x = (y * (y * (y * (z * (z * (z * x)))))), x = yyzzzyx: x = (y * (y * (z * (z * (z * (y * x)))))), x = yzyzyzx: x = (y * (z * (y * (z * (y * (z * x)))))), xx = xxxxx: (x * x) = (x * (x * (x * (x * x)))), xx = xxyyy: (x * x) = (x * (x * (y * (y * y)))), xx = xyyyx: (x * x) = (x * (y * (y * (y * x)))), xx = yxyxy: (x * x) = (y * (x * (y * (x * y)))), xx = yyyxx: (x * x) = (y * (y * (y * (x * x)))), xxxxy = xy: (x * (x * (x * (x * y)))) = (x * y), xxxyx = yx: (x * (x * (x * (y * x)))) = (y * x), xxxyz = yz: (x * (x * (x * (y * z)))) = (y * z), xy = xyxxx: (x * y) = (x * (y * (x * (x * x)))), xy = xyyyy: (x * y) = (x * (y * (y * (y * y)))), xy = xyzzz: (x * y) = (x * (y * (z * (z * z)))), xy = xzzzy: (x * y) = (x * (z * (z * (z * y)))), Eq1: x = x, Eq47: x = (x * (x * (x * x))), Eq56: x = (x * (y * (y * y))), Eq75: x = (y * (y * (y * x))), Eq4276: (x * (x * x)) = (y * (y * y)), Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyyzyzz: x = (x * (y * (y * (z * (y * (z * z)))))), x = xyzzyyz: x = (x * (y * (z * (z * (y * (y * z)))))), x = xyzzyzy: x = (x * (y * (z * (z * (y * (z * y)))))), x = yyzyzzx: x = (y * (y * (z * (y * (z * (z * x)))))), x = yyzzyzx: x = (y * (y * (z * (z * (y * (z * x)))))), x = yzyzzyx: x = (y * (z * (y * (z * (z * (y * x)))))), x = yzzyyzx: x = (y * (z * (z * (y * (y * (z * x)))))), xx = xyxyy: (x * x) = (x * (y * (x * (y * y)))), xx = yxxyy: (x * x) = (y * (x * (x * (y * y)))), xx = yyxxy: (x * x) = (y * (y * (x * (x * y)))), xx = yyxyx: (x * x) = (y * (y * (x * (y * x)))), xxxxy = yx: (x * (x * (x * (x * y)))) = (y * x), xxxyx = xy: (x * (x * (x * (y * x)))) = (x * y), xxyxz = yz: (x * (x * (y * (x * z)))) = (y * z), xy = xzyzz: (x * y) = (x * (z * (y * (z * z)))), xy = yxxxx: (x * y) = (y * (x * (x * (x * x)))), xy = yxyyy: (x * y) = (y * (x * (y * (y * y)))), xy = yzzzx: (x * y) = (y * (z * (z * (z * x)))), Eq43: (x * y) = (y * x), Eq66: x = (y * (x * (y * y))), Eq73: x = (y * (y * (x * y))), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x))
+Confirmed
+
+
+Number of implications: 4304
+Number of objects: 25
+Question 12: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = xyyyzzz: x = (x * (y * (y * (y * (z * (z * z)))))), x = xyyzyzz: x = (x * (y * (y * (z * (y * (z * z)))))), x = xyzyzyz: x = (x * (y * (z * (y * (z * (y * z)))))), x = xyzzzyy: x = (x * (y * (z * (z * (z * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), x = yyyzzzx: x = (y * (y * (y * (z * (z * (z * x)))))), x = yyzyzzx: x = (y * (y * (z * (y * (z * (z * x)))))), x = yyzzzyx: x = (y * (y * (z * (z * (z * (y * x)))))), x = yzyzyzx: x = (y * (z * (y * (z * (y * (z * x)))))), xx = xxxxx: (x * x) = (x * (x * (x * (x * x)))), xx = xxyyy: (x * x) = (x * (x * (y * (y * y)))), xx = xyyyx: (x * x) = (x * (y * (y * (y * x)))), xx = yxyxy: (x * x) = (y * (x * (y * (x * y)))), xx = yyyxx: (x * x) = (y * (y * (y * (x * x)))), xxxxy = xy: (x * (x * (x * (x * y)))) = (x * y), xxxyx = yx: (x * (x * (x * (y * x)))) = (y * x), xxxyz = yz: (x * (x * (x * (y * z)))) = (y * z), xy = xyxxx: (x * y) = (x * (y * (x * (x * x)))), xy = xyyyy: (x * y) = (x * (y * (y * (y * y)))), xy = xyzzz: (x * y) = (x * (y * (z * (z * z)))), xy = xzzzy: (x * y) = (x * (z * (z * (z * y)))), Eq1: x = x, Eq47: x = (x * (x * (x * x))), Eq56: x = (x * (y * (y * y))), Eq75: x = (y * (y * (y * x))), Eq4276: (x * (x * x)) = (y * (y * y)), Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyzyyzz: x = (x * (y * (z * (y * (y * (z * z)))))), x = xyzzyyz: x = (x * (y * (z * (z * (y * (y * z)))))), x = xyzzyzy: x = (x * (y * (z * (z * (y * (z * y)))))), x = yyzzyzx: x = (y * (y * (z * (z * (y * (z * x)))))), x = yzyzzyx: x = (y * (z * (y * (z * (z * (y * x)))))), x = yzzyyzx: x = (y * (z * (z * (y * (y * (z * x)))))), xx = xyxyy: (x * x) = (x * (y * (x * (y * y)))), xx = yxxyy: (x * x) = (y * (x * (x * (y * y)))), xx = yyxxy: (x * x) = (y * (y * (x * (x * y)))), xx = yyxyx: (x * x) = (y * (y * (x * (y * x)))), xxxxy = yx: (x * (x * (x * (x * y)))) = (y * x), xxxyx = xy: (x * (x * (x * (y * x)))) = (x * y), xxyxz = yz: (x * (x * (y * (x * z)))) = (y * z), xy = xzyzz: (x * y) = (x * (z * (y * (z * z)))), xy = yxxxx: (x * y) = (y * (x * (x * (x * x)))), xy = yxyyy: (x * y) = (y * (x * (y * (y * y)))), xy = yzzzx: (x * y) = (y * (z * (z * (z * x)))), Eq43: (x * y) = (y * x), Eq66: x = (y * (x * (y * y))), Eq73: x = (y * (y * (x * y))), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x))
+Confirmed
+
+
+Number of implications: 4305
+Number of objects: 25
+Question 13: x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = xyyyzzz: x = (x * (y * (y * (y * (z * (z * z)))))), x = xyzyzyz: x = (x * (y * (z * (y * (z * (y * z)))))), x = xyzzzyy: x = (x * (y * (z * (z * (z * (y * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), x = yyyzzzx: x = (y * (y * (y * (z * (z * (z * x)))))), x = yyzzzyx: x = (y * (y * (z * (z * (z * (y * x)))))), x = yzyzyzx: x = (y * (z * (y * (z * (y * (z * x)))))), xx = xxxxx: (x * x) = (x * (x * (x * (x * x)))), xx = xxyyy: (x * x) = (x * (x * (y * (y * y)))), xx = xyxyy: (x * x) = (x * (y * (x * (y * y)))), xx = xyyyx: (x * x) = (x * (y * (y * (y * x)))), xx = yxxyy: (x * x) = (y * (x * (x * (y * y)))), xx = yxyxy: (x * x) = (y * (x * (y * (x * y)))), xx = yyxxy: (x * x) = (y * (y * (x * (x * y)))), xx = yyxyx: (x * x) = (y * (y * (x * (y * x)))), xx = yyyxx: (x * x) = (y * (y * (y * (x * x)))), xxxxy = xy: (x * (x * (x * (x * y)))) = (x * y), xxxxy = yx: (x * (x * (x * (x * y)))) = (y * x), xxxyx = xy: (x * (x * (x * (y * x)))) = (x * y), xxxyx = yx: (x * (x * (x * (y * x)))) = (y * x), xxxyz = yz: (x * (x * (x * (y * z)))) = (y * z), xxyxz = yz: (x * (x * (y * (x * z)))) = (y * z), xy = xyxxx: (x * y) = (x * (y * (x * (x * x)))), xy = xyyyy: (x * y) = (x * (y * (y * (y * y)))), xy = xyzzz: (x * y) = (x * (y * (z * (z * z)))), xy = xzyzz: (x * y) = (x * (z * (y * (z * z)))), xy = xzzzy: (x * y) = (x * (z * (z * (z * y)))), xy = yxxxx: (x * y) = (y * (x * (x * (x * x)))), xy = yxyyy: (x * y) = (y * (x * (y * (y * y)))), xy = yzzzx: (x * y) = (y * (z * (z * (z * x)))), Eq1: x = x, Eq43: (x * y) = (y * x), Eq47: x = (x * (x * (x * x))), Eq56: x = (x * (y * (y * y))), Eq66: x = (y * (x * (y * y))), Eq73: x = (y * (y * (x * y))), Eq75: x = (y * (y * (y * x))), Eq4276: (x * (x * x)) = (y * (y * y)), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x)), Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyyzyzz: x = (x * (y * (y * (z * (y * (z * z)))))), x = xyzyyzz: x = (x * (y * (z * (y * (y * (z * z)))))), x = xyzzyyz: x = (x * (y * (z * (z * (y * (y * z)))))), x = xyzzyzy: x = (x * (y * (z * (z * (y * (z * y)))))), x = yyzyzzx: x = (y * (y * (z * (y * (z * (z * x)))))), x = yyzzyzx: x = (y * (y * (z * (z * (y * (z * x)))))), x = yzyzzyx: x = (y * (z * (y * (z * (z * (y * x)))))), x = yzzyyzx: x = (y * (z * (z * (y * (y * (z * x))))))
+Confirmed
+
+
+Number of implications: 4306
+Number of objects: 25
+Question 14: Eq1: x = x, Eq8: x = (x * (x * x)), Eq11: x = (x * (y * y)), Eq14: x = (y * (x * y)), Eq16: x = (y * (y * x)), Eq40: (x * x) = (y * y), Eq43: (x * y) = (y * x), Eq411: x = (x * (x * (x * (x * x)))), Eq419: x = (x * (x * (y * (y * x)))), Eq429: x = (x * (y * (x * (y * x)))), Eq436: x = (x * (y * (y * (x * x)))), Eq440: x = (x * (y * (y * (y * y)))), Eq477: x = (y * (x * (y * (y * y)))), Eq504: x = (y * (y * (x * (y * y)))), Eq511: x = (y * (y * (y * (x * y)))), Eq513: x = (y * (y * (y * (y * x)))), Eq3253: (x * x) = (x * (x * (x * x))), Eq3256: (x * x) = (x * (x * (y * y))), Eq3259: (x * x) = (x * (y * (x * y))), Eq3261: (x * x) = (x * (y * (y * x))), Eq3271: (x * x) = (y * (x * (y * x))), Eq3278: (x * x) = (y * (y * (x * x))), Eq3306: (x * (x * (x * y))) = (x * y), Eq3308: (x * (x * (y * x))) = (x * y), Eq3315: (x * y) = (x * (y * (x * x))), Eq3319: (x * y) = (x * (y * (y * y))), Eq3323: (x * y) = (x * (y * (z * z))), Eq3331: (x * y) = (x * (z * (y * z))), Eq3334: (x * y) = (x * (z * (z * y))), Eq3342: (x * y) = (y * (x * (x * x))), Eq3346: (x * y) = (y * (x * (y * y))), Eq3353: (x * (x * (y * x))) = (y * x), Eq3355: (x * (x * (x * y))) = (y * x), Eq3370: (x * y) = (y * (z * (z * x))), Eq3388: (x * y) = (z * (x * (z * y))), Eq3414: (x * (x * (y * z))) = (y * z), Eq4270: (x * (x * x)) = (x * (y * y)), Eq4273: (x * (x * x)) = (y * (x * y)), Eq4275: (x * (x * x)) = (y * (y * x)), Eq4283: (x * (x * y)) = (x * (y * x)), Eq4290: (x * (x * y)) = (y * (x * x)), Eq4297: (x * (x * y)) = (y * (z * z)), Eq4305: (x * (x * y)) = (z * (y * z)), Eq4320: (x * (y * x)) = (y * (x * x)), Eq4325: (x * (y * x)) = (y * (z * z)), Eq4358: (x * (y * z)) = (x * (z * y)), Eq4362: (x * (y * z)) = (y * (x * z)), Eq4364: (x * (y * z)) = (y * (z * x)), Eq4369: (x * (y * z)) = (z * (y * x)), Eq4512: (x * (y * z)) = ((x * y) * z) -> x = xyyyyyy: x = (x * (y * (y * (y * (y * (y * y)))))), x = xyyzzww: x = (x * (y * (y * (z * (z * (w * w)))))), x = xyyzzyy: x = (x * (y * (y * (z * (z * (y * y)))))), x = xyyzzzz: x = (x * (y * (y * (z * (z * (z * z)))))), x = xyzwwyz: x = (x * (y * (z * (w * (w * (y * z)))))), x = xyzwwzy: x = (x * (y * (z * (w * (w * (z * y)))))), x = xyzwyzw: x = (x * (y * (z * (w * (y * (z * w)))))), x = xyzwzwy: x = (x * (y * (z * (w * (z * (w * y)))))), x = xyzwzyw: x = (x * (y * (z * (w * (z * (y * w)))))), x = xyzywzw: x = (x * (y * (z * (y * (w * (z * w)))))), x = xyzyyzy: x = (x * (y * (z * (y * (y * (z * y)))))), x = xyzyzww: x = (x * (y * (z * (y * (z * (w * w)))))), x = xyzyzyy: x = (x * (y * (z * (y * (z * (y * y)))))), x = xyzyzzz: x = (x * (y * (z * (y * (z * (z * z)))))), x = xyzzwwy: x = (x * (y * (z * (z * (w * (w * y)))))), x = xyzzwyw: x = (x * (y * (z * (z * (w * (y * w)))))), x = xyzzyww: x = (x * (y * (z * (z * (y * (w * w)))))), x = xyzzyyy: x = (x * (y * (z * (z * (y * (y * y)))))), x = xyzzyzz: x = (x * (y * (z * (z * (y * (z * z)))))), x = xyzzzyz: x = (x * (y * (z * (z * (z * (y * z)))))), x = xyzzzzy: x = (x * (y * (z * (z * (z * (z * y)))))), x = yyyyyyx: x = (y * (y * (y * (y * (y * (y * x)))))), x = yyyyzzx: x = (y * (y * (y * (y * (z * (z * x)))))), x = yyyzyzx: x = (y * (y * (y * (z * (y * (z * x)))))), x = yyyzzyx: x = (y * (y * (y * (z * (z * (y * x)))))), x = yyzwwzx: x = (y * (y * (z * (w * (w * (z * x)))))), x = yyzwzwx: x = (y * (y * (z * (w * (z * (w * x)))))), x = yyzyyzx: x = (y * (y * (z * (y * (y * (z * x)))))), x = yyzyzyx: x = (y * (y * (z * (y * (z * (y * x)))))), x = yyzzwwx: x = (y * (y * (z * (z * (w * (w * x)))))), x = yyzzyyx: x = (y * (y * (z * (z * (y * (y * x)))))), x = yzwwyzx: x = (y * (z * (w * (w * (y * (z * x)))))), x = yzwwzyx: x = (y * (z * (w * (w * (z * (y * x)))))), x = yzwywzx: x = (y * (z * (w * (y * (w * (z * x)))))), x = yzwyzwx: x = (y * (z * (w * (y * (z * (w * x)))))), x = yzwzwyx: x = (y * (z * (w * (z * (w * (y * x)))))), x = yzywwzx: x = (y * (z * (y * (w * (w * (z * x)))))), x = yzywzwx: x = (y * (z * (y * (w * (z * (w * x)))))), x = yzyyyzx: x = (y * (z * (y * (y * (y * (z * x)))))), x = yzyyzyx: x = (y * (z * (y * (y * (z * (y * x)))))), x = yzzwwyx: x = (y * (z * (z * (w * (w * (y * x)))))), x = yzzzzyx: x = (y * (z * (z * (z * (z * (y * x))))))
+Confirmed
+
+
+======================================================================
+EXPLORATION RESULTS
+======================================================================
+Total Questions Asked:        14
+Accepted Implications:        14
+  of which unconfirmed:       0
+Implications Found:           4307
+Counterexamples Found:        0
+Rejected Implications:        0
+Joint Conflicts:              0
+Rounds:                       1
+Expert Answers:               proved 14
+
+Simplified Implications (14):
+  [1] x = yyyyyyx, xxx = xxxx -> xyxz = yzz
+  [2] x = yyyyyyx, xx = xxxxx -> x = xyzyzyz
+  [3] x = xxxxxx, x = yyyyyyx -> xyxz = yzz
+  [4] Eq4320: (x * (y * x)) = (y * (x * x)), x = yyyyyyx -> Eq4369: (x * (y * z)) = (z * (y * x))
+  [5] Eq4290: (x * (x * y)) = (y * (x * x)), x = yyyyyyx -> Eq4369: (x * (y * z)) = (z * (y * x))
+  [6] Eq3253: (x * x) = (x * (x * (x * x))), x = yyyyyyx -> x = xyzwwzy
+  [7] Eq411: x = (x * (x * (x * (x * x)))), x = yyyyyyx -> x = xyzwwzy
+  [8] Eq4276: (x * (x * x)) = (y * (y * y)) -> x = xyyyyyy, x = xyyyzzz, x = xyzzzyy
+  [9] x = yzzyyzx -> x = xyzzyzy
+  [10] x = xyzzyzy -> x = xyzyyzz
+  [11] x = xyzyyzz -> x = xyyzyzz
+  [12] x = yyzyzzx -> xxyxz = yz
+  [13] Eq4276: (x * (x * x)) = (y * (y * y)), Eq4369: (x * (y * z)) = (z * (y * x)) -> x = xyzzyyz
+  [14] Eq4325: (x * (y * x)) = (y * (z * z)) -> x = xyyyyyy, x = xyyzzww, x = xyyzzyy, x = xyyzzzz, x = xyzwwyz, x = xyzwyzw, x = xyzwzwy, x = xyzwzyw, x = xyzywzw, x = xyzyyzy, x = xyzyzww, x = xyzyzyy, x = xyzyzzz, x = xyzzwwy, x = xyzzwyw, x = xyzzyww, x = xyzzyyy, x = xyzzyzz, x = xyzzzyz, x = xyzzzzy
+
+Sample Counterexample Magmas Generated:
+
+Results saved to explorations/equational_theories/results/monoid5.

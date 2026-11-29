@@ -59,10 +59,17 @@ def tptp_law(equation: Equation) -> str:
     return f"![{','.join('V' + v for v in equation.variables)}]: {body}"
 
 
-def tptp_problem(premise: Iterable[Equation], conclusion: Iterable[Equation]) -> str:
+# Among monoids: a constant e that is an identity for the product.
+TPTP_IDENTITY = "fof(identity, axiom, ![X]: (m(e,X) = X & m(X,e) = X))."
+LADR_IDENTITY = ["e * x = x.", "x * e = x."]
+
+
+def tptp_problem(premise: Iterable[Equation], conclusion: Iterable[Equation], identity: bool = False) -> str:
     """The implication as a TPTP problem: the premise laws as axioms and the
-    conjunction of the conclusion laws as the conjecture."""
-    lines = [f"fof(premise{k}, axiom, {tptp_law(eq)})." for k, eq in enumerate(sorted(premise))]
+    conjunction of the conclusion laws as the conjecture; with `identity`,
+    among monoids, the identity axiom first."""
+    lines = [TPTP_IDENTITY] if identity else []
+    lines += [f"fof(premise{k}, axiom, {tptp_law(eq)})." for k, eq in enumerate(sorted(premise))]
     goal = " & ".join(f"({tptp_law(eq)})" for eq in sorted(conclusion))
     lines.append(f"fof(conclusion, conjecture, {goal}).")
     return "\n".join(lines) + "\n"
@@ -76,9 +83,10 @@ def ladr_term(term: Term) -> str:
     raise TypeError(f"Unsupported term {term!r}")
 
 
-def ladr_problem(premise: Iterable[Equation], law: Equation) -> str:
-    """The implication of `law` from the premise laws as Mace4 input."""
-    lines = ["formulas(assumptions)."]
+def ladr_problem(premise: Iterable[Equation], law: Equation, identity: bool = False) -> str:
+    """The implication of `law` from the premise laws as Mace4 input; with
+    `identity`, among monoids, e being the identity."""
+    lines = ["formulas(assumptions)."] + (LADR_IDENTITY if identity else [])
     lines += [f"{ladr_term(eq.lhs)} = {ladr_term(eq.rhs)}." for eq in sorted(premise)]
     lines += ["end_of_list.", "formulas(goals).", f"{ladr_term(law.lhs)} = {ladr_term(law.rhs)}.", "end_of_list."]
     return "\n".join(lines) + "\n"
@@ -210,6 +218,11 @@ class VampireExpert(MagmaExpert):
        denied by an object of the context satisfying the premise, so it could
        refute nothing that the context does not.
 
+    With `identity`, the objects are monoids: every problem has the axiom
+    that a constant e is an identity, every model found must have an
+    identity, the truncated free monoids take the place of the truncated free
+    semigroups, and the free magma is the free monoid over the premise.
+
     So the expert never accepts an implication it knows to be false. The verdicts
     behind a free magma's negative side rest on Vampire's saturation, which,
     unlike a finite model, cannot be checked here. `last_status` names the
@@ -265,6 +278,7 @@ class VampireExpert(MagmaExpert):
         model_premise: str = "full",
         truncation_words: int = 0,
         answer_cache: str | Path | None = None,
+        identity: bool = False,
     ) -> None:
         super().__init__(attributes=attributes, initial_magmas=initial_magmas)
         executable = shutil.which(vampire)
@@ -299,6 +313,9 @@ class VampireExpert(MagmaExpert):
         self.model_premise = model_premise
         # For semigroups only: laws are read as words.
         self.truncation_words = truncation_words
+        # Among monoids: every problem has the identity axiom, every model
+        # has an identity, and the truncated free monoids are tried.
+        self.identity = identity
         self.workers = workers or os.cpu_count() or 1
         self.last_status: str | None = None
         self.answers: Counter[str] = Counter()
@@ -324,7 +341,10 @@ class VampireExpert(MagmaExpert):
                     entry = json.loads(line)
                     key = frozenset(entry["premise"]), frozenset(entry["conclusion"])
                     if entry["answer"] == "proved":
-                        self._cached_proofs.append((*key, entry["proofs"]))
+                        # A proof among monoids may use the identity, and is
+                        # no proof among semigroups.
+                        if entry.get("identity", False) == self.identity:
+                            self._cached_proofs.append((*key, entry["proofs"]))
                     else:
                         self._cached_answers.setdefault(key, []).append(entry)
 
@@ -345,7 +365,7 @@ class VampireExpert(MagmaExpert):
             "prover9_time_limit": self.prover9_time_limit,
             "model_premise": self.model_premise,
             "truncation_words": self.truncation_words,
-        }
+        } | ({"identity": True} if self.identity else {})
 
     @staticmethod
     def _key(law: Equation) -> int | str:
@@ -396,7 +416,7 @@ class VampireExpert(MagmaExpert):
         if not self._fresh:
             return
         if self.last_status == "proved":
-            entry |= {"answer": "proved", "proofs": proofs}
+            entry |= {"answer": "proved", "proofs": proofs} | ({"identity": True} if self.identity else {})
         else:
             entry |= {"answer": "rejected" if answer.rejected else "unconfirmed",
                       "proved": self._keys(answer.proved), "settings": self._cache_settings,
@@ -448,7 +468,7 @@ class VampireExpert(MagmaExpert):
         if cached:
             return answer
 
-        problem = tptp_problem(implication.premise, implication.conclusion)
+        problem = tptp_problem(implication.premise, implication.conclusion, self.identity)
         # Alone at this point, so on every core.
         status, output = self._run(problem, ["--mode", "casc", "--cores", str(self.workers)], self.first_time_limit)
         if status == "Theorem":
@@ -482,7 +502,7 @@ class VampireExpert(MagmaExpert):
         if status == "CounterSatisfiable" and len(rest) == 1:
             # Only one law can fail: a brief search for a finite model
             # violating it, and the free magma otherwise.
-            magma = self._search_model(implication, tptp_problem(premise, rest), self.quick_model_time_limit)
+            magma = self._search_model(implication, tptp_problem(premise, rest, self.identity), self.quick_model_time_limit)
             if magma is not None:
                 return self._refute(magma, eval_attrs, implication)
             self.last_status = "free magma"
@@ -556,7 +576,7 @@ class VampireExpert(MagmaExpert):
         def searches():
             for searched in premises:
                 for law in laws:
-                    problem = tptp_problem(searched, [law])
+                    problem = tptp_problem(searched, [law], self.identity)
                     yield law, lambda problem=problem, law=law: self._model(
                         implication,
                         self._run(problem, ["--saturation_algorithm", "fmb"], self.model_time_limit, violated[law])[1],
@@ -609,13 +629,16 @@ class VampireExpert(MagmaExpert):
         laws: Iterable[Equation],
     ) -> list[Magma]:
         """Step 6, first for semigroups: countermodels from the truncated free
-        semigroups of the variety of the (simplified) premise, each checked
-        against the whole premise, the smallest first."""
+        semigroups (or monoids) of the variety of the (simplified) premise,
+        each checked against the whole premise, the smallest first."""
         premise = frozenset(implication.premise)
         laws = sorted(law for law in laws if (premise, law) not in self._truncated)
-        found = truncated_countermodels(sorted(self._model_premises(premise)[-1]), laws, self.truncation_words)
+        found = truncated_countermodels(
+            sorted(self._model_premises(premise)[-1]), laws, self.truncation_words, monoid=self.identity
+        )
+        finder = "Truncated-Free-Monoid" if self.identity else "Truncated-Free-Semigroup"
         models = [
-            self._checked_model(implication, magma.table, "Truncated-Free-Semigroup")
+            self._checked_model(implication, magma.table, finder)
             for magma in found
             if all(magma.holds(eq) for eq in premise)
         ]
@@ -649,7 +672,7 @@ class VampireExpert(MagmaExpert):
         checked against the whole implication."""
         output = self._execute(
             [self.mace4, "-n", str(size), "-N", str(size), "-t", str(time_limit)],
-            ladr_problem(premise, law),
+            ladr_problem(premise, law, self.identity),
             time_limit + 30,
             cancelled,
         )
@@ -689,7 +712,7 @@ class VampireExpert(MagmaExpert):
 
         def decide(law: Equation) -> str:
             limit = self.prove_time_limit if law in implication.conclusion else self.row_time_limit
-            status, output = self._run(tptp_problem(premise, [law]), ["--mode", "casc"], limit)
+            status, output = self._run(tptp_problem(premise, [law], self.identity), ["--mode", "casc"], limit)
             if status == "Theorem":
                 self._record(premise, [law], "vampire", output)
             return status
@@ -726,7 +749,7 @@ class VampireExpert(MagmaExpert):
     def _run_prover9(self, premise: Iterable[Equation], law: Equation) -> bool:
         """Whether Prover9 proves the law from the premise within
         `prover9_time_limit` seconds."""
-        problem = f"assign(max_seconds, {self.prover9_time_limit}).\n" + ladr_problem(premise, law)
+        problem = f"assign(max_seconds, {self.prover9_time_limit}).\n" + ladr_problem(premise, law, self.identity)
         output = self._execute([self.prover9], problem, self.prover9_time_limit + 30, None)
         if "THEOREM PROVED" not in output:
             return False
@@ -737,7 +760,7 @@ class VampireExpert(MagmaExpert):
         """The SZS status of the E prover on the law from the premise,
         within `eprover_time_limit` seconds."""
         with tempfile.NamedTemporaryFile("w", suffix=".p", delete=False) as file:
-            file.write(tptp_problem(premise, [law]))
+            file.write(tptp_problem(premise, [law], self.identity))
             path = Path(file.name)
         try:
             run = subprocess.run(
@@ -818,15 +841,14 @@ class VampireExpert(MagmaExpert):
                     process.communicate()
                     return ""
 
-    @staticmethod
-    def _model(implication: Implication[Equation], output: str) -> Magma | None:
+    def _model(self, implication: Implication[Equation], output: str) -> Magma | None:
         table = parse_model(output)
         if table is None:
             return None
-        return VampireExpert._checked_model(implication, table, "Vampire")
+        return self._checked_model(implication, table, "Vampire")
 
-    @staticmethod
     def _checked_model(
+        self,
         implication: Implication[Equation],
         table: tuple[tuple[int, ...], ...],
         finder: str,
@@ -836,4 +858,6 @@ class VampireExpert(MagmaExpert):
         fails = any(not magma.holds(eq) for eq in implication.conclusion)
         if not (holds and fails):
             raise ValueError(f"{finder}'s model does not refute {implication}:\n{magma}")
+        if self.identity and magma.identity() is None:
+            raise ValueError(f"{finder}'s model of {implication} is not a monoid:\n{magma}")
         return magma

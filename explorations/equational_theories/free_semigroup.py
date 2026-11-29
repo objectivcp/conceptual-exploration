@@ -15,6 +15,11 @@ x^3 = x^4, x^3 = y x^3 and x^2 y = y x y^2, the law x^3 = y^2 z x fails in
 S_8, of 271 elements, and in its Rees quotient by the elements that do not
 divide y^2 z x at the generators, of 39, the size returned. The countermodels
 are checked against the laws.
+
+Among monoids, the truncated free monoid is built in the same way from the
+words of length below n, the empty word included, which is the identity:
+the laws' instances then include those that send variables to the empty
+word.
 """
 
 from __future__ import annotations
@@ -48,9 +53,11 @@ def _instances(
         by_length: dict[int, list[str]],
         n: int,
         deadline: float | None = None,
+        shortest: int = 1,
 ) -> Iterator[tuple[str, str]]:
     """The instances of the law by words of length below n of which a side
-    is shorter than n (the others are 0 = 0).
+    is shorter than n (the others are 0 = 0), the words having at least
+    `shortest` letters: 1, or 0 among monoids.
 
     A side of length n or more is 0 whatever its words, so the words of a
     variable that occurs only in such sides do not matter: it gets one word
@@ -68,7 +75,7 @@ def _instances(
             return
         # Only in sides already long: its length changes nothing.
         irrelevant = all(side >= n for side, o in zip((left, right), occurrences[x]) if o)
-        for length in range(1, 2 if irrelevant else n):
+        for length in range(shortest, shortest + 1 if irrelevant else n):
             a, b = left + length * occurrences[x][0], right + length * occurrences[x][1]
             if min(a, b) >= n:
                 break
@@ -94,7 +101,8 @@ def _instances(
 
 class Truncated:
     """S_n for the laws and k generators, the letters a, b, ...: its
-    elements, numbered, with 0 the zero, and its Cayley table. Raises
+    elements, numbered, with 0 the zero, and its Cayley table; with
+    `monoid`, the truncated free monoid, with the empty word. Raises
     OutOfTime if it is not done by the deadline."""
 
     def __init__(
@@ -103,12 +111,14 @@ class Truncated:
             generators: int,
             n: int,
             deadline: float | None = None,
+            monoid: bool = False,
     ) -> None:
         letters = "abcdefghij"[:generators]
         self.n = n
-        all_words = ["0"] + ["".join(p) for m in range(1, n) for p in product(letters, repeat=m)]
+        shortest = 0 if monoid else 1
+        all_words = ["0"] + ["".join(p) for m in range(shortest, n) for p in product(letters, repeat=m)]
         index = {w: i for i, w in enumerate(all_words)}
-        by_length = {m: [w for w in all_words[1:] if len(w) == m] for m in range(1, n)}
+        by_length = {m: [w for w in all_words[1:] if len(w) == m] for m in range(shortest, n)}
         parent = list(range(len(all_words)))
 
         def find(i: int) -> int:
@@ -129,7 +139,7 @@ class Truncated:
             return True
 
         for law in laws:
-            for left, right in _instances(law, by_length, n, deadline):
+            for left, right in _instances(law, by_length, n, deadline, shortest):
                 union(node(left), node(right))
         # Close under multiplication by the generators on either side: the
         # class of w c, or of c w, depends only on the class of w.
@@ -179,9 +189,11 @@ def truncated_countermodels(
         max_words: int,
         max_generators: int = 4,
         time_limit: float | None = 30,
+        monoid: bool = False,
 ) -> list[Magma]:
     """Countermodels to the premise implying each of the laws, from the
-    truncated free semigroups of the premise's variety: for each number k of
+    truncated free semigroups of the premise's variety, or with `monoid` the
+    truncated free monoids: for each number k of
     variables up to `max_generators`, S_n for every n whose words of length
     below n number at most `max_words`, until the laws of k variables fail.
     Each countermodel is the Rees quotient of S_n by the non-divisors of a
@@ -205,7 +217,7 @@ def truncated_countermodels(
         while left and sum(count ** m for m in range(1, n + 1)) <= max_words:
             n += 1
             try:
-                semigroup = Truncated(premise_words, count, n, deadline)
+                semigroup = Truncated(premise_words, count, n, deadline, monoid)
             except OutOfTime:
                 return found
             for law in list(left):

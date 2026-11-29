@@ -1,0 +1,27 @@
+# The exploration of the monoid laws of order at most five, for
+#   explore.py --config explorations/equational_theories/configs/monoid5.toml
+# run from the repository's root. Its input was written by
+#   python -m explorations.equational_theories.monoid inputs ...
+# (see monoid.py): the laws are those of the exploration of semigroup5.toml,
+# read in monoids, and the laws 1 = w with w of six letters, written z = w z;
+# the background is that exploration's result and the deletions (sending
+# variables to 1); the seeds are the monoids of at most five elements, B_2^1,
+# A_2^1, and S^1 for the seeds and the context of that exploration. The
+# provers know the identity, and questions are refuted by truncated free
+# monoids before the model search.
+
+equations = "explorations/equational_theories/equations_monoid5.json"
+axiom = ["4512"]
+identity = true
+expert = "vampire"
+vampire-first-time-limit = 3
+vampire-row-time-limit = 0
+vampire-model-time-limit = 300
+mace4-time-limit = 600
+model-premise = "simplified"
+truncation-words = 20000
+eprover-time-limit = 2
+prover9-time-limit = 5
+background = ["explorations/equational_theories/background_monoid5.json"]
+seed-context = ["explorations/equational_theories/seeds_monoid5.json"]
+answer-cache = "explorations/equational_theories/results/monoid5_answer_cache.jsonl"
