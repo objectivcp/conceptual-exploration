@@ -122,3 +122,29 @@ def test_laws_read_as_monoid_laws():
     assert len(monoid_laws(5)) == 3284 + 278
     z2 = ((0, 1), (1, 0))
     assert satisfies(z2, ((), (0, 0))) and not satisfies(z2, ((0,), (0, 0)))
+
+
+def test_inputs_from_classes_are_closed_under_duality():
+    from explorations.equational_theories.monoid import class_inputs, collapses, monoid_key
+    law = lambda u, v: {"law": "", "words": [list(u), list(v)], "order": 0}
+    # Classes of a few monoid laws: x = x; 1 = x; x = x² with x = x³y... ; 1 = x²;
+    # xy = yx with xyz = yxz; and the dual pair xy = xyx, xy = yxy.
+    data = {"classes": [
+        [law((0,), (0,))],
+        [law((), (0,))],
+        [law((0,), (0, 0))],
+        [law((), (0, 0)), law((0,), (1, 1, 0))],
+        [law((0, 1), (1, 0)), law((0, 1, 2), (1, 0, 2))],
+        [law((0, 1), (0, 1, 0))],
+        [law((0, 1), (1, 0, 1))],
+    ]}
+    entries, background = class_inputs(data)
+    equations = [Equation.parse(e["equation"]) for e in entries]
+    ETP.get_duality_mapping(equations, associative=True)
+    names = {e.get("monoid_class"): e["name"] for e in entries if "monoid_class" in e}
+    # 1 = x² is its own reversal: z = z²... both ways round, given as equivalent.
+    assert sum(e.get("monoid_class") == 3 for e in entries) == 2
+    pairs = {(tuple(i["premise"]), tuple(i["conclusion"])) for i in background}
+    # Sending y to 1 in xy = xyx gives x = x².
+    assert ((names[5],), (names[2],)) in pairs
+    assert collapses(monoid_key((0, 0), (0, 1)))

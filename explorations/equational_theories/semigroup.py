@@ -275,10 +275,10 @@ def small_semigroups(
     return list(found.values())
 
 
-def vampire_status(vampire: str, premise: Law, law: Law, time_limit: float) -> str:
-    """Vampire's status for premise => law among semigroups: Theorem,
-    CounterSatisfiable or another, such as Timeout."""
-    problem = tptp_problem([ASSOCIATIVITY, equation(premise)], [equation(law)])
+def vampire_status(vampire: str, premise: Law, law: Law, time_limit: float, identity: bool = False) -> str:
+    """Vampire's status for premise => law among semigroups, or monoids with
+    `identity`: Theorem, CounterSatisfiable or another, such as Timeout."""
+    problem = tptp_problem([ASSOCIATIVITY, equation(premise)], [equation(law)], identity)
     with tempfile.NamedTemporaryFile("w", suffix=".p", delete=False) as file:
         file.write(problem)
         path = Path(file.name)
@@ -295,27 +295,33 @@ def vampire_status(vampire: str, premise: Law, law: Law, time_limit: float) -> s
     return "Unknown"
 
 
-def countermodel(table: Sequence[Sequence[int]] | None, premise: Law, law: Law, name: str) -> Magma | None:
-    """The semigroup of the table, if it satisfies the premise and violates
-    the law; a table that does not is an error of the prover."""
+def countermodel(
+        table: Sequence[Sequence[int]] | None, premise: Law, law: Law, name: str, identity: bool = False
+) -> Magma | None:
+    """The semigroup (or monoid, with `identity`) of the table, if it
+    satisfies the premise and violates the law; a table that does not is an
+    error of the prover."""
     if table is None:
         return None
     evaluator = Evaluator(table, budget=10 ** 8)
     magma = Magma(len(table), tuple(tuple(row) for row in table), name=name)
-    if not magma.holds(ASSOCIATIVITY) or evaluator.holds(premise) is False or evaluator.holds(law) is not False:
+    if (not magma.holds(ASSOCIATIVITY) or (identity and magma.identity() is None)
+            or evaluator.holds(premise) is False or evaluator.holds(law) is not False):
         raise ValueError(f"{name} is no countermodel to {text(premise)} => {text(law)}")
     return magma
 
 
-def mace4_model(mace4: str, premise: Law, law: Law, time_limit: int, max_size: int = 100) -> Magma | None:
-    """A semigroup satisfying the premise and violating the law, by Mace4
-    from two elements up, or None."""
-    problem = ladr_problem([ASSOCIATIVITY, equation(premise)], equation(law))
+def mace4_model(
+        mace4: str, premise: Law, law: Law, time_limit: int, max_size: int = 100, identity: bool = False
+) -> Magma | None:
+    """A semigroup (or monoid, with `identity`) satisfying the premise and
+    violating the law, by Mace4 from two elements up, or None."""
+    problem = ladr_problem([ASSOCIATIVITY, equation(premise)], equation(law), identity)
     # Without -N, Mace4 searches the size of -n only.
     command = [mace4, "-n", "2", "-N", str(max_size), "-t", str(time_limit)]
     output = VampireExpert._execute(command, problem, time_limit + 30, None)
     table = parse_mace4_model(output)
-    return countermodel(table, premise, law, f"Mace4-{len(table)}") if table else None
+    return countermodel(table, premise, law, f"Mace4-{len(table)}", identity) if table else None
 
 
 def equivalence(status: Callable[[Law, Law], str], a: Law, b: Law) -> bool | None:

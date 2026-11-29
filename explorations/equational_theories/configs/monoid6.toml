@@ -1,0 +1,28 @@
+# The exploration of the monoid laws of order at most six, one law of each
+# class of laws equivalent among monoids, for
+#   explore.py --config explorations/equational_theories/configs/monoid6.toml
+# run from the repository's root. Its input was written by
+#   python -m explorations.equational_theories.monoid classes explorations/equational_theories/results/monoid_order6_classes ...
+#   python -m explorations.equational_theories.monoid class-inputs explorations/equational_theories/results/monoid_order6_classes/classes.json ...
+# (see monoid.py): one law of each of the classes of the 18,996 monoid laws of
+# order at most six, closed under reversal; the background is the theory of
+# the monoid laws of order at most five (monoid5.toml) and the implications
+# from sending variables to 1; the seeds are the monoids the classes were
+# computed on. The provers know the identity, and questions are refuted by
+# truncated free monoids before the model search.
+
+equations = "explorations/equational_theories/equations_monoid6.json"
+axiom = ["4512"]
+identity = true
+expert = "vampire"
+vampire-first-time-limit = 3
+vampire-row-time-limit = 0
+vampire-model-time-limit = 300
+mace4-time-limit = 600
+model-premise = "simplified"
+truncation-words = 20000
+eprover-time-limit = 2
+prover9-time-limit = 5
+background = ["explorations/equational_theories/background_monoid6.json"]
+seed-context = ["explorations/equational_theories/seeds_monoid6.json"]
+answer-cache = "explorations/equational_theories/results/monoid6_answer_cache.jsonl"
