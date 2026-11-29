@@ -81,6 +81,7 @@ if __package__ in (None, ""):
 from conceptual_exploration.verification import (
     VerificationError, check_closure_systems, check_open_closure_systems)
 from explorations.equational_theories.certificates import CertificateError, check_certificate, parse_law, word_law
+from explorations.equational_theories.constructions import build
 
 
 # Laws up to renaming variables and swapping sides.
@@ -291,7 +292,8 @@ def object_tables(results: Path) -> dict[str, list[list[int]]]:
     """The tables of the finite objects of an exploration, by name: its
     magmas, and the finite stand-ins for free magmas, which have the same
     rows, in free_magma_tables.json if there is one."""
-    tables = {m["name"]: m["table"] for m in json.loads((results / "magmas.json").read_text(encoding="utf-8"))}
+    tables = {m["name"]: m["table"] if "table" in m else [list(r) for r in build(m["construction"]).table]
+              for m in json.loads((results / "magmas.json").read_text(encoding="utf-8"))}
     stand_ins = results / "free_magma_tables.json"
     if stand_ins.exists():
         tables.update({m["name"]: m["table"] for m in json.loads(stand_ins.read_text(encoding="utf-8"))})

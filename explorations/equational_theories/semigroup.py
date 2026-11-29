@@ -62,6 +62,7 @@ from itertools import permutations
 from pathlib import Path
 
 from explorations.equational_theories.certify import found_implications
+from explorations.equational_theories.constructions import heisenberg_group, jordan_group  # noqa: F401
 from explorations.equational_theories.etp import EtpLaws
 from explorations.equational_theories.magma import ETP, Equation, Magma, Op, Term, Var
 from explorations.equational_theories.vampire import (
@@ -595,18 +596,6 @@ def monomial_semigroups(max_size: int = 32) -> list[Magma]:
         if magma is not None:
             found.setdefault(magma.table, magma)
     return list(found.values())
-
-
-def heisenberg_group(p: int) -> Magma:
-    """The Heisenberg group over Z_p, the upper unitriangular 3 x 3 matrices,
-    of p^3 elements: for an odd prime p, a non-abelian group of exponent p,
-    the smallest there is. It satisfies x = y^p x but not xy = yx, which no
-    model search of p^3 = 125 elements finds for p = 5."""
-    elements = [(a, b, c) for a in range(p) for b in range(p) for c in range(p)]
-    index = {e: k for k, e in enumerate(elements)}
-    times = lambda u, v: ((u[0] + v[0]) % p, (u[1] + v[1]) % p, (u[2] + v[2] + u[0] * v[1]) % p)
-    table = tuple(tuple(index[times(u, v)] for v in elements) for u in elements)
-    return Magma(len(elements), table, name=f"Heisenberg group over Z{p}")
 
 
 def commutative_inputs(

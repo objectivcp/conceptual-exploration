@@ -67,6 +67,7 @@ from math import lcm
 from pathlib import Path
 
 from explorations.equational_theories.certify import found_implications
+from explorations.equational_theories.constructions import compact, entry as magma_entry
 from explorations.equational_theories.magma import ETP, Equation, Magma
 from explorations.equational_theories.semigroup import (
     Law,
@@ -76,6 +77,7 @@ from explorations.equational_theories.semigroup import (
     equation,
     evaluate,
     heisenberg_group,
+    jordan_group,
     isomorphism_form,
     mace4_model,
     merged,
@@ -377,9 +379,9 @@ def lattice(results: Path, equations_path: Path, seeds: Sequence[Magma] = (), cl
     if classes_path is not None:
         sorted_laws = json.loads(classes_path.read_text())
         max_order = sorted_laws["max_order"]
-        position = {(tuple(m["words"][0]), tuple(m["words"][1])): k
-                    for k, members in enumerate(sorted_laws["classes"]) for m in members}
-        trivial = position[((), (0,))]
+        class_number = {(tuple(m["words"][0]), tuple(m["words"][1])): k
+                        for k, members in enumerate(sorted_laws["classes"]) for m in members}
+        trivial = class_number[((), (0,))]
         first = {}
         for entry in entries:
             if "monoid_class" in entry:
@@ -387,9 +389,9 @@ def lattice(results: Path, equations_path: Path, seeds: Sequence[Magma] = (), cl
 
         def attribute(law: tuple[Word, Word]) -> str:
             key = monoid_key(*law)
-            if key not in position and not collapses(key):
+            if key not in class_number and not collapses(key):
                 raise ValueError(f"{law_text(key)} is in no class")
-            return first[position.get(key, trivial)]
+            return first[class_number.get(key, trivial)]
     else:
         taken = {member: name(entry) for entry in entries for member in entry["class"]}
         unit = {renamed(tuple(VARIABLES.index(c) for c in entry["monoid"][4:])): name(entry)
@@ -525,7 +527,7 @@ def lattice(results: Path, equations_path: Path, seeds: Sequence[Magma] = (), cl
         "monoids": [
             {"name": o, "size": len(table), "properties": describe(table),
              "source": found_as.get(o, "") if found_as.get(o, "").startswith(("Heisenberg", "Monomials")) else "",
-             "table": rows_text(table)}
+             "table": rows_text(table) if len(table) <= 8 else None}
             for table, o in monoids.items()
         ],
     }
@@ -679,8 +681,7 @@ def classify(
         "laws": len(every),
         "trivial_by_deletions": len(every) - len(kept),
         "first_pass": first,
-        "monoids": [{"name": m.name, "size": m.size, "table": [list(r) for r in m.table]}
-                    for m in list(monoids) + models],
+        "monoids": [magma_entry(m, name=m.name) for m in list(monoids) + models],
         "classes": [[entry(law) for law in members] for members in groups],
         "unresolved": [[law_text(by_encoding[representatives[i]][0]), law_text(by_encoding[representatives[j]][0])]
                        for i, j in undecided],
@@ -811,7 +812,7 @@ def write_inputs(args: argparse.Namespace) -> None:
     )
     write("equations", entries)
     write("background", background)
-    write("seeds", [{"name": m.name, "size": m.size, "table": [list(row) for row in m.table]} for m in seeds])
+    write("seeds", [magma_entry(m, name=m.name) for m in seeds])
     print(f"{len(entries)} laws, {len(background)} background implications, {len(seeds)} seeds")
 
 
@@ -841,6 +842,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     from_classes.add_argument("--previous-implications", type=Path, help="Its implications.json.")
     from_classes.add_argument("--prefix", default="monoid6")
     from_classes.add_argument("--directory", type=Path, default=Path(__file__).parent)
+    groups = commands.add_parser("groups", help="Write constructed groups to seed an exploration with.")
+    groups.add_argument("output", type=Path)
+    groups.add_argument("--jordan", type=int, nargs="*", default=[5, 7], help="F_p^3 x| Z_p for these p.")
     shown = commands.add_parser("report", help="Write the classes and varieties of a finished exploration.")
     shown.add_argument("results", type=Path)
     shown.add_argument("--equations", type=Path, default=Path(__file__).parent / "equations_monoid5.json")
@@ -854,6 +858,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         write_classes(args)
     elif args.command == "class-inputs":
         write_class_inputs(args)
+    elif args.command == "groups":
+        found = [jordan_group(p) for p in args.jordan]
+        args.output.write_text("[\n" + ",\n".join(
+            json.dumps(magma_entry(m, name=m.name)) for m in found) + "\n]\n")
+        print(f"wrote {', '.join(m.name for m in found)} to {args.output}")
     elif args.command == "report":
         seeds = ETP.load_magmas(args.seeds) if args.seeds else []
         data = lattice(args.results, args.equations, seeds, args.classes)

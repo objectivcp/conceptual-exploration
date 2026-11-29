@@ -1,0 +1,37 @@
+# The options of an exploration, for explore.py --config; paths are
+# relative to the directory explore.py was run from.
+# conceptual-exploration commit faf9caab7216fb37c31f5498960095f66c881347; ETP data of commit 1aec8a7acf223b7c56e4830977b6e90d4ef1924b (etp_version.json).
+
+equations = "explorations/equational_theories/equations_monoid6.json"
+expert = "vampire"
+vampire-prove-time-limit = 10
+vampire-first-time-limit = 3
+# vampire-workers not set
+vampire-model-time-limit = 300
+vampire-quick-model-time-limit = 1
+vampire-row-time-limit = 0
+mace4-time-limit = 600
+model-premise = "simplified"
+truncation-words = 20000
+prover9-time-limit = 5
+eprover-time-limit = 2
+min-search-size = 1
+max-search-size = 6
+z3-timeout-ms = 30000
+report-every = 1
+# background-order not set
+background-premise-size = 2
+seed-magmas = []
+seed-context = ["explorations/equational_theories/seeds_monoid6.json", "explorations/equational_theories/results/monoid6_jordan_groups.json"]
+background = ["explorations/equational_theories/background_monoid6.json"]
+# background-transient-order not set
+# etp-graph not set
+axiom = ["4512"]
+identity = true
+no-duality = false
+undecided = "accept"
+seed-confirmed = []
+answer-cache = "explorations/equational_theories/results/monoid6_answer_cache.jsonl"
+ask-unconfirmed-duals = false
+etp-refutations = false
+# etp-equations not set

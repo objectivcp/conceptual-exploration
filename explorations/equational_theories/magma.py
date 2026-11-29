@@ -11,7 +11,7 @@ import json
 import random
 import re
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from itertools import product
 from pathlib import Path
@@ -361,6 +361,9 @@ class Magma:
     size: int
     table: tuple[tuple[int, ...], ...]
     name: str = ""
+    # How the magma is built, if it is too large to store as a table (see
+    # constructions.py); it does not take part in comparisons.
+    construction: dict | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         if len(self.table) != self.size:
@@ -382,7 +385,10 @@ class Magma:
             for r in range(self.size)
         )
         name = f"Dual({self.name})" if self.name else ""
-        return Magma(self.size, transposed, name)
+        construction = None
+        if self.construction is not None:
+            construction = {**self.construction, "dual": not self.construction.get("dual", False)}
+        return Magma(self.size, transposed, name, construction)
 
     def identity(self) -> int | None:
         """The identity element, e with e * a = a * e = a for all a, or None."""
@@ -826,9 +832,11 @@ class ETP:
         The file holds a list of objects with a "size", a "table" (a list of
         rows) and an optional "name".
         """
+        from explorations.equational_theories.constructions import build
+
         entries = json.loads(Path(path).read_text(encoding="utf-8"))
         return [
-            Magma(
+            build(entry["construction"], entry.get("name")) if "table" not in entry else Magma(
                 entry["size"],
                 tuple(tuple(row) for row in entry["table"]),
                 name=entry.get("name", ""),

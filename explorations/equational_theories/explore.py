@@ -51,6 +51,7 @@ from conceptual_exploration.exploration.base import ExplorationBase, Implication
 from conceptual_exploration.exploration.rounds import explore_in_rounds
 from explorations.equational_theories.background import background_implications
 from explorations.equational_theories.completion import CompletionExpert
+from explorations.equational_theories.constructions import entry
 from explorations.equational_theories.etp import (
     EtpLaws, EtpRefutation, ImplicationGraph, graph_background, graph_refutations, load_magmas,
 )
@@ -234,9 +235,8 @@ def save_results(
                 "negative": ids(obj.negative),
             })
         else:
-            table = tuple(zip(*original.table)) if version.version else original.table
-            magmas.append({"name": name, "size": len(table), "table": [list(r) for r in table],
-                           "found_as": original.name, "dual_of": dual_of})
+            magma = original.dual() if version.version else original
+            magmas.append(entry(magma, name=name, found_as=original.name, dual_of=dual_of))
 
     def cell(eq, positive, negative):
         return "X" if eq in positive else "." if eq in negative else "?"

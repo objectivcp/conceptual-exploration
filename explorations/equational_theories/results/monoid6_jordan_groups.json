@@ -1,0 +1,4 @@
+[
+{"name": "F5^3 x| Z5, Jordan block", "size": 625, "construction": {"kind": "jordan", "p": 5}},
+{"name": "F7^3 x| Z7, Jordan block", "size": 2401, "construction": {"kind": "jordan", "p": 7}}
+]

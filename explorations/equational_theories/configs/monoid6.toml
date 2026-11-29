@@ -24,5 +24,5 @@ truncation-words = 20000
 eprover-time-limit = 2
 prover9-time-limit = 5
 background = ["explorations/equational_theories/background_monoid6.json"]
-seed-context = ["explorations/equational_theories/seeds_monoid6.json"]
+seed-context = ["explorations/equational_theories/seeds_monoid6.json", "explorations/equational_theories/results/monoid6_jordan_groups.json"]
 answer-cache = "explorations/equational_theories/results/monoid6_answer_cache.jsonl"
