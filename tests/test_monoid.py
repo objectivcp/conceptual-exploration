@@ -109,3 +109,16 @@ def test_the_monoid_inputs():
     by_ident = {e.get("id", e.get("name")): eq for e, eq in zip(entries, equations)}
     holds = {k: brandt.holds(eq) for k, eq in by_ident.items() if k in {p for i in background for p in i["premise"] + i["conclusion"]}}
     assert all(not all(holds[p] for p in i["premise"]) or all(holds[c] for c in i["conclusion"]) for i in background)
+
+
+def test_laws_read_as_monoid_laws():
+    from explorations.equational_theories.monoid import law_text, monoid_form, monoid_laws, monoid_order, satisfies
+    # z = w z and z = z w are 1 = w; x = yxy is not of that form.
+    assert law_text(monoid_form((0,), (1, 1, 2, 2, 1, 2, 0))) == "1 = x²y²xy"
+    assert law_text(monoid_form((0,), (0, 1, 1))) == "1 = x²"
+    assert law_text(monoid_form((0,), (1, 0, 1))) == "x = yxy"
+    assert monoid_order(((), (0, 0, 0, 0, 0, 0))) == 5
+    # The 3,284 semigroup laws and the 278 laws 1 = w with |w| <= 6.
+    assert len(monoid_laws(5)) == 3284 + 278
+    z2 = ((0, 1), (1, 0))
+    assert satisfies(z2, ((), (0, 0))) and not satisfies(z2, ((0,), (0, 0)))

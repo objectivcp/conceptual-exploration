@@ -43,7 +43,15 @@ Run as
         --semigroup-implications results/semigroup5_truncated_seeded/implications.json \\
         --semigroups seeds_semigroup5.json results/semigroup5_truncated_seeded/magmas.json
 
-to write equations_monoid5.json, background_monoid5.json and seeds_monoid5.json.
+to write equations_monoid5.json, background_monoid5.json and seeds_monoid5.json,
+and, after the exploration,
+
+    monoid.py report results/monoid5
+
+to write results/monoid5/varieties.md, and the same as varieties.json: the classes of the monoid laws, each
+with its simplest law, and the varieties, each with an irredundant set of
+laws defining it, its maximal subvarieties and monoids generating it, as far
+as the laws tell (see `report`).
 """
 
 from __future__ import annotations
@@ -52,6 +60,7 @@ import argparse
 import json
 from collections.abc import Iterable, Sequence
 from itertools import combinations, product
+from math import lcm
 from pathlib import Path
 
 from explorations.equational_theories.certify import found_implications
@@ -63,9 +72,12 @@ from explorations.equational_theories.semigroup import (
     equation,
     isomorphism_form,
     parse_law,
+    VARIABLES,
+    laws,
     small_semigroups,
     text,
 )
+from explorations.equational_theories.verify import object_tables, read_context
 
 # A variable no law of order at most five uses, standing for z in z = w z.
 FRESH = 9
@@ -216,6 +228,309 @@ def monoid_seeds(small_size: int, semigroups: Iterable[Magma]) -> list[Magma]:
     return list(tables.values())
 
 
+SUPERSCRIPTS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def word_text(word: Sequence[int]) -> str:
+    """The word with letters for its variables and exponents for runs, such
+    as x²yx, and 1 for the empty word."""
+    if not word:
+        return "1"
+    parts, k = [], 0
+    while k < len(word):
+        j = k
+        while j < len(word) and word[j] == word[k]:
+            j += 1
+        parts.append(VARIABLES[word[k]] + (str(j - k).translate(SUPERSCRIPTS) if j > k + 1 else ""))
+        k = j
+    return "".join(parts)
+
+
+def monoid_form(u: Word, v: Word) -> tuple[Word, Word]:
+    """The law u = v as it reads among monoids: 1 = w for z = w z or
+    z = z w with z not in w, u = v otherwise; renamed."""
+    for a, b in ((u, v), (v, u)):
+        if len(a) == 1 and len(b) > 1 and b.count(a[0]) == 1 and a[0] in (b[0], b[-1]):
+            return (), renamed(b[1:] if b[0] == a[0] else b[:-1])
+    return canonical(u, v)
+
+
+def monoid_order(law: tuple[Word, Word]) -> int:
+    return sum(max(len(side) - 1, 0) for side in law)
+
+
+def law_text(law: tuple[Word, Word]) -> str:
+    return " = ".join(map(word_text, law))
+
+
+def monoid_laws(max_order: int) -> list[tuple[Word, Word]]:
+    """The monoid laws of order at most `max_order`, up to renaming and
+    swapping sides: the semigroup laws and the laws 1 = w, as pairs of
+    words, the empty word first in 1 = w."""
+    units = {renamed(w) for k in range(1, max_order + 2) for w in product(range(k), repeat=k)}
+    return laws(max_order) + [((), w) for w in sorted(units, key=lambda w: (len(w), w))]
+
+
+def describe(table: Sequence[Sequence[int]]) -> str:
+    """A few properties of a finite monoid, such as "group of exponent 3,
+    non-commutative" or "commutative, x² = x³, 1 adjoined"."""
+    n = len(table)
+    e = next(a for a in range(n) if all(table[a][b] == b == table[b][a] for b in range(n)))
+    commutative = all(table[a][b] == table[b][a] for a in range(n) for b in range(n))
+    index, period = 1, 1
+    for a in range(n):
+        powers = [a]
+        while (following := table[powers[-1]][a]) not in powers:
+            powers.append(following)
+        first = powers.index(following)
+        index, period = max(index, first + 1), lcm(period, len(powers) - first)
+    if all(any(table[a][b] == e for b in range(n)) for a in range(n)):
+        return f"group of exponent {period}, {'abelian' if commutative else 'non-abelian'}"
+    power = lambda k: "x" + (str(k).translate(SUPERSCRIPTS) if k > 1 else "")
+    parts = ["commutative"] if commutative else []
+    parts.append(f"{power(index)} = {power(index + period)}")
+    if all(table[a][b] != e for a in range(n) for b in range(n) if e not in (a, b)):
+        parts.append("1 adjoined")
+    return ", ".join(parts)
+
+
+def rows_text(table: Sequence[Sequence[int]]) -> str:
+    """The table relabelled with the identity as 0, its rows as digits."""
+    n = len(table)
+    e = next(a for a in range(n) if all(table[a][b] == b == table[b][a] for b in range(n)))
+    order = [e] + [a for a in range(n) if a != e]
+    label = {a: k for k, a in enumerate(order)}
+    return " ".join("".join(str(label[table[a][b]]) for b in order) for a in order)
+
+
+def satisfies(table: Sequence[Sequence[int]], law: tuple[Word, Word]) -> bool:
+    """Whether the monoid satisfies the law, either side possibly empty (1)."""
+    n = len(table)
+    e = next(a for a in range(n) if all(table[a][b] == b == table[b][a] for b in range(n)))
+
+    def value(word: Word, assignment: Sequence[int]) -> int:
+        result = e
+        for c in word:
+            result = table[result][assignment[c]]
+        return result
+
+    count = max(law[0] + law[1]) + 1
+    return all(value(law[0], s) == value(law[1], s) for s in product(range(n), repeat=count))
+
+
+def family(laws: Sequence[tuple[Word, Word]]) -> str:
+    """The kind of a variety by the one-variable laws among `laws`, its
+    class laws: "trivial", "group" (1 = x^k), "band" (x = x^2), "completely
+    regular" (x = x^k), "aperiodic" (x^a = x^(a+1)), "periodic" (x^a = x^b)
+    or "not periodic" (no such law of these orders), the first that fits."""
+    powers = {(len(a), len(b)) for a, b in laws if set(a + b) == {0} and a != b}
+    if any(a == b == () for a, b in laws) or ((0,), (1,)) in laws or ((), (0,)) in laws:
+        return "trivial"
+    if any(a == 0 for a, b in powers):
+        return "group"
+    if (1, 2) in powers:
+        return "band"
+    if any(a == 1 for a, b in powers):
+        return "completely regular"
+    if any(b == a + 1 for a, b in powers):
+        return "aperiodic"
+    return "periodic" if powers else "not periodic"
+
+
+def lattice(results: Path, equations_path: Path, seeds: Sequence[Magma] = ()) -> dict:
+    """The classes of the monoid laws of order at most five and the
+    varieties they define, from a complete exploration of them: classes are
+    the laws with the same column in the context, and varieties the
+    intersections of its rows.
+
+    A class is shown by its simplest law (lowest order, fewest variables),
+    with the number of monoid laws in it, up to renaming and swapping
+    sides. A variety is shown by the fewest class laws defining it among
+    the laws (the simplest such), its maximal subvarieties, its dual, and
+    monoids generating it as far as the laws tell, that is, whose common
+    laws are the variety's: the smallest of `seeds` (or of the context)
+    whose laws are exactly the variety's, if there is one, and otherwise a
+    few monoids of the context, whose product generates it."""
+    entries = json.loads(equations_path.read_text())
+    name = lambda entry: f"Eq{entry['id']}" if "id" in entry else entry["name"]
+    taken = {member: name(entry) for entry in entries for member in entry["class"]}
+    unit = {renamed(tuple(VARIABLES.index(c) for c in entry["monoid"][4:])): name(entry)
+            for entry in entries if "monoid" in entry}
+    max_order = max(len(u) + len(v) - 2 for u, v in map(parse_law, taken))
+    objects, attributes, rows = read_context(results / "context.cxt")
+    tables = object_tables(results)
+
+    def attribute(law: tuple[Word, Word]) -> str:
+        u, v = law
+        if u and v:
+            return taken[text(canonical(u, v))]
+        w = renamed(u or v)
+        if len(w) <= max_order:
+            return taken[text(unit_law(w))]
+        return unit.get(w, taken[text(((0,), (1,)))])
+
+    column = {a: tuple(row[j] for row in rows) for j, a in enumerate(attributes)}
+    members: dict[tuple, list] = {}
+    for law in monoid_laws(max_order):
+        members.setdefault(column[attribute(law)], []).append(law)
+    simplest = lambda law: (monoid_order(law), len(set(law[0] + law[1])), len(law_text(law)), law_text(law))
+    best = {c: min((monoid_form(*law) for law in laws_of), key=simplest) for c, laws_of in members.items()}
+    # By order, the laws more monoids satisfy first.
+    classes = sorted(members, key=lambda c: (monoid_order(best[c]), -c.count("X"), simplest(best[c])))
+    position = {c: k for k, c in enumerate(classes)}
+    shown = [best[c] for c in classes]
+    others = [sorted({monoid_form(*law) for law in members[c]} - {shown[k]}, key=simplest)
+              for k, c in enumerate(classes)]
+    dual_class = [position[column[attribute((members[c][0][0][::-1], members[c][0][1][::-1]))]] for c in classes]
+    full = (1 << len(classes)) - 1
+    intents = [sum(1 << k for k, c in enumerate(classes) if c[i] == "X") for i in range(len(objects))]
+
+    def closure(laws: int) -> int:
+        result = full
+        for intent in intents:
+            if intent & laws == laws:
+                result &= intent
+        return result
+
+    closed = {full}
+    for intent in intents:
+        closed |= {c & intent for c in closed}
+    bits = lambda mask: [k for k in range(len(classes)) if mask >> k & 1]
+    varieties = sorted(closed, key=lambda c: (bin(c).count("1"), bits(c)))
+    number = {c: k + 1 for k, c in enumerate(varieties)}
+    always = closure(0)
+
+    def defining(c: int) -> list[int]:
+        """The fewest class laws defining the variety, the simplest such;
+        beyond three, an irredundant set, dropping the most complex first."""
+        candidates = sorted(bits(c & ~always), key=lambda k: simplest(shown[k]))
+        for count in range(1, 4):
+            for chosen in combinations(candidates, count):
+                if closure(sum(1 << k for k in chosen)) == c:
+                    return list(chosen)
+        kept = c & ~always
+        for k in reversed(candidates):
+            if closure(kept & ~(1 << k)) == c:
+                kept &= ~(1 << k)
+        return bits(kept)
+
+    # The monoids by table, the context's first, each once.
+    monoids: dict[tuple, str] = {}
+    for o in objects:
+        monoids.setdefault(tuple(map(tuple, tables[o])), o)
+    single: dict[int, tuple] = {}
+    for magma in sorted(seeds, key=lambda m: m.size):
+        intent = sum(1 << k for k, law in enumerate(shown) if satisfies(magma.table, law))
+        single.setdefault(intent, magma.table)
+    for o in sorted(objects, key=lambda o: len(tables[o])):
+        intent = intents[objects.index(o)]
+        if intent not in single or len(single[intent]) > len(tables[o]):
+            single[intent] = tuple(map(tuple, tables[o]))
+    extra = 0
+
+    def generators(c: int) -> list[str]:
+        nonlocal extra
+        if c == full:
+            return []
+        if c in single:
+            if single[c] not in monoids:
+                extra += 1
+                monoids[single[c]] = f"N{extra}"
+            return [monoids[single[c]]]
+        chosen, meet = [], full
+        candidates = [i for i, intent in enumerate(intents) if intent & c == c]
+        while meet != c:
+            best_object = min(candidates, key=lambda i: (bin(meet & intents[i]).count("1"), len(tables[objects[i]])))
+            chosen.append(objects[best_object])
+            meet &= intents[best_object]
+        return chosen
+
+    found = []
+    for c in varieties:
+        above = [d for d in varieties if d != c and d & c == c]
+        covers = [d for d in above if not any(e != d and e & c == c and d & e == e for e in above)]
+        dual = sum(1 << dual_class[k] for k in bits(c))
+        found.append({
+            "id": f"V{number[c]}",
+            "laws": [law_text(shown[k]) for k in defining(c)],
+            "classes": [f"C{k + 1}" for k in bits(c)],
+            "covers": [f"V{number[d]}" for d in sorted(covers, key=number.get)],
+            "dual": f"V{number[dual]}",
+            "family": family([shown[k] for k in bits(c)]),
+            "commutative": bool(c >> position[column[attribute(((0, 1), (1, 0)))]] & 1),
+            "generators": generators(c),
+        })
+    found_as = {m["name"]: m.get("found_as") or "" for m in json.loads((results / "magmas.json").read_text())}
+    return {
+        "max_order": max_order,
+        "laws": len(monoid_laws(max_order)),
+        "results": str(results),
+        "classes": [
+            {"id": f"C{k + 1}", "law": law_text(shown[k]), "order": monoid_order(shown[k]),
+             "laws": len(members[c]), "others": [law_text(law) for law in others[k]],
+             "dual": f"C{dual_class[k] + 1}", "defines": f"V{number[closure(1 << k)]}"}
+            for k, c in enumerate(classes)
+        ],
+        "varieties": found,
+        "monoids": [
+            {"name": o, "size": len(table), "properties": describe(table),
+             "source": found_as.get(o, "") if found_as.get(o, "").startswith(("Heisenberg", "Monomials")) else "",
+             "table": rows_text(table)}
+            for table, o in monoids.items()
+        ],
+    }
+
+
+def report(data: dict) -> str:
+    """The classes and varieties of `lattice`, as Markdown."""
+    size = {m["name"]: m["size"] for m in data["monoids"]}
+    lines = [
+        f"# Monoid laws of order at most {data['max_order']}: classes and varieties",
+        "",
+        f"The {data['laws']:,} monoid laws of order at most {data['max_order']} (operations in both sides, "
+        f"1 counting none), up to renaming and swapping sides, fall into {len(data['classes'])} classes of laws "
+        f"equivalent among monoids and define {len(data['varieties'])} varieties. From {data['results']}.",
+        "",
+        "## Classes",
+        "",
+        "| class | simplest law | order | laws | other laws |",
+        "|---|---|---|---|---|",
+    ]
+    for c in data["classes"]:
+        more = ", ".join(c["others"][:3]) + (", ..." if len(c["others"]) > 3 else "")
+        lines.append(f"| {c['id']} | {c['law']} | {c['order']} | {c['laws']} | {more} |")
+    lines += [
+        "",
+        "## Varieties",
+        "",
+        "Largest first. Laws: the fewest class laws defining the variety among these laws. "
+        "Generated by: monoids (with their sizes) whose common laws, of these, are the variety's; "
+        "several are to be multiplied.",
+        "",
+        "| variety | laws | classes | maximal subvarieties | generated by |",
+        "|---|---|---|---|---|",
+    ]
+    for v in data["varieties"]:
+        lines.append(f"| {v['id']} | {'; '.join(v['laws']) or '(none: all monoids)'} | {len(v['classes'])} | "
+                     f"{', '.join(v['covers'])} | "
+                     f"{', '.join(f'{g} ({size[g]})' for g in v['generators']) or 'the trivial monoid'} |")
+    lines += [
+        "",
+        "## Monoids",
+        "",
+        "M1, ... are the monoids of the context, M^op the dual of M, and N1, ... smaller monoids among the "
+        "seeds; each table once. Tables up to 8 elements, row by row, the identity numbered 0.",
+        "",
+        "| monoid | size | properties | table |",
+        "|---|---|---|---|",
+    ]
+    for m in data["monoids"]:
+        source = f" ({m['source']})" if m["source"] else ""
+        lines.append(f"| {m['name']} | {m['size']} | {m['properties']}{source} | "
+                     f"{m['table'] if m['size'] <= 8 else ''} |")
+    return "\n".join(lines) + "\n"
+
+
 def write_inputs(args: argparse.Namespace) -> None:
     entries, background = monoid_inputs(
         json.loads(args.semigroup_equations.read_text()),
@@ -242,9 +557,19 @@ def main(argv: Sequence[str] | None = None) -> None:
     inputs.add_argument("--small-size", type=int, default=5, help="Seed with the monoids up to this size.")
     inputs.add_argument("--prefix", default="monoid5")
     inputs.add_argument("--directory", type=Path, default=Path(__file__).parent)
+    shown = commands.add_parser("report", help="Write the classes and varieties of a finished exploration.")
+    shown.add_argument("results", type=Path)
+    shown.add_argument("--equations", type=Path, default=Path(__file__).parent / "equations_monoid5.json")
+    shown.add_argument("--seeds", type=Path, default=Path(__file__).parent / "seeds_monoid5.json",
+                       help="Monoids to look for single generators among.")
     args = root.parse_args(argv)
     if args.command == "inputs":
         write_inputs(args)
+    elif args.command == "report":
+        seeds = ETP.load_magmas(args.seeds) if args.seeds else []
+        data = lattice(args.results, args.equations, seeds)
+        (args.results / "varieties.md").write_text(report(data))
+        (args.results / "varieties.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
 
 
 if __name__ == "__main__":
