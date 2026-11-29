@@ -272,8 +272,11 @@ def svg(data: dict, layout: Layout, shown: dict[str, list[str]]) -> str:
             f'each joined to its maximal subvarieties below.">' + "".join(parts) + "</svg>")
 
 
-def page(data: dict, title: str | None = None, note: str = "", footer: str = "", restarts: int = 60) -> str:
-    """The page: the template with the counts, the diagram and the data."""
+def page(data: dict, title: str | None = None, note: str = "", footer: str = "", restarts: int = 60,
+         standalone: bool = False) -> str:
+    """The page: the template with the counts, the diagram and the data. The
+    template is a page's content, for a host that wraps it in a document;
+    with `standalone`, a whole HTML document to open in a browser."""
     shown = laws_shown(data)
     layout = Layout(data["varieties"], shown, restarts)
     trivial = next(c for c in data["classes"] if c["defines"] == data["varieties"][-1]["id"])
@@ -292,8 +295,14 @@ def page(data: dict, title: str | None = None, note: str = "", footer: str = "",
     text = TEMPLATE.read_text()
     for key, value in fields.items():
         text = text.replace("{{" + key + "}}", value)
-    return text.replace("/*DATA*/null", json.dumps(data, ensure_ascii=False)).replace(
+    text = text.replace("/*DATA*/null", json.dumps(data, ensure_ascii=False)).replace(
         "<!--SVG-->", svg(data, layout, shown))
+    if standalone:
+        head, body = text.split("</style>", 1)
+        text = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+                '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                f'{head}body {{ margin: 0; }}\n</style>\n</head>\n<body>\n{body}\n</body>\n</html>\n')
+    return text
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -304,9 +313,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--note", default="", help="A sentence after the opening counts.")
     parser.add_argument("--footer", default="", help="How the result was found (default: its directory).")
     parser.add_argument("--restarts", type=int, default=60, help="Random starts for the order within layers.")
+    parser.add_argument("--standalone", action="store_true",
+                        help="Write a whole HTML document, to open in a browser, not a page for a host to wrap.")
     args = parser.parse_args(argv)
     args.output.write_text(page(json.loads(args.varieties.read_text()), args.title, args.note, args.footer,
-                                args.restarts))
+                                args.restarts, args.standalone))
 
 
 if __name__ == "__main__":

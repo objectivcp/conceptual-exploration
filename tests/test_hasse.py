@@ -59,3 +59,10 @@ def test_long_edges_pass_through_a_point_on_each_layer():
     layout = Layout(varieties, laws_shown(data), restarts=2)
     assert len(layout.layers) == 4 and layout.rank["V4"] == 2
     assert len(layout.chains[("V1", "V4")]) == 3 and len(layout.chains[("V1", "V2")]) == 2
+
+
+def test_a_standalone_page_is_a_whole_document():
+    text = page(DIAMOND, restarts=2, standalone=True)
+    assert text.startswith("<!doctype html>") and text.rstrip().endswith("</html>")
+    head, body = text.split("<body>")
+    assert "<title>" in head and "</style>" in head and '<svg id="hasse"' in body
