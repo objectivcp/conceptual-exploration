@@ -390,3 +390,12 @@ def test_the_identity_is_a_constant():
     wrong = {"premise": ["1 * x = x"], "conclusion": "y * x = x", "terms": ["y * x", "x"], "by": ["h0"]}
     with pytest.raises(CertificateError):
         check_certificate(wrong)
+
+
+def test_a_short_certificate_at_the_root():
+    from explorations.equational_theories.certify import short_certificate
+    # 1 = x y collapses a monoid: x x = 1 = y (y y), each step at the root.
+    premise = ["1 = (x * y)", "1 * x = x", "x * 1 = x"]
+    certificate = short_certificate(premise, "(x * x) = (y * (y * y))")
+    assert certificate["terms"] == ["(x * x)", "1", "(y * (y * y))"]
+    assert short_certificate(["(x * y) = (y * x)"], "(x * (y * z)) = (x * (z * y))") is None

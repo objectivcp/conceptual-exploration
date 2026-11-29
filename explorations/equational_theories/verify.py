@@ -30,6 +30,8 @@ one JSON object a line, compressed with xz if it ends in .xz. The checks:
    possibly by x = x alone), and certificates
    prove each law of a class equivalent to the class's law. The classes are
    then distinct by 3, two laws with different columns being inequivalent.
+   Among monoids, the lists are "monoid_class_laws" (monoid.py class-lists)
+   and hold every monoid law up to the order, 1 = w included, each once.
 
 With --open FILE, for an exploration that ended with open questions, as one
 that rejected undecided implications tentatively, FILE lists the sets of
@@ -243,6 +245,26 @@ def semigroup_laws(max_order: int) -> set:
     return keys
 
 
+def monoid_laws(max_order: int) -> set:
+    """All monoid laws of order at most max_order, as keys: the semigroup
+    laws and 1 = w for every word w of at most max_order + 1 letters (the
+    order of 1 = w is that of w, 1 counting no operation)."""
+    keys = semigroup_laws(max_order)
+    for length in range(1, max_order + 2):
+        keys |= {law_key(("1", _word_term(word)), True) for word in _words(length)}
+    return keys
+
+
+def monoid_order(law: tuple) -> int:
+    """The order of a law among monoids: that of 1 = w for z = w z or
+    z = z w with z not in w, its order otherwise."""
+    a, b = (_leaves(side) for side in law)
+    for u, v in ((a, b), (b, a)):
+        if len(u) == 1 and len(v) > 1 and v.count(u[0]) == 1 and u[0] in (v[0], v[-1]):
+            return len(v) - 2
+    return len(a) + len(b) - 2
+
+
 def _words(length: int):
     """The words of a length with variables numbered in order of first
     occurrence."""
@@ -414,6 +436,33 @@ def check_classes(equations: list[dict], laws: dict, attributes: Sequence[str], 
           f"{len(found)} classes, each law proved equivalent to its class's", flush=True)
 
 
+def check_monoid_classes(equations: list[dict], laws: dict, attributes: Sequence[str], key_of: dict,
+                         single: set) -> None:
+    """Check 4 among monoids: the "monoid_class_laws" of the entries list
+    every monoid law up to the order of the laws once, and each is proved
+    equivalent to the law it is listed under."""
+    under: dict = {}  # law: the law of the equations file it is listed under
+    for entry in equations:
+        name = f"Eq{entry['id']}" if "id" in entry else entry["name"]
+        for word in entry.get("monoid_class_laws", []):
+            key = law_key(word_law(word), True)
+            if key in under:
+                raise VerificationError(f"{word} is listed twice")
+            under[key] = name
+    max_order = max(monoid_order(laws[a]) for a in attributes)
+    nontrivial = lambda keys: {key for key in keys if key[0] != key[1]}
+    expected, listed = nontrivial(monoid_laws(max_order)), set(under)
+    if nontrivial(listed) != expected:
+        raise VerificationError(f"The classes do not list the monoid laws of order at most {max_order}: "
+                                f"{len(expected - listed)} missing, {len(nontrivial(listed) - expected)} extra")
+    for key, name in under.items():
+        own = key_of[name]
+        if key != own and not ((own, key) in single and (key, own) in single):
+            raise VerificationError(f"No proofs of the equivalence of {name} and {key}")
+    print(f"{len(listed)} monoid laws of order at most {max_order}, each listed once under one of "
+          f"{len(set(under.values()))} laws and proved equivalent to it", flush=True)
+
+
 def verify(results: Path, certificates_path: Path, classes: bool, root: Path,
            equations_path: Path | None = None, axiom_ids: Sequence[str] | None = None,
            free_rows: bool = False, open_path: Path | None = None) -> None:
@@ -509,7 +558,7 @@ def verify(results: Path, certificates_path: Path, classes: bool, root: Path,
     if classes:
         if not associative:
             raise VerificationError("Classes are checked for semigroup laws only")
-        check_classes(equations, laws, attributes, key_of, single)
+        (check_monoid_classes if identity else check_classes)(equations, laws, attributes, key_of, single)
     print(f"Checked in {time.monotonic() - started:.0f} s")
 
 

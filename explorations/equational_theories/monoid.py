@@ -355,6 +355,67 @@ def family(laws: Sequence[tuple[Word, Word]]) -> str:
     return "periodic" if powers else "not periodic"
 
 
+def law_attributes(equations_path: Path, classes_path: Path | None = None) -> tuple:
+    """The law of the equations file each monoid law up to the order of the
+    laws stands for, as a function of the law (a pair of words, either
+    possibly empty), by name, and that order. With `classes_path`, the
+    classes.json of `classify` the equations were written from (each entry
+    with the number of its class); otherwise the equations are those of
+    `monoid_inputs`, each with the semigroup laws of its class: a semigroup
+    law stands for the law of its class, and 1 = w for the law of the class
+    of z = w z, or the law 1 = w taken, or x = y if a variable of w occurs
+    once."""
+    entries = json.loads(equations_path.read_text())
+    name = lambda entry: f"Eq{entry['id']}" if "id" in entry else entry["name"]
+    if classes_path is not None:
+        sorted_laws = json.loads(classes_path.read_text())
+        class_number = {(tuple(m["words"][0]), tuple(m["words"][1])): k
+                        for k, members in enumerate(sorted_laws["classes"]) for m in members}
+        trivial = class_number[((), (0,))]
+        first = {}
+        for entry in entries:
+            if "monoid_class" in entry:
+                first.setdefault(entry["monoid_class"], name(entry))
+
+        def attribute(law: tuple[Word, Word]) -> str:
+            key = monoid_key(*law)
+            if key not in class_number and not collapses(key):
+                raise ValueError(f"{law_text(key)} is in no class")
+            return first[class_number.get(key, trivial)]
+
+        return attribute, sorted_laws["max_order"]
+    taken = {member: name(entry) for entry in entries for member in entry.get("class", [])}
+    unit = {renamed(tuple(VARIABLES.index(c) for c in entry["monoid"][4:])): name(entry)
+            for entry in entries if "monoid" in entry}
+    max_order = max(len(u) + len(v) - 2 for u, v in map(parse_law, taken))
+
+    def attribute(law: tuple[Word, Word]) -> str:
+        u, v = law
+        if u and v:
+            return taken[text(canonical(u, v))]
+        w = renamed(u or v)
+        if len(w) <= max_order:
+            return taken[text(unit_law(w))]
+        return unit.get(w, taken[text(((0,), (1,)))])
+
+    return attribute, max_order
+
+
+def class_lists(equations_path: Path, classes_path: Path | None = None) -> list[dict]:
+    """The entries of the equations file, each with "monoid_class_laws": the
+    monoid laws up to the order that it stands for (`law_attributes`), in
+    words, 1 for an empty side, for `certify.py --classes` and `verify.py
+    --classes`."""
+    entries = json.loads(equations_path.read_text())
+    attribute, max_order = law_attributes(equations_path, classes_path)
+    listed: dict[str, list[str]] = {}
+    for law in monoid_laws(max_order):
+        words = ("1" if not side else "".join(VARIABLES[c] for c in side) for side in law)
+        listed.setdefault(attribute(law), []).append(" = ".join(words))
+    name = lambda entry: f"Eq{entry['id']}" if "id" in entry else entry["name"]
+    return [entry | {"monoid_class_laws": listed.get(name(entry), [])} for entry in entries]
+
+
 def lattice(results: Path, equations_path: Path, seeds: Sequence[Magma] = (), classes_path: Path | None = None) -> dict:
     """The classes of the monoid laws of order at most five and the
     varieties they define, from a complete exploration of them: classes are
@@ -372,40 +433,9 @@ def lattice(results: Path, equations_path: Path, seeds: Sequence[Magma] = (), cl
     those of `equations_path`, each with the semigroup laws of its class (as
     equations_monoid5.json), or with `classes_path`, the classes.json of
     `classify`, each with the number of its class there."""
-    entries = json.loads(equations_path.read_text())
-    name = lambda entry: f"Eq{entry['id']}" if "id" in entry else entry["name"]
     objects, attributes, rows = read_context(results / "context.cxt")
     tables = object_tables(results)
-    if classes_path is not None:
-        sorted_laws = json.loads(classes_path.read_text())
-        max_order = sorted_laws["max_order"]
-        class_number = {(tuple(m["words"][0]), tuple(m["words"][1])): k
-                        for k, members in enumerate(sorted_laws["classes"]) for m in members}
-        trivial = class_number[((), (0,))]
-        first = {}
-        for entry in entries:
-            if "monoid_class" in entry:
-                first.setdefault(entry["monoid_class"], name(entry))
-
-        def attribute(law: tuple[Word, Word]) -> str:
-            key = monoid_key(*law)
-            if key not in class_number and not collapses(key):
-                raise ValueError(f"{law_text(key)} is in no class")
-            return first[class_number.get(key, trivial)]
-    else:
-        taken = {member: name(entry) for entry in entries for member in entry["class"]}
-        unit = {renamed(tuple(VARIABLES.index(c) for c in entry["monoid"][4:])): name(entry)
-                for entry in entries if "monoid" in entry}
-        max_order = max(len(u) + len(v) - 2 for u, v in map(parse_law, taken))
-
-        def attribute(law: tuple[Word, Word]) -> str:
-            u, v = law
-            if u and v:
-                return taken[text(canonical(u, v))]
-            w = renamed(u or v)
-            if len(w) <= max_order:
-                return taken[text(unit_law(w))]
-            return unit.get(w, taken[text(((0,), (1,)))])
+    attribute, max_order = law_attributes(equations_path, classes_path)
 
     column = {a: tuple(row[j] for row in rows) for j, a in enumerate(attributes)}
     members: dict[tuple, list] = {}
@@ -842,6 +872,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     from_classes.add_argument("--previous-implications", type=Path, help="Its implications.json.")
     from_classes.add_argument("--prefix", default="monoid6")
     from_classes.add_argument("--directory", type=Path, default=Path(__file__).parent)
+    lists = commands.add_parser("class-lists", help="Add to an equations file the monoid laws each law stands for.")
+    lists.add_argument("equations", type=Path)
+    lists.add_argument("--classes", type=Path, help="The classes.json the equations were written from, if any.")
     groups = commands.add_parser("groups", help="Write constructed groups to seed an exploration with.")
     groups.add_argument("output", type=Path)
     groups.add_argument("--jordan", type=int, nargs="*", default=[5, 7], help="F_p^3 x| Z_p for these p.")
@@ -858,6 +891,10 @@ def main(argv: Sequence[str] | None = None) -> None:
         write_classes(args)
     elif args.command == "class-inputs":
         write_class_inputs(args)
+    elif args.command == "class-lists":
+        entries = class_lists(args.equations, args.classes)
+        args.equations.write_text("[\n" + ",\n".join(json.dumps(e, ensure_ascii=False) for e in entries) + "\n]\n")
+        print(f"{sum(len(e['monoid_class_laws']) for e in entries)} monoid laws listed in {args.equations}")
     elif args.command == "groups":
         found = [jordan_group(p) for p in args.jordan]
         args.output.write_text("[\n" + ",\n".join(

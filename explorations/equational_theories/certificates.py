@@ -81,9 +81,10 @@ def word_term(word: str):
 
 def word_law(text: str) -> tuple:
     """A semigroup law written as two words of one-letter variables,
-    "xxy = yyx", its sides right-associated."""
+    "xxy = yyx", its sides right-associated; among monoids a side may be 1,
+    as in "1 = xx"."""
     sides = [side.strip() for side in text.split("=")]
-    if len(sides) != 2 or not all(side.isalpha() for side in sides):
+    if len(sides) != 2 or not all(side.isalpha() or side == ONE for side in sides):
         raise ValueError(f"Cannot parse {text!r}")
     return word_term(sides[0]), word_term(sides[1])
 

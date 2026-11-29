@@ -791,9 +791,55 @@ def vampire_proof(premise: Sequence[str], law: str, time_limit: float, cores: in
     return output if "SZS status Theorem" in output else None
 
 
+def _bind(pattern, term, substitution: dict) -> bool:
+    """Matching of the variables of `pattern`, a certificate term, 1 being
+    a constant."""
+    if pattern == "1":
+        return term == "1"
+    if isinstance(pattern, str):
+        return substitution.setdefault(pattern, term) == term
+    return isinstance(term, tuple) and _bind(pattern[0], term[0], substitution) and \
+        _bind(pattern[1], term[1], substitution)
+
+
+def _root_steps(term, law: tuple):
+    """The terms one step from `term` by an instance of the law applied to
+    the whole of it, whose other side the matching determines."""
+    for lhs, rhs in (law, law[::-1]):
+        substitution: dict = {}
+        if _bind(lhs, term, substitution) and _variables(rhs) <= set(substitution):
+            yield _rename(rhs, substitution)
+
+
+def short_certificate(premise: Sequence[str], law: str) -> dict | None:
+    """A certificate of one or two steps at the root, the two sides of the
+    law meeting in a term both rewrite to, if there is one: for laws that
+    collapse a monoid, such as 1 = x y, whose Vampire proofs end in ways
+    the reconstruction does not follow."""
+    laws = [parse_law(p) for p in premise]
+    lhs, rhs = parse_law(law)
+    middles = {}
+    for j, q in enumerate(laws):
+        for term in _root_steps(rhs, q):
+            middles.setdefault(term, f"h{j}")
+    for i, p in enumerate(laws):
+        for term in _root_steps(lhs, p):
+            if term == rhs:
+                chain = {"terms": [show(lhs), show(rhs)], "by": [f"h{i}"]}
+            elif term in middles:
+                chain = {"terms": [show(lhs), show(term), show(rhs)], "by": [f"h{i}", middles[term]]}
+            else:
+                continue
+            certificate = {"premise": list(premise), "conclusion": law, "lemmas": [], **chain}
+            check_certificate(certificate)
+            return certificate
+    return None
+
+
 def certify(premise: Sequence[str], law: str, time_limit: float, cores: int = 1) -> dict | str:
     """A checked certificate of the law from the premise, or why there is
-    none: Vampire in casc mode, then without clause splitting."""
+    none: Vampire in casc mode, then without clause splitting, then a short
+    certificate at the root (`short_certificate`)."""
     reasons = []
     for options in (CASC, NO_SPLITTING):
         output = vampire_proof(premise, law, time_limit, cores, options)
@@ -804,7 +850,8 @@ def certify(premise: Sequence[str], law: str, time_limit: float, cores: int = 1)
             return certificate_from_tstp(premise, law, output)
         except ReconstructionError as error:
             reasons.append(f"{' '.join(options)}: {error}")
-    return "; ".join(reasons)
+    short = short_certificate(premise, law)
+    return short if short is not None else "; ".join(reasons)
 
 
 # Certificates from the proofs an exploration saved.
@@ -953,14 +1000,16 @@ def cover(results: Path, equations: list[dict], axioms: Sequence) -> list[tuple[
     return chosen
 
 
-def class_equivalences(equations: list[dict], axioms: Sequence) -> list[tuple[list[str], str]]:
+def class_equivalences(equations: list[dict], axioms: Sequence, identity: bool = False) -> list[tuple[list[str], str]]:
     """Both implications between each law of the equations file and each
-    other law of its class, as (premise, conclusion) laws."""
-    axiom_laws = [_law_names(equations)[a] for a in axioms]
+    other law of its class, as (premise, conclusion) laws; among monoids,
+    the laws of "monoid_class_laws" (monoid.py class-lists), the identity
+    laws in every premise."""
+    axiom_laws = [_law_names(equations)[a] for a in axioms] + (IDENTITY_LAWS if identity else [])
     pairs = []
     for entry in equations:
         own = parse_law(entry["equation"])
-        for word in entry["class"]:
+        for word in entry["monoid_class_laws"] if identity else entry["class"]:
             member = word_law(word)
             if law_key_words(member) == law_key_words(own):
                 continue
@@ -977,7 +1026,8 @@ def law_key_words(law: tuple) -> tuple:
     forms = []
     for a, b in (law, law[::-1]):
         names: dict = {}
-        forms.append(tuple(tuple(names.setdefault(v, len(names)) for v in leaves(side)) for side in (a, b)))
+        forms.append(tuple(tuple(-1 if v == "1" else names.setdefault(v, len(names)) for v in leaves(side))
+                           for side in (a, b)))
     return min(forms)
 
 
@@ -1012,7 +1062,7 @@ def main(argv: Sequence[str] | None = None) -> None:
              for premise, law in cover(args.results, equations, axioms)]
     implications = len(tasks)
     if args.classes:
-        tasks += class_equivalences(equations, axioms)
+        tasks += class_equivalences(equations, axioms, identity)
     print(f"{implications} implications{f' and {len(tasks) - implications} class equivalences' if args.classes else ''}"
           " to certify", flush=True)
     started, results, failures = time.monotonic(), [], []

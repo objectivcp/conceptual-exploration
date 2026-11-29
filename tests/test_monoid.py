@@ -148,3 +148,17 @@ def test_inputs_from_classes_are_closed_under_duality():
     # Sending y to 1 in xy = xyx gives x = x².
     assert ((names[5],), (names[2],)) in pairs
     assert collapses(monoid_key((0, 0), (0, 1)))
+
+
+def test_verify_enumerates_the_monoid_laws():
+    from explorations.equational_theories.certificates import word_law
+    from explorations.equational_theories.monoid import monoid_laws as generated
+    from explorations.equational_theories.verify import law_key, monoid_laws, monoid_order
+    keys = monoid_laws(5)
+    nontrivial = {key for key in keys if key[0] != key[1]}
+    # Those of monoid.py, x = x aside, enumerated independently.
+    assert len(nontrivial) == len(generated(5)) - 1
+    assert law_key(word_law("1 = xx"), True) in keys and law_key(word_law("1 = xxxxxxx"), True) not in keys
+    # z = w z reads as 1 = w; x = yxy is not of that form.
+    assert monoid_order(word_law("x = yyx")) == 1 and monoid_order(word_law("x = yxy")) == 2
+    assert monoid_order(word_law("x = yyyyyyx")) == 5
