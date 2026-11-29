@@ -10,11 +10,15 @@ settings.toml of explorations run before it was saved) and CERTIFICATES a file o
 one JSON object a line, compressed with xz if it ends in .xz. The checks:
 
 1. every object of the context is a finite magma of magmas.json in which the
-   axioms of the exploration hold, and every entry of its row is right: each
-   law is evaluated on the table by brute force;
+   axioms of the exploration hold, with an identity for an exploration among
+   monoids (settings.toml: identity), and every entry of its row is right:
+   each law is evaluated on the table by brute force, or for a group given by
+   a construction (constructions.py), exactly from the formula of its
+   product (`constructed_holds`);
 2. every certificate is right, its premise and conclusion being laws of the
    exploration, up to renaming variables and swapping sides (and, with
-   associativity as an axiom, up to bracketing): each is an implication;
+   associativity as an axiom, up to bracketing), and among monoids the
+   identity laws 1 * x = x and x * 1 = x: each is an implication;
 3. the sets closed under these implications, the axioms and the laws whose
    sides are the same are exactly the intents of the context
    (conceptual_exploration.verification), so that the implications are a
@@ -90,9 +94,14 @@ def _leaves(term) -> list[str]:
     return [term] if isinstance(term, str) else _leaves(term[0]) + _leaves(term[1])
 
 
+def _name(term: str, names: dict) -> int:
+    """The number of a variable by first occurrence; -1 for the constant 1."""
+    return -1 if term == "1" else names.setdefault(term, len(names))
+
+
 def _shape(term, names: dict):
     if isinstance(term, str):
-        return names.setdefault(term, len(names))
+        return _name(term, names)
     return (_shape(term[0], names), _shape(term[1], names))
 
 
@@ -103,8 +112,8 @@ def law_key(law: tuple, associative: bool):
     for a, b in (law, law[::-1]):
         names: dict = {}
         if associative:
-            forms.append((tuple(names.setdefault(v, len(names)) for v in _leaves(a)),
-                          tuple(names.setdefault(v, len(names)) for v in _leaves(b))))
+            forms.append((tuple(_name(v, names) for v in _leaves(a)),
+                          tuple(_name(v, names) for v in _leaves(b))))
         else:
             forms.append(repr((_shape(a, names), _shape(b, names))))
     return min(forms)
@@ -168,6 +177,56 @@ def holds(table: Sequence[Sequence[int]], law: tuple, nilpotent: tuple[int, int]
         if differ({v: sample.randrange(size) for v in fixed}):
             return False
     return not any(differ(dict(zip(fixed, values))) for values in itertools.product(range(size), repeat=len(fixed)))
+
+
+# Laws in groups given by a construction (constructions.py), too large for
+# brute force: computed from the formula of the product. They are groups by
+# construction, so a law is a pair of words.
+
+def constructed_holds(construction: dict, law: tuple) -> bool:
+    """Whether the law holds in the group of the construction, exactly.
+
+    In the Heisenberg group over Z_p, (a, b, c)(a', b', c') = (a + a', b + b',
+    c + c' + a b'), a word is (sum a, sum b, sum c + sum over i < j of a_i
+    b_j): the law holds when both sides have the same coefficients mod p,
+    which are polynomials of degree at most 1 in each coordinate. In F_p^3 x|
+    Z_p, (v, s)(w, t) = (v + A^s w, s + t) with A^s = I + sN + C(s, 2)N^2, a
+    word is (sum over its letters of A^(s_j) v_j, sum t), s_j the sum of the
+    t before letter j: linear in the vectors, so the law holds when, for
+    every value of the t's, both sides have the same sum of t and the same
+    coefficients (number, sum of s_j, sum of C(s_j, 2)) of each variable."""
+    lhs, rhs = (_leaves(side) for side in law)
+    if construction.get("dual"):
+        lhs, rhs = lhs[::-1], rhs[::-1]
+    p, kind = construction["p"], construction["kind"]
+    if kind == "heisenberg":
+        def form(word):
+            counts, pairs = {}, {}
+            for j, x in enumerate(word):
+                counts[x] = counts.get(x, 0) + 1
+                for y in word[:j]:
+                    pairs[(y, x)] = pairs.get((y, x), 0) + 1
+            return ({k: v % p for k, v in counts.items() if v % p}, {k: v % p for k, v in pairs.items() if v % p})
+        return form(lhs) == form(rhs)
+    if kind == "jordan":
+        names = sorted(set(lhs) | set(rhs))
+        for ts in itertools.product(range(p), repeat=len(names)):
+            t = dict(zip(names, ts))
+            sides = []
+            for word in (lhs, rhs):
+                s, coefficients = 0, {}
+                for x in word:
+                    c = coefficients.setdefault(x, [0, 0, 0])
+                    c[0] += 1
+                    c[1] += s
+                    c[2] += s * (s - 1) // 2
+                    s += t[x]
+                sides.append((s % p, {x: tuple(v % p for v in c) for x, c in coefficients.items()}))
+            if sides[0][0] != sides[1][0] or any(
+                    sides[0][1].get(x, (0, 0, 0)) != sides[1][1].get(x, (0, 0, 0)) for x in names):
+                return False
+        return True
+    raise VerificationError(f"Unknown construction {construction}")
 
 
 # The semigroup laws up to an order, as keys of law_key.
@@ -288,12 +347,20 @@ def exploration_setting(results: Path, root: Path, equations: Path | None = None
             [str(a) for a in (axioms if axioms is not None else settings.get("axiom", []))])
 
 
-def object_tables(results: Path) -> dict[str, list[list[int]]]:
+def identity_setting(results: Path) -> bool:
+    """Whether the exploration was among monoids (settings.toml: identity)."""
+    path = results / "settings.toml"
+    return path.exists() and bool(tomllib.loads(path.read_text(encoding="utf-8")).get("identity", False))
+
+
+def object_tables(results: Path, built: bool = True) -> dict[str, list[list[int]]]:
     """The tables of the finite objects of an exploration, by name: its
-    magmas, and the finite stand-ins for free magmas, which have the same
-    rows, in free_magma_tables.json if there is one."""
+    magmas, those given by a construction built unless `built` is false,
+    and the finite stand-ins for free magmas, which have the same rows, in
+    free_magma_tables.json if there is one."""
     tables = {m["name"]: m["table"] if "table" in m else [list(r) for r in build(m["construction"]).table]
-              for m in json.loads((results / "magmas.json").read_text(encoding="utf-8"))}
+              for m in json.loads((results / "magmas.json").read_text(encoding="utf-8"))
+              if built or "table" in m}
     stand_ins = results / "free_magma_tables.json"
     if stand_ins.exists():
         tables.update({m["name"]: m["table"] for m in json.loads(stand_ins.read_text(encoding="utf-8"))})
@@ -352,6 +419,7 @@ def verify(results: Path, certificates_path: Path, classes: bool, root: Path,
            free_rows: bool = False, open_path: Path | None = None) -> None:
     started = time.monotonic()
     equations, laws, axioms, associative = _setting(results, root, equations_path, axiom_ids)
+    identity = identity_setting(results)
     objects, attributes, rows = read_context(results / ("partial_context.cxt" if open_path else "context.cxt"))
     if sorted(attributes) != sorted(laws):
         raise VerificationError("The context's attributes are not the laws of the equations file")
@@ -362,10 +430,24 @@ def verify(results: Path, certificates_path: Path, classes: bool, root: Path,
         by_key.setdefault(key, name)
 
     # 1. The objects.
-    tables = object_tables(results)
+    constructed = {m["name"]: m["construction"]
+                   for m in json.loads((results / "magmas.json").read_text(encoding="utf-8")) if "construction" in m}
+    tables = {name: table for name, table in object_tables(results, built=False).items()}
     full = (1 << len(attributes)) - 1
     intents, known_rows, free = [], [], 0
     for name, row in zip(objects, rows):
+        if name in constructed:
+            if not associative:
+                raise VerificationError(f"{name}: groups given by a construction need associativity as an axiom")
+            intent = 0
+            for attribute, entry in zip(attributes, row):
+                value = constructed_holds(constructed[name], laws[attribute])
+                if entry not in "X." or value != (entry == "X"):
+                    raise VerificationError(f"{name}, {attribute}: the context says {entry!r}")
+                intent |= value << index[attribute]
+            intents.append(intent)
+            known_rows.append((intent, full & ~intent))
+            continue
         table = tables.get(name)
         if table is None:
             if not free_rows:
@@ -379,6 +461,9 @@ def verify(results: Path, certificates_path: Path, classes: bool, root: Path,
             raise VerificationError(f"{name} is not a table of a magma")
         if associative and not is_associative(table):
             raise VerificationError(f"{name} is not a semigroup")
+        if identity and not any(all(table[e][a] == a == table[a][e] for a in range(len(table)))
+                                for e in range(len(table))):
+            raise VerificationError(f"{name} has no identity, among monoids")
         nilpotent = nilpotency(table) if associative else None
         intent = 0
         for attribute, entry in zip(attributes, row):
@@ -389,16 +474,19 @@ def verify(results: Path, certificates_path: Path, classes: bool, root: Path,
         intents.append(intent)
         known_rows.append((intent, full & ~intent))
     print(f"{len(objects) - free} objects: their rows are right"
+          + (f", {len(constructed)} of them groups given by a construction, computed exactly" if constructed else "")
           + (f"; {free} free magmas, their rows taken from the context" if free else ""), flush=True)
 
     # 2. The certificates.
     certificates = read_certificates(certificates_path)
     axiom_keys = {key_of[a] for a in axioms}
+    # Among monoids, certificates may use the identity laws besides the laws.
+    identity_keys = {law_key(parse_law(law), associative) for law in ("1 * x = x", "x * 1 = x")} if identity else set()
     implications = []
     single = set()  # (premise, conclusion) of the certificates with one law besides the axioms
     for certificate in certificates:
         premise, conclusion = check_certificate(certificate)
-        keys = {law_key(law, associative) for law in premise}
+        keys = {law_key(law, associative) for law in premise} - identity_keys
         target = law_key(conclusion, associative)
         if all(key in by_key for key in keys | {target}):
             implications.append((sum(1 << index[by_key[key]] for key in keys), 1 << index[by_key[target]]))

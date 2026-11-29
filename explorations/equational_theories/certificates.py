@@ -16,6 +16,9 @@ of a chain are constants: a lemma holds for all values of its variables
 because its chain holds for any. Equational logic is complete for this, so
 every implication that holds in all magmas has a certificate.
 
+Every name is a variable but 1, a constant, which matches only itself: among
+monoids, the premise has the identity laws 1 * x = x and x * 1 = x.
+
 The checker relies on nothing else in this repository, so that the results
 it checks do not rest on the code that found them.
 """
@@ -27,7 +30,8 @@ from collections.abc import Sequence
 
 # A term is a variable, a string, or a product, a pair of terms.
 
-_TOKEN = re.compile(r"\s*([A-Za-z_][A-Za-z0-9_]*|[()*=])")
+_TOKEN = re.compile(r"\s*([A-Za-z_][A-Za-z0-9_]*|1|[()*=])")
+ONE = "1"  # the identity, a constant
 
 
 def parse_term(text: str):
@@ -49,7 +53,7 @@ def parse_term(text: str):
                 raise ValueError(f"Cannot parse {text!r}")
             position += 1
             return term
-        if not re.match(r"[A-Za-z_]", token):
+        if not re.match(r"[A-Za-z_]", token) and token != ONE:
             raise ValueError(f"Cannot parse {text!r}")
         return token
 
@@ -97,6 +101,8 @@ def show(term) -> str:
 
 def _match(pattern, term, substitution: dict) -> bool:
     """Extends `substitution` so that it maps `pattern` to `term`, if it can."""
+    if pattern == ONE:
+        return term == ONE
     if isinstance(pattern, str):
         if pattern in substitution:
             return substitution[pattern] == term

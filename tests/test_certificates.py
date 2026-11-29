@@ -374,3 +374,19 @@ def test_the_halves_of_a_split_inequality_meet_in_a_certificate():
     premise = ["(x * x) = (((x * x) * x) * x)", "x = ((x * x) * (x * x))"]
     (certificate,) = certificates_from_tstp(premise, ["x = ((x * (x * x)) * (x * x))"], SPLIT)
     assert certificate["terms"][0] == "x"
+
+
+def test_the_identity_is_a_constant():
+    from explorations.equational_theories.certificates import CertificateError, check_certificate
+    # Among monoids, z = (y * y) * z gives 1 = y * y: z = 1, then x * 1 = x.
+    certificate = {
+        "premise": ["1 * x = x", "x * 1 = x", "z = (y * y) * z"],
+        "conclusion": "1 = y * y",
+        "terms": ["1", "(y * y) * 1", "y * y"],
+        "by": ["h2", "h1"],
+    }
+    assert check_certificate(certificate)[1] == (("1"), ("y", "y"))
+    # 1 matches only itself: 1 * x = x does not rewrite y * x to x.
+    wrong = {"premise": ["1 * x = x"], "conclusion": "y * x = x", "terms": ["y * x", "x"], "by": ["h0"]}
+    with pytest.raises(CertificateError):
+        check_certificate(wrong)

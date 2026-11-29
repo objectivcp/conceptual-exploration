@@ -39,3 +39,35 @@ def test_compact_replaces_only_checked_tables():
     wrong[1][1] = wrong[1][2]
     with pytest.raises(ValueError):
         compact([{"name": "M2", "found_as": group.name, "size": 27, "table": wrong}])
+
+
+def test_verify_computes_the_rows_of_constructed_groups_exactly():
+    import random
+    from explorations.equational_theories.certificates import parse_law, word_law
+    from explorations.equational_theories.verify import constructed_holds, holds
+    laws = ["xy = yx", "x = yyyx", "x = yyyyyx", "xyyx = yxxy", "xyxz = yxzx", "xxyy = yyxx", "x = xyxyxy"]
+    small = heisenberg_group(3)
+    for text in laws:
+        law = word_law(text)
+        assert constructed_holds({"kind": "heisenberg", "p": 3}, law) == holds([list(r) for r in small.table], law)
+    # On the Jordan group of 625 elements, a failure found by sampling is
+    # one the exact computation finds, and laws it says hold hold on samples.
+    group = jordan_group(5)
+    rnd = random.Random(0)
+    for text in laws:
+        law = word_law(text)
+        exact = constructed_holds({"kind": "jordan", "p": 5}, law)
+        variables = sorted(set(text) - {" ", "="})
+        for _ in range(300):
+            values = {v: rnd.randrange(group.size) for v in variables}
+            def value(word):
+                result = values[word[0]]
+                for c in word[1:]:
+                    result = group.table[result][values[c]]
+                return result
+            u, v = (side.strip() for side in text.split("="))
+            if value(u) != value(v):
+                assert not exact
+                break
+        else:
+            assert exact

@@ -19,7 +19,8 @@ constants of the conclusion turned back into its variables.
 The prover is not trusted: a certificate is checked by certificates.py, and
 one that cannot be reconstructed or checked is no evidence.
 
-usage: certify.py RESULTS_DIR -o CERTIFICATES [--classes] [--proofs PROOFS] [--equations FILE --axiom LAW ...]
+usage: certify.py RESULTS_DIR -o CERTIFICATES [--classes] [--proofs PROOFS] [--reuse CERTIFICATES ...]
+                 [--equations FILE --axiom LAW ...]
 
 certifies single-law implications that, with the exploration's axioms,
 entail every implication of RESULTS_DIR/implications.json (see `cover`), and
@@ -28,6 +29,11 @@ other laws of its class; verify.py checks the result with them. The proofs
 the exploration saved (RESULTS_DIR/proofs.jsonl.xz, or PROOFS) are used
 first, an implication being certified by a proof from fewer premise laws or
 by the mirror image of a proof of its dual; Vampire is run for the rest.
+Certificates found before (--reuse), such as those of the exploration whose
+result is the background, are used before all. For an exploration among
+monoids (settings.toml: identity), every premise has the identity laws
+1 * x = x and x * 1 = x after its own laws, 1 being the constant e for
+Vampire.
 """
 
 from __future__ import annotations
@@ -53,7 +59,7 @@ if __package__ in (None, ""):
 from explorations.equational_theories.certificates import (
     CertificateError, check_certificate, parse_law, parse_term, show, word_law,
 )
-from explorations.equational_theories.verify import exploration_setting, law_key
+from explorations.equational_theories.verify import exploration_setting, identity_setting, law_key
 
 # The sources of the implications an exploration's implications.json lists
 # as found; the others are refuted, rejected or rejected tentatively.
@@ -77,7 +83,13 @@ def _is_variable(term) -> bool:
     return isinstance(term, str) and term[0].isupper()
 
 
+# The identity among monoids: 1 in certificates, the constant e in TPTP.
+IDENTITY_LAWS = ["1 * x = x", "x * 1 = x"]
+
+
 def _tptp(term) -> str:
+    if term == "1":
+        return "e"
     return "V" + term if isinstance(term, str) else f"m({_tptp(term[0])},{_tptp(term[1])})"
 
 
@@ -94,7 +106,9 @@ def tptp_problem(premise: Sequence[str], law: str) -> str:
 
 
 def _variables(term) -> set[str]:
-    return {term} if isinstance(term, str) else _variables(term[0]) | _variables(term[1])
+    if isinstance(term, str):
+        return set() if term == "1" else {term}
+    return _variables(term[0]) | _variables(term[1])
 
 
 _TSTP_TOKEN = re.compile(r"\s*(\$false|\$true|!=|[A-Za-z_][A-Za-z0-9_]*|[()\[\],:=~!?&|])")
@@ -716,13 +730,16 @@ def _rename(term, mapping: dict):
 
 def _to_tptp(term):
     """A certificate term in TSTP's form, its variables V-prefixed as in
-    `tptp_problem`; Vampire renames them, which matching ignores."""
+    `tptp_problem` and 1 the constant e; Vampire renames the variables,
+    which matching ignores."""
+    if term == "1":
+        return "e"
     return "V" + term if isinstance(term, str) else (_to_tptp(term[0]), _to_tptp(term[1]))
 
 
 def _from_tptp(term):
     if isinstance(term, str):
-        return term[1:] if term.startswith("V") and len(term) > 1 else term
+        return "1" if term == "e" else term[1:] if term.startswith("V") and len(term) > 1 else term
     return (_from_tptp(term[0]), _from_tptp(term[1]))
 
 
@@ -816,19 +833,55 @@ def mirrored(certificate: dict) -> dict:
 
 def _reconstructed(record: dict) -> list[dict] | str:
     try:
-        return certificates_from_tstp(record["premise"], record["conclusion"], record["proof"])
+        # Among monoids the problem had the identity axiom besides the
+        # premise laws, which keep their numbers; its clauses are matched to
+        # the identity laws, put after them.
+        premise = record["premise"] + (IDENTITY_LAWS if record.get("identity") else [])
+        return certificates_from_tstp(premise, record["conclusion"], record["proof"])
     except (ReconstructionError, RecursionError) as error:
         return str(error)
+
+
+class Certified:
+    """Certificates found before, such as those of an exploration whose
+    result is background here, by the laws of their premises and
+    conclusions."""
+
+    def __init__(self, paths: Sequence[Path], associative: bool):
+        self.associative = associative
+        self.by_conclusion: dict = {}
+        self.count = 0
+        for path in paths:
+            opener = lzma.open if path.suffix == ".xz" else open
+            with opener(path, "rt", encoding="utf-8") as file:
+                for certificate in map(json.loads, file):
+                    premise = frozenset(self.key(law) for law in certificate["premise"])
+                    self.by_conclusion.setdefault(self.key(certificate["conclusion"]), []).append(
+                        (premise, certificate))
+                    self.count += 1
+
+    def key(self, text: str):
+        return law_key(parse_law(text), self.associative)
+
+    def certificate(self, premise: Sequence[str], law: str) -> dict | None:
+        """One of the certificates of the law from some of the premise laws,
+        or the mirror image of one of the dual implication."""
+        for mirror, image in ((False, lambda text: text), (True, _mirror_law)):
+            keys = {self.key(image(p)) for p in premise}
+            for proved, certificate in self.by_conclusion.get(self.key(image(law)), []):
+                if proved <= keys:
+                    return mirrored(certificate) if mirror else certificate
+        return None
 
 
 class SavedProofs:
     """The certificates of the Vampire proofs of a file the exploration
     saved, by the laws of their premises and conclusions."""
 
-    def __init__(self, path: Path, associative: bool, processes: int):
+    def __init__(self, path: Path, associative: bool, processes: int, identity: bool = False):
         self.associative = associative
         with lzma.open(path, "rt", encoding="utf-8") as file:
-            records = [r for r in map(json.loads, file) if r["prover"] == "vampire"]
+            records = [r | {"identity": identity} for r in map(json.loads, file) if r["prover"] == "vampire"]
         self.proofs, self.failed = len(records), 0
         self.by_conclusion: dict = {}
         with ProcessPoolExecutor(processes) as pool:
@@ -943,6 +996,8 @@ def main(argv: Sequence[str] | None = None) -> None:
                         help="the proofs the exploration saved (default: RESULTS_DIR/proofs.jsonl.xz, if any)")
     parser.add_argument("--equations", type=Path, default=None, help="the equations file, if no settings.toml")
     parser.add_argument("--axiom", nargs="*", default=None, help="the axioms, if no settings.toml")
+    parser.add_argument("--reuse", type=Path, nargs="*", default=[], metavar="CERTIFICATES",
+                        help="certificates found before to use first, such as those of the background's exploration")
     args = parser.parse_args(argv)
     equations_path, axiom_ids = exploration_setting(args.results, args.root, args.equations, args.axiom)
     equations = json.loads(equations_path.read_text(encoding="utf-8"))
@@ -950,16 +1005,32 @@ def main(argv: Sequence[str] | None = None) -> None:
     axioms = [a for a in names if str(a) in axiom_ids]
     associativity = law_key(parse_law("x * (y * z) = (x * y) * z"), False)
     associative = any(law_key(parse_law(names[a]), False) == associativity for a in axioms)
-    tasks = [([names[p] for p in premise], names[law]) for premise, law in cover(args.results, equations, axioms)]
+    # Among monoids every premise has the identity laws, after its own laws.
+    identity = identity_setting(args.results)
+    extra = IDENTITY_LAWS if identity else []
+    tasks = [([names[p] for p in premise] + extra, names[law])
+             for premise, law in cover(args.results, equations, axioms)]
     implications = len(tasks)
     if args.classes:
         tasks += class_equivalences(equations, axioms)
     print(f"{implications} implications{f' and {len(tasks) - implications} class equivalences' if args.classes else ''}"
           " to certify", flush=True)
     started, results, failures = time.monotonic(), [], []
+    if args.reuse:
+        earlier = Certified(args.reuse, associative)
+        left = []
+        for premise, law in tasks:
+            certificate = earlier.certificate(premise, law)
+            if certificate is None:
+                left.append((premise, law))
+            else:
+                results.append(certificate)
+        print(f"{len(results)} certified by the {earlier.count} certificates given or their mirror images", flush=True)
+        tasks = left
     proofs = args.proofs or args.results / "proofs.jsonl.xz"
     if args.proofs is not None or proofs.exists():
-        saved = SavedProofs(proofs, associative, args.jobs)
+        found_before = len(results)
+        saved = SavedProofs(proofs, associative, args.jobs, identity)
         left = []
         for premise, law in tasks:
             certificate = saved.certificate(premise, law)
@@ -967,7 +1038,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 left.append((premise, law))
             else:
                 results.append(certificate)
-        print(f"{len(results)} certified by the {saved.proofs} proofs saved ({saved.failed} not reconstructed) "
+        print(f"{len(results) - found_before} certified by the {saved.proofs} proofs saved ({saved.failed} not reconstructed) "
               f"or their mirror images, in {time.monotonic() - started:.0f} s", flush=True)
         tasks = left
     with ThreadPoolExecutor(args.jobs) as pool:
