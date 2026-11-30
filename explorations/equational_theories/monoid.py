@@ -475,7 +475,10 @@ def lattice(results: Path, equations_path: Path, seeds: Sequence[Magma] = (), cl
 
     def defining(c: int) -> list[int]:
         """The fewest class laws defining the variety, the simplest such;
-        beyond three, an irredundant set, dropping the most complex first."""
+        beyond three, an irredundant set, dropping the most complex first.
+        The largest variety, all monoids, is given by x = x."""
+        if c == always:
+            return bits(always)[:1]
         everyone = (1 << len(intents)) - 1
         target = everyone
         for k in bits(c):

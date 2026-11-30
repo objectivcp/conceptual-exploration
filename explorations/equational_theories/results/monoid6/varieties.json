@@ -19222,7 +19222,9 @@
  "varieties": [
   {
    "id": "V1",
-   "laws": [],
+   "laws": [
+    "x = x"
+   ],
    "classes": [
     "C1"
    ],
