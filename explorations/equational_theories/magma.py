@@ -829,15 +829,15 @@ class ETP:
         """Load magmas from a JSON file, such as the magmas.json an
         exploration's results are saved with.
 
-        The file holds a list of objects with a "size", a "table" (a list of
-        rows) and an optional "name".
+        The file holds a list of objects with a "table" (a list of rows), an
+        optional "size" (the number of rows) and an optional "name".
         """
         from explorations.equational_theories.constructions import build
 
         entries = json.loads(Path(path).read_text(encoding="utf-8"))
         return [
             build(entry["construction"], entry.get("name")) if "table" not in entry else Magma(
-                entry["size"],
+                entry.get("size", len(entry["table"])),
                 tuple(tuple(row) for row in entry["table"]),
                 name=entry.get("name", ""),
             )

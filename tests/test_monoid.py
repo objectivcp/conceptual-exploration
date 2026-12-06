@@ -162,3 +162,21 @@ def test_verify_enumerates_the_monoid_laws():
     # z = w z reads as 1 = w; x = yxy is not of that form.
     assert monoid_order(word_law("x = yyx")) == 1 and monoid_order(word_law("x = yxy")) == 2
     assert monoid_order(word_law("x = yyyyyyx")) == 5
+
+
+def test_monoids_are_placed_among_the_varieties():
+    from explorations.equational_theories.monoid import parse_law_text, place, placements, satisfied_classes, variety_of
+    assert parse_law_text("1 = x²y") == ((), (0, 0, 1)) and parse_law_text("xyxy = xy²x") == ((0, 1, 0, 1), (0, 1, 1, 0))
+    order5 = json.loads((DIRECTORY / "results" / "monoid5" / "varieties.json").read_text(encoding="utf-8"))
+    group, semilattice = [[0, 1], [1, 0]], [[0, 1], [1, 1]]
+    assert place(order5, group)["laws"] == ["1 = x²"] and place(order5, semilattice)["laws"] == ["xy = yx²"]
+    assert place(order5, [[0]])["laws"] == ["1 = x"]
+    assert variety_of(order5, satisfied_classes(order5, group) & satisfied_classes(order5, semilattice))["laws"] == ["xy = yx³"]
+    with pytest.raises(ValueError, match="no identity"):
+        place(order5, [[0, 0], [0, 0]])
+    # Lee's pseudo-complex monoid E = <a, g | a³ = 0, g² = 1, ag = a, ga² = a²> (0, a², ga, a, 1, g): its laws of
+    # order at most 6 define the variety containing those of its 19 subvarieties.
+    order6 = json.loads((DIRECTORY / "results" / "monoid6" / "varieties.json").read_text(encoding="utf-8"))
+    e = [[0] * 6, [0, 0, 0, 0, 1, 1], [0, 0, 1, 1, 2, 2], [0, 0, 1, 1, 3, 3], [0, 1, 2, 3, 4, 5], [0, 1, 3, 2, 5, 4]]
+    assert place(order6, e)["laws"] == ["x²y = yx²", "x³ = x⁵", "xyxy = xy²x"]
+    assert placements(order6, [("E", e), ("Z2", group)], join=True).splitlines()[-1].startswith("together (E, Z2): V1636")

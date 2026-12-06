@@ -51,7 +51,11 @@ and, after the exploration,
 to write results/monoid5/varieties.md, and the same as varieties.json: the classes of the monoid laws, each
 with its simplest law, and the varieties, each with an irredundant set of
 laws defining it, its maximal subvarieties and monoids generating it, as far
-as the laws tell (see `report`).
+as the laws tell (see `report`). Then
+
+    monoid.py place results/monoid5/varieties.json FILE...
+
+gives the variety that the laws of each monoid of the files define (see `place`).
 """
 
 from __future__ import annotations
@@ -616,6 +620,81 @@ def report(data: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def parse_word_text(text: str) -> Word:
+    """The word `word_text` writes, such as x²yx, 1 being the empty word."""
+    if text == "1":
+        return ()
+    digits = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789"))
+    word: list[int] = []
+    k = 0
+    while k < len(text):
+        j = k + 1
+        while j < len(text) and text[j] in digits:
+            j += 1
+        word += [VARIABLES.index(text[k])] * int("".join(digits[c] for c in text[k + 1:j]) or "1")
+        k = j
+    return tuple(word)
+
+
+def parse_law_text(text: str) -> tuple[Word, Word]:
+    """The law `law_text` writes, such as 1 = x² or xy = yx²."""
+    u, v = text.split(" = ")
+    return parse_word_text(u), parse_word_text(v)
+
+
+def satisfied_classes(data: dict, table: Sequence[Sequence[int]]) -> set[str]:
+    """The classes of `lattice` (`data`, as in varieties.json) whose laws the
+    monoid with this table satisfies, each decided by its simplest law."""
+    n = len(table)
+    if not any(all(table[e][a] == a == table[a][e] for a in range(n)) for e in range(n)):
+        raise ValueError("the table has no identity")
+    if any(table[table[a][b]][c] != table[a][table[b][c]] for a in range(n) for b in range(n) for c in range(n)):
+        raise ValueError("the table is not associative")
+    evaluator = Evaluator(table)
+    held = set()
+    for c in data["classes"]:
+        value = evaluator.holds(encoded(parse_law_text(c["law"])))
+        if value is None:
+            raise ValueError(f"{c['law']} has too many assignments to evaluate")
+        if value:
+            held.add(c["id"])
+    return held
+
+
+def variety_of(data: dict, classes: set[str]) -> dict:
+    """The variety of `lattice` whose laws are those of these classes."""
+    for v in data["varieties"]:
+        if set(v["classes"]) == classes:
+            return v
+    raise ValueError("these laws are those of no variety listed, so the exploration is not complete")
+
+
+def place(data: dict, table: Sequence[Sequence[int]]) -> dict:
+    """The variety of `lattice` that the laws of the monoid with this table
+    define among its laws: the smallest of them containing the variety the
+    monoid generates, which may be smaller if laws beyond the order are
+    needed to define it."""
+    return variety_of(data, satisfied_classes(data, table))
+
+
+def placements(data: dict, monoids: Sequence[tuple[str, Sequence[Sequence[int]]]], join: bool = False) -> str:
+    """For each monoid, by name and table, its variety (`place`), the laws
+    defining it and the number of varieties it contains; with `join`, also
+    for the monoids together, the variety their product gives."""
+    held = [satisfied_classes(data, table) for _, table in monoids]
+
+    def line(name: str, classes: set[str]) -> str:
+        v = variety_of(data, classes)
+        below = sum(1 for w in data["varieties"] if set(v["classes"]) <= set(w["classes"]))
+        return (f"{name}: {v['id']}, defined by {', '.join(v['laws'])} ({v['family']}); "
+                f"{below} of the {len(data['varieties'])} varieties lie in it, itself included")
+
+    lines = [line(f"{name} ({len(table)} elements)", classes) for (name, table), classes in zip(monoids, held)]
+    if join:
+        lines.append(line(f"together ({', '.join(name for name, _ in monoids)})", set.intersection(*held)))
+    return "\n".join(lines)
+
+
 def monoid_key(u: Sequence[int], v: Sequence[int]) -> tuple[Word, Word]:
     """The law u = v up to renaming and swapping sides, either side
     possibly empty; for 1 = w, the empty side first."""
@@ -887,6 +966,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     shown.add_argument("--seeds", type=Path, default=Path(__file__).parent / "seeds_monoid5.json",
                        help="Monoids to look for single generators among.")
     shown.add_argument("--classes", type=Path, help="The classes.json the equations were written from, if any.")
+    placing = commands.add_parser("place", help="Place monoids among the varieties of a finished exploration.")
+    placing.add_argument("varieties", type=Path, help="The varieties.json of monoid.py report.")
+    placing.add_argument("monoids", type=Path, nargs="+", help="Files of monoids (JSON, as magmas.json).")
+    placing.add_argument("--join", action="store_true", help="Also place the monoids together (their product).")
     args = root.parse_args(argv)
     if args.command == "inputs":
         write_inputs(args)
@@ -908,6 +991,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         data = lattice(args.results, args.equations, seeds, args.classes)
         (args.results / "varieties.md").write_text(report(data))
         (args.results / "varieties.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    elif args.command == "place":
+        data = json.loads(args.varieties.read_text(encoding="utf-8"))
+        monoids = [(m.name or f"{path.name}[{k}]", m.table)
+                   for path in args.monoids for k, m in enumerate(ETP.load_magmas(path))]
+        print(placements(data, monoids, args.join))
 
 
 if __name__ == "__main__":
