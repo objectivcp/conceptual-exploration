@@ -24,6 +24,8 @@ Given a signature with binary operation $*$ and variables $x, y, z, \dots$, an e
 
 ## Quick Start
 
+[`walkthrough/`](walkthrough/README.md) takes a list of laws of your own from the first run to a checked result.
+
 Run the exploration script:
 
 ```bash
@@ -137,7 +139,7 @@ python explorations/equational_theories/explore.py --config explorations/equatio
 
 Each run saves its options, with the commits of the repository and of the ETP data, as `settings.toml`, so that `--config RESULTS_DIR/settings.toml` runs it again, and its log (`exploration.log`), the implications found, each with its source (`implications.txt`, `implications.json`) together with the rejected implications, those rejected tentatively and the joint conflicts (also `joint_conflicts.json`), everything found simplified, each with its provenance: the background, simplified the same way, and the implications printed at the end, each followed by its dual, with each law written out, as words for semigroups (`simplified_implications.txt`), and its context (`magmas.json`, `free_magmas.json`, `etp_refutations.json`, `context.cxt` with the objects whose rows are complete, and `partial_context.cxt` with every object, `?` marking the equations not known to hold or fail), with the Vampire expert the proofs it found (`proofs.jsonl.xz`: Vampire's, E's and Prover9's, as they print them), to a new directory under `results/` named after the equations file and the starting time, or to `--results-dir PATH`.
 
-`open_implications.py RESULTS_DIR` lists what a saved exploration leaves open: the open premises with their open laws, the strongest open implications, which entail all the others, and the weakest, which are the ones to refute: a magma against each of them, with the opposites, refutes everything that is open. With `--add FILE...`, magmas found elsewhere, in the formats of `--seed-context`, are taken into account first, with what each of them refutes; `--certificates FILE` does the same for proofs, checking each. `--json FILE` writes the list for `verify.py --open`. After an exploration with `--undecided reject`, every open implication has been put to the expert; without it, some may not have been.
+`open_implications.py RESULTS_DIR` lists what a saved exploration leaves open: the open premises with their open laws; the relative basis, open implications that with the proved ones entail all the others, so that proving them proves everything; and the weakest open implications, so that refuting each of them, with the opposites, refutes everything. With `--add FILE...`, magmas found elsewhere, in the formats of `--seed-context`, are taken into account first, with what each of them refutes; `--certificates FILE` does the same for proofs, checking each. `--json FILE` writes the list for `verify.py --open`. After an exploration with `--undecided reject`, every open implication has been put to the expert; without it, some may not have been.
 
 ```bash
 python explorations/equational_theories/open_implications.py RESULTS_DIR --add magmas.json

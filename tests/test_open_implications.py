@@ -102,14 +102,14 @@ def test_the_lists_agree_with_their_definitions(symmetries):
             assert all(not p.conclusion <= closure(p.closure | p.conclusion - {a}, images) for a in p.conclusion)
             first = found.premises[p.orbit]
             assert first.orbit == p.orbit and len(first.closure) == len(p.closure)
-            assert (first.strongest, len(first.weakest)) == (p.strongest, len(p.weakest))
+            assert (first.in_basis, len(first.weakest)) == (p.in_basis, len(p.weakest))
 
-        # The strongest entail every open implication, and none is entailed by the others.
-        strongest = [(p.closure, p.conclusion) for p in found.premises if p.strongest]
-        assert all(a in closure(premise, [*images, *strongest]) for premise, a in pairs)
+        # The basis entails every open implication, and none is entailed by the others.
+        basis = [(p.closure, p.conclusion) for p in found.premises if p.in_basis]
+        assert all(a in closure(premise, [*images, *basis]) for premise, a in pairs)
         if all(len(o.positive) + len(o.negative) == len(ATTRIBUTES) for o in objects):
-            for k, (premise, conclusion) in enumerate(strongest):
-                assert not conclusion <= closure(premise, [*images, *strongest[:k], *strongest[k + 1:]])
+            for k, (premise, conclusion) in enumerate(basis):
+                assert not conclusion <= closure(premise, [*images, *basis[:k], *basis[k + 1:]])
 
         # Refuting the weakest refutes every open implication; leaving one of them out does not.
         weakest = [p for p in found.premises if p.weakest]
@@ -140,16 +140,37 @@ def test_a_new_object_changes_the_lists_as_if_it_had_been_known():
         assert found.premises == OpenImplications(ATTRIBUTES, implications, [*objects, new], [swap]).premises
 
 
-def test_refuting_a_strongest_implication_can_leave_weaker_ones():
-    # Nothing is known: 0 -> a, b is the strongest, a -> b and b -> a are the weakest.
+def test_refuting_an_implication_of_the_basis_can_leave_weaker_ones():
+    # Nothing is known: 0 -> a, b is the basis, a -> b and b -> a are the weakest.
     found = OpenImplications("ab", [])
-    assert [(p.closure, p.open, p.strongest, p.weakest) for p in found.premises] == [
+    assert [(p.closure, p.open, p.in_basis, p.weakest) for p in found.premises] == [
         (set(), {"a", "b"}, True, set()), ({"a"}, {"b"}, False, {"b"}), ({"b"}, {"a"}, False, {"a"})]
     found.add(whole("none", "", "ab"))
-    assert [(p.closure, p.strongest) for p in found.premises] == [({"a"}, True), ({"b"}, True)]
+    assert [(p.closure, p.in_basis) for p in found.premises] == [({"a"}, True), ({"b"}, True)]
     found.add(whole("a", "a", "ab"))
     found.add(whole("b", "b", "ab"))
     assert found.premises == [] and found.count() == 0
+
+
+def test_deciding_both_lists_need_not_settle_everything():
+    found = OpenImplications("abc", [])
+    assert [p.closure for p in found.premises if p.in_basis] == [set()]
+    assert {(p.closure, *p.weakest) for p in found.premises if p.weakest} == {
+        (frozenset("ab"), "c"), (frozenset("ac"), "b"), (frozenset("bc"), "a")}
+    # The basis refuted and the weakest proved: a -> b, for one, stays open.
+    found = OpenImplications("abc", [Implication("ab", "c"), Implication("ac", "b"), Implication("bc", "a")],
+                             [whole("none", "", "abc")])
+    assert {p.closure: p.open for p in found.premises} == {
+        frozenset("a"): set("bc"), frozenset("b"): set("ac"), frozenset("c"): set("ab")}
+
+
+def test_an_implication_of_the_basis_can_be_entailed_by_another_one():
+    # The objects satisfy a -> b and a, c -> d. The basis has a, b, c -> d, which a, c -> d entails.
+    rows = ["", "b", "c", "d", "ab", "bc", "bd", "cd", "abd", "bcd", "abcd"]
+    found = OpenImplications("abcd", [], [whole(k, row, "abcd") for k, row in enumerate(rows)])
+    assert [(p.closure, p.conclusion) for p in found.premises if p.in_basis] == [
+        (set("a"), set("b")), (set("abc"), set("d"))]
+    assert "d" in next(p.open for p in found.premises if p.closure == set("ac"))
 
 
 def test_a_finished_exploration_leaves_nothing_open():

@@ -6,10 +6,10 @@ premise can be taken closed under the proved implications. `OpenImplications`
 finds all such premises with their open attributes and, among the open
 implications, two short lists:
 
-- the strongest: with the proved implications they entail every open
-  implication, so proving them proves all. When every object is known on
-  all attributes, they are the canonical basis of the objects relative to
-  the proved implications.
+- the relative basis: with the proved implications it entails every open
+  implication, so proving it proves all. When every object is known on all
+  attributes, it is the canonical basis of the objects relative to the proved
+  implications.
 - the weakest: every open implication entails one of them, so refuting each
   of them refutes all. A -> b is one of them exactly when A is a maximal
   closed set without b. A counterexample to it has exactly the attributes A,
@@ -17,9 +17,18 @@ implications, two short lists:
   that are not known to be the intent of an object. Every closed set is an
   intersection of meet-irreducible ones, which is why these are enough.
 
-Both lists are relative to what is known. A counterexample to a strongest
-implication can leave open implications with larger premises, and a proof of
-a weakest one can leave open those with smaller premises.
+The two are not defined alike, because proofs combine and refutations do not:
+an implication can follow from several others only together, but one that
+entails that some of several others holds entails one of them. So the basis
+need not consist of the strongest implications, those that no other open
+implication entails: a member may be entailed by a single other implication,
+which in turn follows from the basis as a whole.
+
+An implication can be in both lists or in neither. Proving all of the basis
+settles everything, and so does refuting all of the weakest. Deciding every
+implication of both lists, some one way and some the other, need not: between
+a refuted implication of the basis and a proved weakest one, others can stay
+open. The lists are then to be computed again.
 """
 
 from __future__ import annotations
@@ -44,8 +53,8 @@ class OpenPremise(Generic[A]):
 
     `premise` is a minimal set with the closure `closure`, and `conclusion`
     an irredundant part of the open attributes `open` that with the premise
-    entails all of them. `strongest` says that premise -> conclusion is among
-    the strongest open implications. `weakest` holds the attributes b for
+    entails all of them. `in_basis` says that premise -> conclusion belongs to
+    the relative basis. `weakest` holds the attributes b for
     which premise -> b is among the weakest; these are equivalent given the
     premise, so one of them is enough. `orbit` is the position in the list of
     the first image of this premise under the symmetries, its own if that is
@@ -55,7 +64,7 @@ class OpenPremise(Generic[A]):
     closure: frozenset[A]
     open: frozenset[A]
     conclusion: frozenset[A]
-    strongest: bool
+    in_basis: bool
     weakest: frozenset[A]
     orbit: int
 
@@ -262,13 +271,12 @@ class OpenImplications(Generic[O, A]):
     def _describe(self) -> list[OpenPremise[A]]:
         ordered = sorted(self._open, key=lambda mask: (mask.bit_count(), tuple(bits(mask))))
         position = {mask: k for k, mask in enumerate(ordered)}
-        # The premises that are closed under the strongest implications with
-        # smaller premises.
-        strongest: list[int] = []
+        # The premises that are closed under the implications of the basis
+        # with smaller premises.
+        basis: dict[int, None] = {}
         for mask in ordered:
-            if all(other & ~mask or self._open[other] & ~mask == 0 for other in strongest):
-                strongest.append(mask)
-        among_strongest = set(strongest)
+            if all(other & ~mask or self._open[other] & ~mask == 0 for other in basis):
+                basis[mask] = None
         described: dict[int, OpenPremise[A]] = {}
         for k, mask in enumerate(ordered):
             if mask in described:
@@ -281,7 +289,7 @@ class OpenImplications(Generic[O, A]):
                         closure=frozenset(self._index.decode(image)),
                         open=frozenset(self._index.decode(self._open[image])),
                         conclusion=frozenset(self._index.decode(conclusion)),
-                        strongest=image in among_strongest,
+                        in_basis=image in basis,
                         weakest=frozenset(self._index.decode(weakest)),
                         orbit=k,
                     )

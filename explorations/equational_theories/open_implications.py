@@ -5,7 +5,9 @@ usage: open_implications.py RESULTS_DIR [--certificates FILE] [--add FILE ...] [
 
 RESULTS_DIR is an exploration's output (implications.json,
 partial_context.cxt and settings.toml; --equations and --axiom stand in for
-the settings.toml of explorations run before it was saved). An implication
+the settings.toml of explorations run before it was saved). The exploration
+should have had an expert that proves what it confirms (vampire or
+completion); if not, a note says so. An implication
 with a single law as conclusion is open when it neither follows from the
 proved implications nor is refuted by a known magma. Unconfirmed and
 tentatively rejected implications count as undecided. Premises are taken
@@ -19,8 +21,12 @@ used it. The command prints
   refutes every open implication. A magma refuting one satisfies exactly the
   laws that follow from its premise;
 - the open premises, each with an irredundant conclusion that entails all its
-  open laws. Those marked † are the strongest: with the proved implications,
-  they and their duals entail every open implication.
+  open laws. Those marked † are the relative basis: with the proved
+  implications, they and their duals entail every open implication, so
+  proving them proves everything that is open.
+
+Proving some of these and refuting others need not settle everything, even
+if it decides both lists: run the command again with what is known then.
 
 --certificates FILE counts the implications of proof certificates
 (certificates.py) as proved too, after checking each: implications proved
@@ -36,7 +42,7 @@ them, give explore.py the file with --seed-context.
 
 --json FILE writes the open premises, in the format that verify.py --open
 checks: for each, `premise`, its `closure`, its `open` laws, `conclusion`,
-whether it is among the `strongest`, the laws for which it is among the
+whether it belongs to the relative `basis`, the laws for which it is among the
 `weakest`, which are equivalent given the premise, and the position of its
 `dual`, counting from 0. verify.py checks the list against the magmas of
 RESULTS_DIR, so without --add.
@@ -65,6 +71,7 @@ from explorations.equational_theories.verify import (
     VerificationError, exploration_setting, law_key, read_certificates)
 
 PROVED = ("background", "confirmed", "mapped")
+PROVERS = ("vampire", "completion")  # the experts that confirm by proof only
 
 
 class Laws:
@@ -165,7 +172,7 @@ def read_magmas(path: Path, laws: Laws, identity: bool = False) -> tuple[list[Pa
 def records(found: OpenImplications, laws: Laws, dual=None) -> list[dict]:
     position = {p.closure: k for k, p in enumerate(found.premises)}
     return [{"premise": laws.idents(p.premise), "closure": laws.idents(p.closure), "open": laws.idents(p.open),
-             "conclusion": laws.idents(p.conclusion), "strongest": p.strongest, "weakest": laws.idents(p.weakest),
+             "conclusion": laws.idents(p.conclusion), "basis": p.in_basis, "weakest": laws.idents(p.weakest),
              **({"dual": position[frozenset(map(dual, p.closure))]} if dual else {})}
             for p in found.premises]
 
@@ -190,10 +197,10 @@ def report(found: OpenImplications, laws: Laws, duality: bool) -> str:
     dual = ", with its dual," if duality else ""
     lines += ["", f"The weakest open implications ({len(weakest)}). Refuting each of them{dual} refutes every open implication:"]
     lines += [f"  {laws.text(p.premise)}  =>  {laws.text(laws.sorted(p.weakest)[:1])}   (premise {k})" for k, p in weakest]
-    strongest = sum(p.strongest for p in shown)
-    lines += ["", f"The open premises ({len(shown)}), each with a conclusion that entails all its open laws. The {strongest} "
-                  f"marked † {'and their duals ' if duality else ''}entail every open implication:"]
-    lines += [f"{k:>3}. {'† ' if p.strongest else ''}{laws.text(p.premise)}  =>  {laws.text(p.conclusion)}   "
+    basis = sum(p.in_basis for p in shown)
+    lines += ["", f"The open premises ({len(shown)}), each with a conclusion that entails all its open laws. Those "
+                  f"marked † ({basis}) are the relative basis: proving them proves every open implication:"]
+    lines += [f"{k:>3}. {'† ' if p.in_basis else ''}{laws.text(p.premise)}  =>  {laws.text(p.conclusion)}   "
               f"({_some(len(p.open), 'open law')})" for k, p in enumerate(shown, start=1)]
     return "\n".join(lines)
 
@@ -220,6 +227,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         parser.error(str(error))
     duality = not settings.get("no-duality")
     print(f"{args.results}: {_some(len(laws.names), 'law')}, {found.closed_sets:,} sets closed under the proved implications.")
+    if settings.get("expert") not in PROVERS:
+        size = settings.get("max-search-size")
+        print("Its confirmed implications count as proved here, but "
+              + (f"its expert, {settings['expert']}, proves nothing: it only found no counterexample"
+                 + (f" of size up to {size}." if size else ".") if "expert" in settings else
+                 "without a settings.toml it is not known whether they were."))
     if settings.get("undecided", "accept") != "reject" and found.premises:
         print("This exploration accepted undecided implications provisionally (undecided is not \"reject\" in its "
               "settings), so some open implications may never have been put to its provers.")
@@ -244,10 +257,10 @@ def main(argv: Sequence[str] | None = None) -> None:
                 number = sum(len(i.conclusion) for i in refuted)
                 example = ""
                 if refuted:
-                    strongest = max(refuted, key=lambda i: (len(i.premise), len(i.conclusion)))
-                    premise = next(p.premise for p in found.premises if p.closure == strongest.premise)
+                    shown = max(refuted, key=lambda i: (len(i.premise), len(i.conclusion)))
+                    premise = next(p.premise for p in found.premises if p.closure == shown.premise)
                     example = (f", such as {', '.join(laws.sorted(premise)) or '∅'} => "
-                               f"{laws.sorted(strongest.conclusion)[0]}")
+                               f"{laws.sorted(shown.conclusion)[0]}")
                 print(f"  {row.object}: refutes {_some(number, 'open implication') if number else 'none that is open'}{example}")
             added += rows
         for row in added:

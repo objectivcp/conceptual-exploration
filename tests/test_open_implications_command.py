@@ -50,7 +50,7 @@ def test_new_magmas_settle_what_they_refute(results, tmp_path, capsys):
     assert "Open: 3 implications (2 up to duality) with a single law as conclusion, with 3 premises (2 up to duality)." in out
     assert "Theories: between 7 and 10." in out
     entries = json.loads((tmp_path / "open.json").read_text())
-    assert [(e["premise"], e["closure"], e["open"], e["weakest"], e["strongest"], e["dual"]) for e in entries] == [
+    assert [(e["premise"], e["closure"], e["open"], e["weakest"], e["basis"], e["dual"]) for e in entries] == [
         ([4, 5], [3, 4, 5], [43], [43], True, 0),
         ([4, 43], [3, 4, 43], [5], [5], True, 2),
         ([5, 43], [3, 5, 43], [4], [4], True, 1),
