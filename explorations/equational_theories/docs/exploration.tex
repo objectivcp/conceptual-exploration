@@ -1316,6 +1316,10 @@ print(result.base.open_questions, expert.answers)
   \item \textbf{Trust.} Finite counterexamples are checked by the library. Proofs and saturation-based CounterSatisfiable verdicts are Vampire's; independent confirmation requires checking Vampire's proofs, as \code{lean\_proofs.py} does for the implications of order at most two, or the free magmas' negative entries, as \code{completion.py} does when Knuth--Bendix completion of their premises succeeds, or certificates, which \code{certify.py} builds and \code{verify.py} checks (Section~\ref{sec:certificates}), and from which \code{lean\_etp.py} writes Lean proofs in the ETP's form (Section~\ref{sec:lean5}).
 \end{itemize}
 
+\section*{Use of AI}
+
+Much of the library's code, tests and documentation was written with Claude (Anthropic, \url{https://claude.com/claude-code}), under the author's direction.
+
 \begin{thebibliography}{ETP25}
 \bibitem[BN98]{BN98} Franz Baader and Tobias Nipkow. \emph{Term Rewriting and All That}. Cambridge University Press, 1998.
 \bibitem[ETP25]{ETP25} Equational Theories Project contributors. \emph{The Equational Theories Project: Advancing collaborative mathematical research at scale}. arXiv:2512.07087, 2025. \url{https://arxiv.org/abs/2512.07087}
