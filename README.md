@@ -62,7 +62,7 @@
 Clone the repository and install in editable mode:
 
 ```bash
-git clone https://github.com/username/conceptual-exploration.git
+git clone https://github.com/objectivcp/conceptual-exploration.git
 cd conceptual-exploration
 pip install -e .
 ```
