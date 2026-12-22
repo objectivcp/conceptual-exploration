@@ -17,16 +17,16 @@ used it. The command prints
 - the number of open implications and of their premises, and bounds on the
   number of theories, the sets of laws of the exploration that are all those
   some magma satisfies;
-- the weakest open implications: refuting each of them, with its dual,
-  refutes every open implication. A magma refuting one satisfies exactly the
-  laws that follow from its premise;
 - the open premises, each with an irredundant conclusion that entails all its
-  open laws. Those marked † are the relative basis: with the proved
-  implications, they and their duals entail every open implication, so
-  proving them proves everything that is open.
+  open laws. Proving all those marked † (the relative basis) proves everything
+  that is open. Refuting all those marked ‡ (the weakest open implications)
+  refutes everything that is open. The law to refute is given where it is not
+  the conclusion; a magma refuting it satisfies exactly the laws that follow
+  from the premise. Each mark includes the duals.
 
 Proving some of these and refuting others need not settle everything, even
-if it decides both lists: run the command again with what is known then.
+if it decides all that are marked: run the command again with what is known
+then.
 
 --certificates FILE counts the implications of proof certificates
 (certificates.py) as proved too, after checking each: implications proved
@@ -193,15 +193,19 @@ def report(found: OpenImplications, laws: Laws, duality: bool) -> str:
         f"conclusion, with {_some(len(found.premises), 'premise')}{up_to(len(shown))}.",
         f"Theories: between {found.closed_sets - len(found.premises):,} and {found.closed_sets:,}.",
     ]
-    weakest = [(k, p) for k, p in enumerate(shown, start=1) if p.weakest]
-    dual = ", with its dual," if duality else ""
-    lines += ["", f"The weakest open implications ({len(weakest)}). Refuting each of them{dual} refutes every open implication:"]
-    lines += [f"  {laws.text(p.premise)}  =>  {laws.text(laws.sorted(p.weakest)[:1])}   (premise {k})" for k, p in weakest]
-    basis = sum(p.in_basis for p in shown)
-    lines += ["", f"The open premises ({len(shown)}), each with a conclusion that entails all its open laws. Those "
-                  f"marked † ({basis}) are the relative basis: proving them proves every open implication:"]
-    lines += [f"{k:>3}. {'† ' if p.in_basis else ''}{laws.text(p.premise)}  =>  {laws.text(p.conclusion)}   "
-              f"({_some(len(p.open), 'open law')})" for k, p in enumerate(shown, start=1)]
+    lines += [
+        "",
+        f"The open premises{', one of each pair of duals' if duality else ''}, each with a conclusion that entails all its "
+        "open laws:",
+        f"  † prove all of these ({sum(p.in_basis for p in shown)}), and everything open is proved",
+        f"  ‡ refute all of these ({sum(bool(p.weakest) for p in shown)}), and everything open is refuted",
+        "",
+    ]
+    for k, p in enumerate(shown, start=1):
+        marks = ("†" if p.in_basis else " ") + ("‡" if p.weakest else " ")
+        refute = "" if not p.weakest or p.conclusion <= p.weakest else f"; to refute: {laws.text(laws.sorted(p.weakest)[:1])}"
+        lines.append(f"{k:>3}. {marks} {laws.text(p.premise)}  =>  {laws.text(p.conclusion)}   "
+                     f"({_some(len(p.open), 'open law')}{refute})")
     return "\n".join(lines)
 
 

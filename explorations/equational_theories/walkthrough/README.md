@@ -60,24 +60,24 @@ python explorations/equational_theories/open_implications.py results/first
 Open: 7 implications (6 up to duality) with a single law as conclusion, with 7 premises (6 up to duality).
 Theories: between 36 and 43.
 
-The weakest open implications (1). Refuting each of them, with its dual, refutes every open implication:
-  right distributive ∧ left involutory ∧ right involutory  =>  medial   (premise 6)
+The open premises, one of each pair of duals, each with a conclusion that entails all its open laws:
+  † prove all of these (1), and everything open is proved
+  ‡ refute all of these (1), and everything open is refuted
 
-The open premises (6), each with a conclusion that entails all its open laws. Those marked † (1) are the relative basis: proving them proves every open implication:
-  1. † left distributive ∧ right distributive  =>  medial   (1 open law)
-  2. idempotent ∧ left distributive ∧ right distributive  =>  medial   (1 open law)
-  3. commutative ∧ right distributive  =>  medial   (1 open law)
-  4. idempotent ∧ commutative ∧ right distributive  =>  medial   (1 open law)
-  5. left distributive ∧ right distributive ∧ left involutory  =>  medial   (1 open law)
-  6. right distributive ∧ left involutory ∧ right involutory  =>  medial   (1 open law)
+  1. †  left distributive ∧ right distributive  =>  medial   (1 open law)
+  2.    idempotent ∧ left distributive ∧ right distributive  =>  medial   (1 open law)
+  3.    commutative ∧ right distributive  =>  medial   (1 open law)
+  4.    idempotent ∧ commutative ∧ right distributive  =>  medial   (1 open law)
+  5.    left distributive ∧ right distributive ∧ left involutory  =>  medial   (1 open law)
+  6.  ‡ right distributive ∧ left involutory ∧ right involutory  =>  medial   (1 open law)
 ```
 
 (Shortened: the command writes out each law.) A theory is a set of these laws that is exactly what some magma satisfies.
 
 There are two ways to finish:
 
-- **Prove the relative basis** (†), here the implication with the smallest premise. Everything open then follows.
-- **Refute the weakest**, here the implication with the largest premise. A countermodel refutes everything open.
+- **Prove all implications marked †**, here the one with the smallest premise. Everything open then follows.
+- **Refute all implications marked ‡**, here the one with the largest premise. A countermodel to it refutes everything open.
 
 If some are proved and others refuted, implications between them can stay open. Go through steps 4 and 5 and list again.
 
@@ -102,7 +102,7 @@ Theories: 43.
 
 The laws are checked on the table, so it does not matter where a magma comes from. The file is a JSON list of magmas, each with a `table`, or a text file with one table such as `[[0, 1], [1, 0]]` a line.
 
-Without such an idea, raise the time limits, add other tools (`--mace4-time-limit`, `--eprover-time-limit`, `--prover9-time-limit`), or pass the weakest open implications on to someone who may have one.
+Without such an idea, raise the time limits, add other tools (`--mace4-time-limit`, `--eprover-time-limit`, `--prover9-time-limit`), or pass the implications marked ‡ on to someone who may have one.
 
 ## 5. Continue with what is known
 

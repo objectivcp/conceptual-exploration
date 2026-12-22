@@ -1,6 +1,7 @@
 """Unit tests for the command listing what an exploration of laws leaves open."""
 
 import json
+import re
 
 import pytest
 
@@ -49,6 +50,9 @@ def test_new_magmas_settle_what_they_refute(results, tmp_path, capsys):
     # What holds but is not proved is left: E4 ∧ E5 => E43, E4 ∧ E43 => E5 and its dual.
     assert "Open: 3 implications (2 up to duality) with a single law as conclusion, with 3 premises (2 up to duality)." in out
     assert "Theories: between 7 and 10." in out
+    assert "† prove all of these (2), and everything open is proved" in out
+    assert "‡ refute all of these (2), and everything open is refuted" in out
+    assert re.search(r"^  1\. †‡ Eq4: .* ∧ Eq5: .*  =>  Eq43: .*   \(1 open law\)$", out, re.MULTILINE)
     entries = json.loads((tmp_path / "open.json").read_text())
     assert [(e["premise"], e["closure"], e["open"], e["weakest"], e["basis"], e["dual"]) for e in entries] == [
         ([4, 5], [3, 4, 5], [43], [43], True, 0),
@@ -113,3 +117,16 @@ def test_without_settings_the_equations_are_given(results, tmp_path, capsys):
     assert laws.names == ["Eq3", "Eq4", "Eq5", "Eq43"] and found.closed_sets == 10
     main([str(results), "--equations", str(tmp_path / "laws.json")])
     assert "may never have been put to its provers" in capsys.readouterr().out
+
+
+def test_the_law_to_refute_is_named_where_it_is_not_the_conclusion(results, capsys):
+    (results / "implications.json").write_text(json.dumps([
+        {"premise": [4], "conclusion": [3], "source": "confirmed"},
+        {"premise": [5], "conclusion": [3], "source": "mapped"},
+    ]))
+    (results / "partial_context.cxt").write_text("B\n\n0\n4\n\nEq3\nEq4\nEq5\nEq43\n")
+    main([str(results)])
+    lines = capsys.readouterr().out.splitlines()
+    # E43 => E4 ∧ E5 entails E43 => E3, the weakest with this premise.
+    (line,) = [line for line in lines if re.match(r" *\d+\. .. Eq43: [^∧]*  =>", line)]
+    assert "=>  Eq4: x = (x * y) ∧ Eq5: x = (y * x)" in line and "to refute: Eq3: x = (x * x))" in line
