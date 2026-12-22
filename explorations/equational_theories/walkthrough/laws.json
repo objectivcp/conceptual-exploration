@@ -1,0 +1,9 @@
+[
+  {"name": "idempotent", "equation": "x = x * x"},
+  {"name": "commutative", "equation": "x * y = y * x"},
+  {"name": "left distributive", "equation": "x * (y * z) = (x * y) * (x * z)"},
+  {"name": "right distributive", "equation": "(x * y) * z = (x * z) * (y * z)"},
+  {"name": "medial", "equation": "(x * y) * (z * w) = (x * z) * (y * w)"},
+  {"name": "left involutory", "equation": "x = y * (y * x)"},
+  {"name": "right involutory", "equation": "x = (x * y) * y"}
+]
