@@ -285,6 +285,10 @@ def test_nothing_decided_is_unconfirmed():
     answer = expert.validate(question)
     assert not answer.rejected and not answer.proved
     assert expert.last_status == "unconfirmed"
+    # A later proof is conclusive all the same.
+    scripted(expert, lambda conjecture, options: ("Theorem", ""))
+    assert expert.validate(implication(["x = x * y"], ["x = x * x"])) is None
+    assert expert.last_status == "proved" and expert.is_conclusive()
 
 
 def test_a_free_magma_takes_known_implications_without_asking():

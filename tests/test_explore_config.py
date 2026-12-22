@@ -78,3 +78,21 @@ def test_the_order5_semigroup_preset_reads():
 def test_the_commutative_semigroup_preset_reads():
     defaults = read_config(build_parser(), ROOT / "explorations/equational_theories/configs/csemigroup5.toml")
     assert defaults["axiom"] == ["4512", "43"] and defaults["no_duality"] is True
+
+
+def test_the_default_expert_proves_and_says_how_to_install_it(tmp_path, monkeypatch, capsys):
+    assert build_parser().parse_args([]).expert == "vampire"
+    monkeypatch.setattr("shutil.which", lambda name: None)
+    with pytest.raises(SystemExit):
+        main(["--results-dir", str(tmp_path / "results")])
+    error = capsys.readouterr().err
+    assert "brew install vampire" in error and "--expert z3" in error
+    assert not (tmp_path / "results").exists()
+
+
+def test_the_z3_expert_needs_the_solver(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr("importlib.util.find_spec", lambda name: None)
+    with pytest.raises(SystemExit):
+        main(["--expert", "z3", "--results-dir", str(tmp_path / "results")])
+    assert "pip install z3-solver" in capsys.readouterr().err
+    assert not (tmp_path / "results").exists()

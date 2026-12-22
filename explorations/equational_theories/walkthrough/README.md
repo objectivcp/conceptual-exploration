@@ -33,7 +33,7 @@ The proofs come from the [Vampire](https://vprover.github.io) theorem prover, in
 ## 2. Explore
 
 ```bash
-python explorations/equational_theories/explore.py --equations explorations/equational_theories/walkthrough/laws.json --expert vampire --undecided reject --vampire-prove-time-limit 5 --vampire-model-time-limit 5 --results-dir results/first
+python explorations/equational_theories/explore.py --equations explorations/equational_theories/walkthrough/laws.json --undecided reject --vampire-prove-time-limit 5 --vampire-model-time-limit 5 --results-dir results/first
 ```
 
 This takes a few minutes. The exploration asks 25 questions, such as whether left and right distributivity together imply mediality. Vampire proves the implication or finds a countermodel, which also answers every later question it refutes. With `--undecided reject`, a question that it can do neither for is set aside as open and the exploration goes on. Longer time limits leave less open.
@@ -107,7 +107,7 @@ Without such an idea, raise the time limits, add other tools (`--mace4-time-limi
 ## 5. Continue with what is known
 
 ```bash
-python explorations/equational_theories/explore.py --equations explorations/equational_theories/walkthrough/laws.json --expert vampire --undecided reject --seed-confirmed results/first --seed-context results/first/magmas.json hall81.json --results-dir results/final
+python explorations/equational_theories/explore.py --equations explorations/equational_theories/walkthrough/laws.json --undecided reject --seed-confirmed results/first --seed-context results/first/magmas.json hall81.json --results-dir results/final
 ```
 
 The proved implications and the magmas are taken over, so only what they leave undecided is asked again: here nothing, and it takes a second. If questions were left, they would be put to the provers with the new limits.

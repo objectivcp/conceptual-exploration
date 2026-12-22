@@ -9,15 +9,15 @@ The Equational Theories Project (ETP) investigates the web of implications
 and non-implications between equational laws on magmas.
 Using conceptual exploration:
 1. The exploration engine proposes candidate implications P => C (premises imply conclusions).
-2. The `MagmaExpert` evaluates the implication by checking if all magmas satisfying P also satisfy C.
-3. If an implication is false, the expert provides a finite counterexample Magma (with Cayley table).
+2. The expert, by default the Vampire theorem prover (`VampireExpert`), proves the implication or finds a counterexample.
+3. A counterexample is a finite magma (with Cayley table) or, if no finite one is found, a free magma over P.
 4. Duality symmetries (the anti-automorphism (x * y)^op = y^op * x^op) are leveraged
    to automatically map implications and reduce expert queries.
-5. Queries where the solver runs out of its per-size budget are accepted but
-   flagged [UNCONFIRMED], since they were neither refuted nor decided. With
-   the Vampire expert, an implication is instead confirmed only when proved,
-   counterexamples are searched for at any size, and an implication shown
-   false without a counterexample on a particular law is rejected.
+5. An implication is confirmed only when proved. One that is neither proved
+   nor refuted is accepted but flagged [UNCONFIRMED], or with
+   `--undecided reject` left open. One shown false without a counterexample
+   on a particular law is rejected. The Z3 expert only searches for
+   counterexamples of bounded size, and so confirms nothing.
 6. Optionally, implications derivable by equational reasoning within a bounded
    order are given to the exploration as background knowledge beforehand.
 7. The log, the implications found and the context are saved to a results
@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import importlib.util
 import json
 import lzma
 import shutil
@@ -352,7 +353,7 @@ def run_magma_exploration(
     seed_magmas: Sequence[str | Path] = (),
     seed_context: Sequence[str | Path] = (),
     results_dir: str | Path | None = None,
-    expert_kind: str = "z3",
+    expert_kind: str = "vampire",
     vampire_prove_time_limit: int = 10,
     vampire_first_time_limit: int | None = None,
     vampire_workers: int | None = None,
@@ -695,9 +696,8 @@ def run_magma_exploration(
             print(f"  {'; '.join(map(str, conflict.implications))}   (contradict {contradicted})")
     if base.unconfirmed_implications and expert_kind == "z3":
         print(
-            "\n  [UNCONFIRMED] = no counterexample was found, but the solver ran out"
-            "\n  of time at some magma size, so these implications remain unproved rather"
-            f"\n  than verified for sizes {expert.min_search_size}..{expert.max_search_size}."
+            "\n  [UNCONFIRMED] = Z3 found no counterexample of size"
+            f"\n  {expert.min_search_size}..{expert.max_search_size}, which does not prove the implication."
         )
 
     # Display discovered counterexample magmas
@@ -786,18 +786,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--expert",
-        choices=("z3", "vampire", "completion"),
-        default="z3",
+        choices=("vampire", "completion", "z3"),
+        default="vampire",
         help=(
-            "How questions are answered (default: z3). z3 searches for "
-            "counterexamples of the sizes given below and accepts an implication "
-            "when it finds none; vampire tries to prove the implication with the "
-            "Vampire theorem prover and searches for a counterexample of any "
-            "size, accepting the implication as confirmed only when proved; "
-            "completion decides each question by Knuth-Bendix completion of its "
+            "How questions are answered (default: vampire). vampire tries to "
+            "prove the implication with the Vampire theorem prover and searches "
+            "for a counterexample of any size, confirming the implication only "
+            "when proved; completion decides each question by Knuth-Bendix completion of its "
             "premise, refuting it with the free magma over the premise, and "
             "passes the questions whose premise it cannot complete to Vampire "
-            "if installed (meant for one-variable laws, where completion succeeds)."
+            "if installed (meant for one-variable laws, where completion succeeds); "
+            "z3 only searches for counterexamples of the sizes given below with "
+            "the Z3 solver, and leaves an implication undecided when it finds none."
         ),
     )
     parser.add_argument(
@@ -1255,6 +1255,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         parser.error("search sizes must satisfy 1 <= --min-search-size <= --max-search-size")
     if args.vampire_workers is not None and args.vampire_workers < 1:
         parser.error("--vampire-workers must be at least 1")
+    if args.expert == "vampire" and shutil.which("vampire") is None:
+        parser.error("the Vampire theorem prover is not installed. Install it (brew install vampire, or a release from "
+                     "https://vprover.github.io), or give --expert z3, which searches for small counterexamples only "
+                     "and proves nothing")
+    if args.expert == "z3" and importlib.util.find_spec("z3") is None:
+        parser.error("--expert z3 needs the Z3 solver: pip install z3-solver")
     results_dir = args.results_dir or (
         RESULTS_PATH / f"{args.equations.stem}_{datetime.now():%Y-%m-%d_%H%M%S}"
     )

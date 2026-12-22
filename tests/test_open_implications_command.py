@@ -130,3 +130,13 @@ def test_the_law_to_refute_is_named_where_it_is_not_the_conclusion(results, caps
     # E43 => E4 ∧ E5 entails E43 => E3, the weakest with this premise.
     (line,) = [line for line in lines if re.match(r" *\d+\. .. Eq43: [^∧]*  =>", line)]
     assert "=>  Eq4: x = (x * y) ∧ Eq5: x = (y * x)" in line and "to refute: Eq3: x = (x * x))" in line
+
+
+def test_what_z3_confirmed_in_an_earlier_version_is_not_taken_for_proved_silently(results, capsys):
+    settings = results / "settings.toml"
+    settings.write_text(settings.read_text() + 'expert = "z3"\n')
+    main([str(results)])
+    assert "its expert proves nothing" in capsys.readouterr().out
+    settings.write_text(settings.read_text().replace('expert = "z3"', 'expert = "vampire"'))
+    main([str(results)])
+    assert "proves nothing" not in capsys.readouterr().out

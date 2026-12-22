@@ -518,11 +518,11 @@ class MagmaExpert(Expert[Magma, Equation]):
     to `max_search_size`; the cached pool is checked whatever the sizes of its
     magmas. As with any finite-model search, failing to find a counterexample
     in that range does not prove the implication valid, since a counterexample
-    may only exist at a size outside it (or be infinite).
-
-    If `z3_timeout_ms` is set and some size runs out of time, that size is
-    neither refuted nor cleared, so `is_conclusive()` reports False and the
-    exploration records the implication as UNCONFIRMED rather than CONFIRMED.
+    may only exist at a size outside it (or be infinite). So this expert never
+    confirms an implication: when it finds no counterexample,
+    `is_conclusive()` is False and the exploration records the implication as
+    UNCONFIRMED, or with `undecided="reject"` leaves it open. VampireExpert,
+    which shares the pool, also proves.
     """
 
     def __init__(
@@ -543,7 +543,7 @@ class MagmaExpert(Expert[Magma, Equation]):
         self.max_search_size = max_search_size
         self.z3_timeout_ms = z3_timeout_ms
         self.cached_magmas: list[Magma] = []
-        self._search_inconclusive = False
+        self._conclusive = True
         # Which equations each pooled magma satisfies, by position in
         # `cached_magmas`, as masks over the equations numbered in `_bits`:
         # those evaluated so far and those of them that hold. A large pool is
@@ -599,14 +599,14 @@ class MagmaExpert(Expert[Magma, Equation]):
         implication: Implication[Equation],
         attributes: Iterable[Equation] | None = None,
     ) -> PartialObject[Magma, Equation] | None:
-        """Validate if premise equations entail conclusion equations on all magmas.
+        """Search for a counterexample to an implication.
 
-        Returns a PartialObject counterexample if refuted, or None if valid.
-        A None result should be read together with `is_conclusive()`, which is
-        False when the search was cut short by a solver timeout.
+        Returns a PartialObject counterexample if refuted, or None if none was
+        found, which leaves the implication undecided: `is_conclusive()` is
+        then False.
         """
         eval_attrs = attributes or self.attributes
-        self._search_inconclusive = False
+        self._conclusive = True
 
         # 1. Fast check against cached pool of magmas
         premise = self._mask(implication.premise)
@@ -627,6 +627,7 @@ class MagmaExpert(Expert[Magma, Equation]):
             self.cached_magmas.append(found)
             return self._build_counterexample(found, eval_attrs, implication)
 
+        self._conclusive = False
         return None
 
     def add_magmas(self, magmas: Iterable[Magma]) -> int:
@@ -668,9 +669,8 @@ class MagmaExpert(Expert[Magma, Equation]):
         return self._holding[k] & mask
 
     def is_conclusive(self) -> bool:
-        """False when some size in the last search ended in a Z3 timeout, so that
-        finding no counterexample means "undecided" rather than "none exists"."""
-        return not self._search_inconclusive
+        """False when the last search found no counterexample, which proves nothing."""
+        return self._conclusive
 
     def _build_counterexample(
         self,
@@ -702,20 +702,13 @@ class MagmaExpert(Expert[Magma, Equation]):
         # PYTHONHASHSEED. That order reaches Z3 as the order of its constraints, and
         # Z3 may answer a reordered query with a different (equally valid) model, so
         # sorting is what makes a whole exploration reproducible across runs.
-        import z3
-
         premises_list = sorted(premises)
         conclusions_list = sorted(conclusions)
 
-        inconclusive = False
         for size in range(min_size, max_size + 1):
-            result, table = self._find_table_z3(size, premises_list, conclusions_list)
+            table = self._find_table_z3(size, premises_list, conclusions_list)
             if table is not None:
-                # A counterexample is a witness, so earlier timeouts no longer matter.
                 return Magma(size, table, name=f"Z3-Counterexample-Size{size}")
-            if result == z3.unknown:
-                inconclusive = True
-        self._search_inconclusive = inconclusive
         return None
 
     def _find_table_z3(
@@ -723,13 +716,10 @@ class MagmaExpert(Expert[Magma, Equation]):
         size: int,
         premises: Sequence[Equation],
         conclusions: Sequence[Equation],
-    ) -> tuple[z3.CheckSatResult, tuple[tuple[int, ...], ...] | None]:
+    ) -> tuple[tuple[int, ...], ...] | None:
         """Use Z3 to find a Cayley table of the given size satisfying all premise
-        equations while violating at least one conclusion equation.
-
-        Returns the solver verdict alongside the table, so that `unsat` (no such
-        magma of this size) stays distinguishable from `unknown` (the solver gave
-        up, typically on timeout).
+        equations while violating at least one conclusion equation; None if
+        there is none or the solver gave up, typically on timeout.
 
         The magma operation is represented as an uninterpreted Z3 function `op`
         of type Int, Int -> Int, restricted to the finite domain [0, size).
@@ -759,15 +749,11 @@ class MagmaExpert(Expert[Magma, Equation]):
             for vals in product(range(size), repeat=len(vars_list)):
                 env = dict(zip(vars_list, vals))
                 violations.append(eq.lhs.to_z3(env, op) != eq.rhs.to_z3(env, op))
-        if not violations:
-            return z3.unsat, None
-
-        result = solver.check(z3.Or(*violations))
-        if result != z3.sat:
-            return result, None
+        if not violations or solver.check(z3.Or(*violations)) != z3.sat:
+            return None
 
         model = solver.model()
-        return result, tuple(
+        return tuple(
             tuple(model.eval(op(i, j), model_completion=True).as_long() for j in range(size))
             for i in range(size)
         )

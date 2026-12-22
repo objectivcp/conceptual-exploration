@@ -122,7 +122,7 @@ def test_an_exploration_takes_the_graph_as_background(etp, tmp_path):
     equations = tmp_path / "laws.json"
     main([str(etp[0]), "3", "4", "-o", str(equations)])
     _, base = run_magma_exploration(
-        equations, report_interval=0, max_search_size=2,
+        equations, report_interval=0, expert_kind="z3", max_search_size=2,
         etp_graph=etp[1], etp_equations=etp[0],
     )
     background = {i for i, s in base.implication_sources.items() if s is ImplicationSource.BACKGROUND}
@@ -147,7 +147,7 @@ def test_an_exploration_takes_the_refutations_of_the_graph_as_objects(etp, tmp_p
     equations = tmp_path / "laws.json"
     main([str(etp[0]), "3", "4", "-o", str(equations)])
     _, base = run_magma_exploration(
-        equations, report_interval=0, max_search_size=1,
+        equations, report_interval=0, expert_kind="z3", max_search_size=1,
         etp_graph=etp[1], etp_equations=etp[0], etp_refutations=True, results_dir=tmp_path / "results",
     )
     # x = x * y and x = y * x refute each other in the graph, and no magma of

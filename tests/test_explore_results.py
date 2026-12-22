@@ -55,9 +55,11 @@ def test_with_associativity_assumed_the_duality_compares_words(tmp_path):
     ]
     path = tmp_path / "laws.json"
     path.write_text(json.dumps(laws))
-    run_magma_exploration(path, max_search_size=2, report_interval=0, results_dir=tmp_path / "out", axioms=[4512])
+    run_magma_exploration(path, expert_kind="z3", max_search_size=2, report_interval=0,
+                          results_dir=tmp_path / "out", axioms=[4512])
     implications = json.loads((tmp_path / "out" / "implications.json").read_text())
-    assert {r["source"] for r in implications} >= {"mapped"}
+    assert {"premise": [73, 4512], "conclusion": [66], "source": "unconfirmed"} in implications
+    assert {"premise": [66, 4512], "conclusion": [73], "source": "mapped unconfirmed"} in implications
 
 
 def test_the_rules_are_saved_with_their_images_and_laws_as_words_for_semigroups(tmp_path):
@@ -98,7 +100,7 @@ def test_implications_of_a_background_file_are_taken_as_background(tmp_path):
     (tmp_path / "laws.json").write_text(json.dumps(laws))
     (tmp_path / "background.json").write_text(json.dumps([{"premise": [4], "conclusion": [3, "x = xyy"]}]))
     run_magma_exploration(
-        tmp_path / "laws.json", use_duality_symmetry=False, max_search_size=2, report_interval=0,
+        tmp_path / "laws.json", use_duality_symmetry=False, expert_kind="z3", max_search_size=2, report_interval=0,
         results_dir=tmp_path / "out", background_files=[tmp_path / "background.json"],
     )
     implications = json.loads((tmp_path / "out" / "implications.json").read_text())
@@ -197,8 +199,8 @@ def test_confirmed_implications_of_earlier_prover_runs_are_seeded_with_their_pro
     with lzma.open(earlier / "proofs.jsonl.xz", "wt", encoding="utf-8") as file:
         file.write(json.dumps(proof) + "\n")
 
-    _, base = run_magma_exploration(path, max_search_size=2, report_interval=0, results_dir=tmp_path / "out",
-                                    use_duality_symmetry=False, seed_confirmed=[earlier])
+    _, base = run_magma_exploration(path, expert_kind="z3", max_search_size=2, report_interval=0,
+                                    results_dir=tmp_path / "out", use_duality_symmetry=False, seed_confirmed=[earlier])
     by_id = {eq.id: eq for eq in base.attributes}
     assert base.implication_sources[Implication([by_id[4]], [by_id[3]])] is ImplicationSource.CONFIRMED
     assert not base.trusted_implications.entails(Implication([by_id[43]], [by_id[3]]))
@@ -208,4 +210,4 @@ def test_confirmed_implications_of_earlier_prover_runs_are_seeded_with_their_pro
     # Confirmed by a bounded model search, an implication need not hold.
     (earlier / "settings.toml").write_text('expert = "z3"\n')
     with pytest.raises(ValueError):
-        run_magma_exploration(path, max_search_size=2, report_interval=0, seed_confirmed=[earlier])
+        run_magma_exploration(path, expert_kind="z3", max_search_size=2, report_interval=0, seed_confirmed=[earlier])

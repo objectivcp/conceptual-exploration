@@ -7,7 +7,8 @@ RESULTS_DIR is an exploration's output (implications.json,
 partial_context.cxt and settings.toml; --equations and --axiom stand in for
 the settings.toml of explorations run before it was saved). The exploration
 should have had an expert that proves what it confirms (vampire or
-completion); if not, a note says so. An implication
+completion); if its confirmed implications may not be proved, a note says so.
+An implication
 with a single law as conclusion is open when it neither follows from the
 proved implications nor is refuted by a known magma. Unconfirmed and
 tentatively rejected implications count as undecided. Premises are taken
@@ -231,11 +232,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         parser.error(str(error))
     duality = not settings.get("no-duality")
     print(f"{args.results}: {_some(len(laws.names), 'law')}, {found.closed_sets:,} sets closed under the proved implications.")
-    if settings.get("expert") not in PROVERS:
-        size = settings.get("max-search-size")
+    entries = json.loads((args.results / "implications.json").read_text(encoding="utf-8"))
+    if (settings.get("expert") not in PROVERS and not settings.get("seed-confirmed")
+            and any(e["source"] == "confirmed" for e in entries)):
         print("Its confirmed implications count as proved here, but "
-              + (f"its expert, {settings['expert']}, proves nothing: it only found no counterexample"
-                 + (f" of size up to {size}." if size else ".") if "expert" in settings else
+              + ("its expert proves nothing: an earlier version called an implication confirmed when Z3 found no "
+                 "counterexample of the sizes searched." if "expert" in settings else
                  "without a settings.toml it is not known whether they were."))
     if settings.get("undecided", "accept") != "reject" and found.premises:
         print("This exploration accepted undecided implications provisionally (undecided is not \"reject\" in its "

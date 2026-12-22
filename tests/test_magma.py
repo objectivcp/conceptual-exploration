@@ -119,48 +119,40 @@ def test_magma_expert_counterexample():
     assert assoc in counterexample.negative
 
 
-def test_magma_expert_timeout_is_inconclusive():
-    import z3
-
+def test_magma_expert_finding_no_counterexample_is_inconclusive():
     comm = Equation.parse("x * y = y * x", name="Commutativity")
     assoc = Equation.parse("(x * y) * z = x * (y * z)", name="Associativity")
     impl = Implication(frozenset([comm]), frozenset([assoc]))
 
-    # A solver that never decides: no counterexample, but nothing is ruled out either.
-    expert = MagmaExpert([comm, assoc], max_search_size=3, initial_magmas=[])
-    expert._find_table_z3 = lambda size, premises, conclusions: (z3.unknown, None)
+    # No magma of one element refutes the implication, but one of three does:
+    # a bounded search that finds nothing proves nothing.
+    expert = MagmaExpert([comm, assoc], max_search_size=1, initial_magmas=[])
     assert expert.validate(impl) is None
     assert not expert.is_conclusive()
 
-    # The verdict is per call, so a later decided run clears the earlier timeout.
-    expert._find_table_z3 = lambda size, premises, conclusions: (z3.unsat, None)
-    assert expert.validate(impl) is None
-    assert expert.is_conclusive()
-
-    # A counterexample at a later size is definitive, so a timeout at an
-    # earlier size must not leave the expert stuck reporting "undecided".
-    expert = MagmaExpert([comm, assoc], max_search_size=3, initial_magmas=[])
-    search = expert._find_table_z3
-    expert._find_table_z3 = (
-        lambda size, premises, conclusions:
-        (z3.unknown, None) if size == 1 else search(size, premises, conclusions)
-    )
+    # The verdict is per call, so a counterexample clears the earlier one.
+    expert.max_search_size = 3
     counterexample = expert.validate(impl)
     assert counterexample is not None
     assert counterexample.refutes(impl)
     assert expert.is_conclusive()
 
+    # So does one from the pool.
+    assert expert.validate(Implication([assoc], [comm])) is not None
+    assert expert.validate(Implication([comm, assoc], [comm])) is None
+    assert not expert.is_conclusive()
+    assert expert.validate(impl) is not None
+    assert expert.is_conclusive()
+
 
 def test_counterexample_search_respects_size_range():
-    import z3
-
     comm = Equation.parse("x * y = y * x", name="Commutativity")
     assoc = Equation.parse("(x * y) * z = x * (y * z)", name="Associativity")
     impl = Implication(frozenset([comm]), frozenset([assoc]))
 
     sizes = []
     expert = MagmaExpert([comm, assoc], min_search_size=2, max_search_size=4, initial_magmas=[])
-    expert._find_table_z3 = lambda size, premises, conclusions: (sizes.append(size), (z3.unsat, None))[1]
+    expert._find_table_z3 = lambda size, premises, conclusions: sizes.append(size)
     assert expert.validate(impl) is None
     assert sizes == [2, 3, 4]
 
@@ -177,14 +169,11 @@ def test_counterexample_search_sorts_equations():
     varies with PYTHONHASHSEED; Z3 can answer a reordered query with a different
     (equally valid) model, which sends the whole exploration down another path.
     """
-    import z3
-
     seen = []
     expert = MagmaExpert(max_search_size=3, initial_magmas=[])
 
     def record(size, premises, conclusions):
         seen.append((list(premises), list(conclusions)))
-        return z3.unsat, None
 
     expert._find_table_z3 = record
     expert._search_counterexample(
@@ -225,11 +214,20 @@ def test_inconclusive_expert_accepts_as_unconfirmed():
         # Unconfirmed implications are still accepted, not silently dropped.
         assert impl in base.accepted_implications
 
-    # The default expert behaviour is unchanged: conclusive means confirmed.
+    # The search for small counterexamples confirms nothing either.
     base = ExplorationBase[Magma, Equation](attributes=attributes)
     AttributeExploration(base, MagmaExpert(attributes=attributes, max_search_size=3)).run()
-    assert not base.unconfirmed_implications
     assert base.accepted_implications
+    assert set(base.unconfirmed_implications) == set(base.accepted_implications)
+
+    # An expert is conclusive unless it says otherwise, which means confirmed.
+    class SureExpert(UndecidedExpert):
+        def is_conclusive(self) -> bool:
+            return Expert.is_conclusive(self)
+
+    base = ExplorationBase[Magma, Equation](attributes=attributes)
+    AttributeExploration(base, SureExpert()).run()
+    assert base.accepted_implications and not base.unconfirmed_implications
 
 
 def test_etp_catalog():
@@ -286,7 +284,7 @@ if __name__ == "__main__":
     test_equation_parsing_and_holds()
     test_magma_duality()
     test_magma_expert_counterexample()
-    test_magma_expert_timeout_is_inconclusive()
+    test_magma_expert_finding_no_counterexample_is_inconclusive()
     test_counterexample_search_sorts_equations()
     test_inconclusive_expert_accepts_as_unconfirmed()
     test_etp_catalog()

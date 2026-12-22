@@ -42,7 +42,7 @@
 \title{Conceptual Exploration of Equational Theories of Magmas\\[4pt]
 \large Implementation notes, case studies, and a user's guide}
 \author{The \code{conceptual-exploration} library}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -540,9 +540,9 @@ The \code{MagmaExpert} answers a question $P \to C$ as follows.
 \begin{enumerate}
   \item It checks a \emph{pool} of magmas: 24 small standard magmas (projections, constants, cyclic groups, the two-element Boolean magmas, a rock--paper--scissors tournament, all two-element tables), every counterexample found so far, and any magmas given as seeds. The first magma satisfying $P$ and violating a law of $C$ is the counterexample.
   \item Otherwise, for each size $n$ from a minimum to a maximum (by default $1$ to $6$), it asks the Z3 SMT solver for a table of size $n$ satisfying $P$ and violating some law of $C$. The operation is an uninterpreted function restricted to $\{0, \dots, n-1\}$, and the laws are grounded over all assignments. The first table found is the counterexample and joins the pool.
-  \item If no size yields a table, the implication is accepted. It is reported as confirmed if Z3 answered ``unsatisfiable'' for every size and as unconfirmed if it ran out of time (by default 30 seconds) for some size.
+  \item If no size yields a table, or Z3 runs out of time (by default 30 seconds per size), the implication remains undecided: it is accepted as unconfirmed, or left open in reject mode.
 \end{enumerate}
-A ``confirmed'' implication thus only means that it has no counterexample of the searched sizes. It may be false, refuted only by a larger or an infinite magma, and both case studies show that this happens.
+The Z3 expert thus proves nothing: an implication it cannot refute may be false, refuted only by a larger or an infinite magma, and both case studies show that this happens. It is meant for use without a theorem prover. The Z3 explorations in the case studies ran with an earlier version, the default then, which reported an implication as confirmed if Z3 answered ``unsatisfiable'' for every size, and as unconfirmed only if it ran out of time for some size.
 
 \subsection{The Vampire expert}\label{sec:vampire}
 
@@ -560,7 +560,7 @@ The expert proceeds through the following steps and stops at the first one that 
 \end{enumerate}
 Every finite model is read from the output of Vampire or Mace4 and checked against the laws; a model that does not refute the question stops the program with an error. Vampire's proofs and its CounterSatisfiable verdicts obtained by saturation are trusted. The expert counts its answers by kind (\code{pool}, \code{proved}, \code{model}, \code{free magma}, \code{rejected}, \code{unconfirmed}), and the counts are printed at the end.
 
-Unlike the Z3 expert, the Vampire expert never accepts an implication as confirmed without a proof, and it never accepts an implication it knows to be false.
+The Vampire expert, the default, never accepts an implication as confirmed without a proof, and it never accepts an implication it knows to be false.
 
 \subsection{Free magmas}\label{sec:free}
 
@@ -1138,7 +1138,7 @@ The library needs Python 3.11 or later. In a clone of the repository:
 \begin{Verbatim}
 pip install -e ".[examples]"     # the library, Z3 and Jupyter
 \end{Verbatim}
-The Vampire expert additionally needs the \code{vampire} executable on the path, for example via Homebrew (\code{brew install vampire}) or a release from \url{https://vprover.github.io}. The explorations described here used Vampire 5.1.0. The optional Mace4 search needs the \code{mace4} executable, which comes with Prover9 (\code{brew install prover9}).
+The Vampire expert, the default, needs the \code{vampire} executable on the path, for example via Homebrew (\code{brew install vampire}) or a release from \url{https://vprover.github.io}. The explorations described here used Vampire 5.1.0. The optional Mace4 search needs the \code{mace4} executable, which comes with Prover9 (\code{brew install prover9}).
 
 \subsection{Describing the laws}
 
@@ -1188,7 +1188,7 @@ Table~\ref{tab:options} lists the options. They can also be read from a TOML fil
 \normalfont Option & Default & Meaning \\
 \midrule
 -{}-equations PATH & \code{equations.json} & the laws to explore \\
--{}-expert z3|vampire|completion & \code{z3} & which expert answers the questions \\
+-{}-expert vampire|completion|z3 & \code{vampire} & which expert answers the questions \\
 -{}-axiom LAW... & & laws every object satisfies, such as associativity \\
 -{}-no-duality & off & do not use the duality symmetry \\
 -{}-vampire-prove-time-limit S & 10 & seconds for a proof, and for each law of the conclusion in a free magma's row \\
