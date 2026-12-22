@@ -108,6 +108,7 @@ conceptual-exploration/
 │   ├── exploration/
 │   │   ├── base.py                   # ExplorationBase with context, mappings & implications
 │   │   ├── basis.py                  # simplified_implications: accepted implications simplified for reading
+│   │   ├── open_implications.py      # OpenImplications: what is neither proved nor refuted, strongest and weakest
 │   │   ├── attribute.py              # AttributeExploration coordinator
 │   │   ├── rule.py                   # RuleExploration first-order coordinator
 │   │   └── state.py                  # ExplorationState tracking queries and statistics
@@ -120,6 +121,7 @@ conceptual-exploration/
 │   ├── equational_theories/          # Equational Theories Project (ETP) magma exploration
 │   │   ├── magma.py                  # Algebraic structures, term ASTs, ETP catalog & MagmaExpert
 │   │   ├── explore.py                # Exploration runner script
+│   │   ├── open_implications.py      # Lists what an exploration leaves open
 │   │   ├── explore.ipynb             # Interactive Jupyter notebook
 │   │   └── README.md                 # Project background & documentation
 │   └── sudoku/                       # Sudoku rule and constraint exploration

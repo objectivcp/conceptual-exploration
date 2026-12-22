@@ -91,7 +91,10 @@ class ImplicationTheory(ClosureOperator[A]):
             self.index.encode(implication.conclusion),
         )
 
-    def closure_mask(self, mask: int) -> int:
+    def closure_mask(self, mask: int, upper: int | None = None, avoid: int = 0) -> int:
+        """The closure of a mask. With `upper`, a set known to contain the
+        closure, it stops as soon as that is reached; with `avoid`, it may
+        stop at any set meeting `avoid`, which then need not be closed."""
         if len(self._masks) != len(self.implications):
             # Someone appended to `implications` directly; catch the masks up.
             for implication in self.implications[len(self._masks):]:
@@ -99,7 +102,7 @@ class ImplicationTheory(ClosureOperator[A]):
 
         everything = (1 << len(self._masks)) - 1
         result = mask
-        while True:
+        while result != upper and not result & avoid:
             # The implications with a premise attribute the result lacks
             # cannot fire; the rest have fired or are about to.
             blocked = 0
@@ -112,8 +115,9 @@ class ImplicationTheory(ClosureOperator[A]):
                 if implications & firing and not result >> position & 1:
                     new |= 1 << position
             if not new:
-                return result
+                break
             result |= new
+        return result
 
     def entails_mask(self, premise: int, conclusion: int) -> bool:
         # An implication the theory contains needs no closure; mapping a

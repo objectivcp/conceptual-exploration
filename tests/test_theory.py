@@ -3,6 +3,7 @@
 import random
 
 from conceptual_exploration import Implication
+from conceptual_exploration.core.bitset import AttributeIndex
 from conceptual_exploration.core.theory import ImplicationTheory, close_mask
 
 
@@ -45,3 +46,19 @@ if __name__ == "__main__":
     test_simplify_does_not_depend_on_insertion_order()
     test_closure_matches_the_reference_on_random_theories()
     print("All theory tests passed successfully!")
+
+
+def test_a_closure_can_stop_early():
+    rng = random.Random(1)
+    for _ in range(300):
+        implications = [Implication(rng.sample(range(8), rng.randint(0, 2)), rng.sample(range(8), 1)) for _ in range(8)]
+        theory = ImplicationTheory(index=AttributeIndex(range(8)))
+        for implication in implications:
+            theory.add(implication)
+        mask, avoid = rng.randrange(256), rng.randrange(256)
+        closed = theory.closure_mask(mask)
+        assert theory.closure_mask(mask, upper=closed) == closed
+        assert theory.closure_mask(mask, upper=closed | rng.randrange(256)) == closed
+        stopped = theory.closure_mask(mask, avoid=avoid)
+        assert stopped & ~closed == 0
+        assert stopped == closed if not closed & avoid else stopped & avoid
