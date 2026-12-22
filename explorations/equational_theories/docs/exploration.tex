@@ -889,7 +889,37 @@ The same exploration, with the same seeds and cache, was also run on a 32-core s
 With the stand-ins and the magmas of the longer searches and of the second run, the result consists of the proved implications, the 872 confirmed ones, the background and their duals, and of 1,311 finite magmas, counting opposites, 181 free magmas and 20 rows of the ETP's refutations. By Corollary~\ref{cor:reject}, every implication between the 149 laws is proved, refuted by one of these objects, or open. Of the 3,867 sets closed under the proved implications, 3,712 are settled, and 155, 80 up to duality, are not; at these premises, 2,870 implications with a single law as conclusion are open, 1,436 up to duality. The theories traced on the 149 laws therefore number between 3,712 and 3,867. The condition of Proposition~\ref{prop:open} holds, so the open questions are the canonical basis of the settled sets relative to the proved implications: 74 implications, 39 up to duality. Thirty of these 39 have a premise that implies $\Eq{65}$, $\Eq{118}$, $\Eq{124}$, $\Eq{63}$ or $\Eq{73}$, or one of their duals, the laws whose refutations in the ETP needed dedicated constructions: the greedy and free-group constructions mentioned above, and proofs by hand. \code{verify.py -{}-open} checks all of this from the certificates of the proved implications and the rows of the objects, those of the finite magmas recomputed (Section~\ref{sec:certificates}). The proved implications are also proved in Lean, one theorem for each with a single law as conclusion, 2,953 in all, and so are the facts of the 705 finite magmas whose rows are not intersections of the rows of others, in the library \code{Order3} of the repository \code{etp-explorations}, which also lists the open questions with what was tried on each; \code{verify.py -{}-lean} checks the Lean files against the result. The negative entries of the free magmas rest on the rewrite systems and the ETP, as above, and are not in Lean.
 
 \paragraph{Comparison with the ETP's Zulip topic.}
-The same problem was worked on in a topic of the ETP's Zulip channel that Pace Nielsen started in June 2026\footnote{\url{https://leanprover.zulipchat.com/\#narrow/channel/458659-Equational/topic/Conjunctions.20of.20rules.20with.20three.20or.20fewer.20operations}}, apparently the work in progress mentioned in~\cite{LF26b}. The two computations were made separately, the one there with Vampire and ours with Vampire, E and Prover9, and agree: the classes of conjunctions found there are exactly the 3,867 sets closed under the proved implications here, so the same implications follow from what each has proved. None of the 93 magma tables posted there violates a proved implication. The topic goes further on finite countermodels: 22 of its magmas, posted by Nielsen (15), Bernhard Reinke (6) and Bruno Le Floch (1), refute 852 of the 2,870 open implications and settle 51 of the 155 premises. This leaves 2,018 open implications with a single law as conclusion, 1,010 up to duality, at 104 premises, 53 up to duality, so the theories number between 3,763 and 3,867. All 2,018 hold in every finite magma, as the topic had established by 13~October 2026, so only infinite magmas can refute them; countermodels to 37 of them would, with their opposites, refute all the others. In finite magmas, every implication between the 149 laws is therefore decided. Of the 3,867 closed sets, 3,755 are traces of theories of finite magmas and 8 of infinite magmas only; the other 104 are the closures of the open premises. The repository \code{etp-explorations}\footnote{\url{https://github.com/objectivcp/etp-explorations}} lists the open implications and has a collection of 404 finite magmas for the finite case: every implication either fails in one of them or its opposite, or follows from the proved implications and 23 that hold in finite magmas only, with their duals. The 17 of the 22 magmas that have at most 243 elements are in the library \code{Order3} as well, which now has 725 finite magmas.
+In June 2026, Pace Nielsen started a topic on the same problem in the ETP's Zulip channel\footnote{\url{https://leanprover.zulipchat.com/\#narrow/channel/458659-Equational/topic/Conjunctions.20of.20rules.20with.20three.20or.20fewer.20operations}}. It is apparently the work in progress mentioned in~\cite{LF26b}. Its results compare with ours as follows.
+\begin{itemize}
+  \item \textbf{Proved implications: the same on both sides.} The classes of conjunctions found in the topic are exactly our 3,867 closed sets. So the same implications follow from what each side has proved. The topic used Vampire; we used Vampire, E and Prover9. None of the 93 magma tables posted in the topic violates a proved implication.
+  \item \textbf{Our open implications: the topic refuted 852 of the 2,870 and proved none.} The 852 are refuted by 22 magmas, posted by Nielsen (15), Bernhard Reinke (6) and Bruno Le Floch (1). We added these magmas to our result (Table~\ref{tab:zulip}).
+  \item \textbf{The topic's open implications: we settled none.} Whatever our result refutes is also refuted in the topic or by the ETP.
+  \item \textbf{Open on both sides: 2,018 implications.} All of them hold in every finite magma, as the topic had established by 13~October 2026. So only infinite magmas can refute them. Countermodels to 37 of them would, with their opposites, refute all the others.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Our result alone & With the topic's magmas \\
+\midrule
+Open implications & 2,870 (1,436) & 2,018 (1,010) \\
+Open premises & 155 (80) & 104 (53) \\
+Number of theories & 3,712 to 3,867 & 3,763 to 3,867 \\
+\bottomrule
+\end{tabular}
+\caption{The laws of order at most three before and after adding the 22 magmas from the Zulip topic. The implications have a single law as conclusion. Numbers up to duality are in parentheses.}\label{tab:zulip}
+\end{table}
+
+\paragraph{Finite magmas.}
+In finite magmas, every implication between the 149 laws is decided. The 3,867 closed sets are of three kinds:
+\begin{itemize}
+  \item 3,755 are traces of theories of finite magmas;
+  \item 8 are traces of theories of infinite magmas only;
+  \item 104 are the closures of the open premises. No finite magma satisfies exactly these laws, and whether an infinite one does is open.
+\end{itemize}
+The repository \code{etp-explorations}\footnote{\url{https://github.com/objectivcp/etp-explorations}} has 404 finite magmas that settle this case. Every implication that fails in some finite magma fails in one of them or its opposite. The others follow from the proved implications and 23 implications that hold in finite magmas only, with their duals. The repository also lists the open implications. Its library \code{Order3} now has 725 finite magmas, among them the 17 of the topic's 22 that have at most 243 elements.
 
 %======================================================================
 \section{Case study: semigroup laws of order at most four}\label{sec:semigroups}
