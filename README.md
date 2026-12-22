@@ -23,6 +23,7 @@
 - [Symmetries & Background Knowledge](#symmetries--background-knowledge)
 - [Explorations & Examples](#explorations--examples)
 - [Testing](#testing)
+- [Use of AI](#use-of-ai)
 - [License](#license)
 
 ---
@@ -350,6 +351,12 @@ Or using Python directly:
 ```bash
 PYTHONPATH="src:." python3 -c "import tests.test_enumerator as t, tests.test_magma as m, tests.test_sudoku as s; t.test_next_closure_one(); t.test_next_closure_complete(); m.test_term_parsing_and_eval(); m.test_magma_attribute_exploration(); s.test_sudoku2sat_and_solve_4x4(); s.test_sudoku_expert_sat(); print('All tests passed!')"
 ```
+
+---
+
+## Use of AI
+
+Much of the code, tests and documentation was written with [Claude](https://claude.com/claude-code) (Anthropic), under the author's direction.
 
 ---
 
